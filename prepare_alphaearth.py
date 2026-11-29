@@ -47,6 +47,12 @@ def read_band(url, band, window):
         return image.read(band, window=window)
 
 
+def dequantize(raw):
+    values = np.moveaxis(raw.astype(np.float32), 0, -1)
+    values[(raw == -128).any(axis=0)] = np.nan
+    return (values / 127.5) ** 2 * np.sign(values)
+
+
 def read_source(row, footprint, crs, height, width, workers):
     url = MIRROR + row.path.split("/annual/", 1)[1]
     with rasterio.Env(**ENV), rasterio.open(url) as source:
@@ -67,13 +73,7 @@ def read_source(row, footprint, crs, height, width, workers):
     with ThreadPoolExecutor(max_workers=workers) as pool:
         bands = list(pool.map(lambda band: read_band(url, band, window), range(1, 65)))
     raw = np.stack(bands)
-    if (raw == -128).any(axis=0).any():
-        values = raw.astype(np.float32)
-        values[(raw == -128).any(axis=0)] = np.nan
-    else:
-        values = raw.astype(np.float32)
-    values = (values / 127.5) ** 2 * np.sign(values)
-    return np.moveaxis(values, 0, -1), transform, source.crs
+    return dequantize(raw), transform, source.crs
 
 
 def normalize_vectors(values, valid):
@@ -100,12 +100,15 @@ def prepare(region, output, limit=None, max_per_tile=None, workers=16):
                 continue
             if limit is not None and visited >= limit:
                 break
+            reference = DATA / "prepared" / region / tile / f"{source_path.stem}.npz"
+            if not reference.exists():
+                print(f"{member.name}: no matched reference patch, skipping", flush=True)
+                continue
             visited += 1
             dest = output / region / tile / f"{source_path.stem}.npz"
             if dest.exists():
                 print(f"[{visited}] {dest}: exists, skipping", flush=True)
                 continue
-            reference = DATA / "prepared" / region / tile / f"{source_path.stem}.npz"
             with np.load(reference, allow_pickle=False) as prepared:
                 year = int(prepared["year"])
                 target = prepared["target"].copy()
