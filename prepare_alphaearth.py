@@ -24,6 +24,7 @@ from prepare_hybiomass import aggregate_embeddings, save_patch
 
 INDEX_PATH = DATA / "alphaearth/aef_index.parquet"
 MIRROR = "https://data.source.coop/tge-labs/aef/v1/annual/"
+GOOGLE = "https://storage.googleapis.com/alphaearth_foundations/satellite_embedding/v1/annual/"
 ENV = {"GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR", "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tiff",
        "VSI_CACHE": "TRUE", "VSI_CACHE_SIZE": str(512 * 1024**2), "GDAL_HTTP_MAX_RETRY": "3"}
 
@@ -43,8 +44,15 @@ def matching_files(index, footprint, year):
 
 
 def read_band(url, band, window):
-    with rasterio.Env(**ENV), rasterio.open(url) as image:
-        return image.read(band, window=window)
+    alternate = url.replace(MIRROR, GOOGLE, 1)
+    for attempt in range(4):
+        try:
+            with rasterio.Env(**ENV), rasterio.open(url if attempt < 2 else alternate) as image:
+                return image.read(band, window=window)
+        except rasterio.errors.RasterioIOError:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt)
 
 
 def dequantize(raw):

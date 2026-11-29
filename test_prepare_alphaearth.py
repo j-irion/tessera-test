@@ -1,11 +1,24 @@
 import unittest
+from unittest.mock import MagicMock, patch
 
 import numpy as np
+import rasterio
 
-from prepare_alphaearth import dequantize, normalize_vectors
+from prepare_alphaearth import GOOGLE, MIRROR, dequantize, normalize_vectors, read_band
 
 
 class AlphaEarthTest(unittest.TestCase):
+    def test_remote_read_retries_then_uses_fallback(self):
+        image = MagicMock()
+        image.__enter__.return_value.read.return_value = np.array([[7]])
+        url = MIRROR + "2023/test.tiff"
+        with patch("prepare_alphaearth.rasterio.open", side_effect=[rasterio.errors.RasterioIOError("fail"),
+                                                                    rasterio.errors.RasterioIOError("fail"), image]) as opened, \
+             patch("prepare_alphaearth.time.sleep"):
+            result = read_band(url, 1, None)
+        self.assertEqual(result.item(), 7)
+        self.assertEqual(opened.call_args_list[2].args[0], GOOGLE + "2023/test.tiff")
+
     def test_dequantize_masks_spatial_missing_pixels(self):
         raw = np.ones((64, 3, 5), dtype=np.int8)
         raw[:, 1, 2] = -128
