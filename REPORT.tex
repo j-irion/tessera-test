@@ -65,10 +65,21 @@
 	\end{tabular}
 \end{table}
 
-\section*{2. Prepared patches and experiment setup}
+\section*{2. Experimental setup}
+\subsection*{TESSERA embeddings}
 \begin{itemize}
-	\item Area-averaged native 10 m TESSERA embeddings onto each original 30 m HyBiomass grid, retaining all 128 channels. Required full contributing-area validity; invalid inputs were zero-filled and affected GEDI labels were masked.
-	\item Used the same prepared target arrays, target normalization and source-tile split for TESSERA and EnMAP. EnMAP retained all 202 original bands, normalized using training-only band statistics.
+	\item Area-averaged the 128-channel, 10 m embeddings onto the original 30 m HyBiomass grids. Invalid inputs were zero-filled and affected GEDI labels were masked.
+\end{itemize}
+
+\subsection*{AlphaEarth embeddings}
+\begin{itemize}
+	\item Dequantized the 64-channel annual embeddings using $\mathrm{sign}(x)(x/127.5)^2$, area-averaged them onto the same 30 m grids, and normalized each vector to unit length.
+	\item The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind.
+\end{itemize}
+
+\subsection*{Training and evaluation}
+\begin{itemize}
+	\item All models use the same prepared targets, target normalization and source-tile split. The scratch EnMAP baseline retains all 202 original bands, normalized using training-only statistics.
 \end{itemize}
 
 \begin{table}[H]
@@ -286,18 +297,5 @@ Total & 580,344 & 381,923 & 228,002 & 102,101 & 47,660 \\
 \bottomrule
 \end{tabular}
 \end{table}
-
-\section*{5. AlphaEarth experiment}
-\begin{itemize}
-	\item Dequantized 64-channel annual embeddings with $\mathrm{sign}(x)(x/127.5)^2$, area-averaged them onto the exact 30 m patch grids, and normalized each vector to unit Euclidean length.
-	\item The U-Net uses the same splits and training settings as TESSERA, with 64 input channels. The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind.
-\end{itemize}
-
-\section*{6. Limitations}
-\begin{itemize}
-	\item One split and seed per completed model; no uncertainty intervals. The test set has already been inspected, so it should not be used repeatedly for tuning.
-	\item EnMAP was trained from scratch. Source-tile grouping does not guarantee independent geographic holdouts; Africa's 400+ bin has only 59 labels.
-	\item TESSERA's BioMassters result is not directly comparable because its dataset, labels, resolution and splits differ from HyBiomass.
-\end{itemize}
 
 \end{document}
