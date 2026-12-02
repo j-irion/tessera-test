@@ -80,6 +80,17 @@ class TrainingTest(unittest.TestCase):
             checkpoint = torch.load(run / "last.pt", weights_only=True)
             self.assertEqual(checkpoint["epoch"], 2)
             self.assertTrue(checkpoint["optimizer"]["state"])
+            regularized_run = root / "regularized"
+            regularized_args = ["train", "--data", str(root / "data"), "--run", str(regularized_run),
+                                "--device", "cpu", "--workers", "0", "--epochs", "20", "--regularized", "--validation-only"]
+            validation = {"mean_patch_rmse_mg_ha": 1.0}
+            with patch.object(train_hybiomass, "UNet", lambda in_channels: torch.nn.Conv2d(in_channels, 1, 1)), \
+                 patch.object(train_hybiomass, "evaluate", return_value=validation), patch.object(sys, "argv", regularized_args):
+                train_hybiomass.main()
+            checkpoint = torch.load(regularized_run / "last.pt", weights_only=True)
+            self.assertEqual(checkpoint["epoch"], 16)
+            self.assertEqual(checkpoint["best_epoch"], 1)
+            self.assertFalse((regularized_run / "test_metrics.json").exists())
 
     def test_enmap_stats_and_shared_label_mask(self):
         with tempfile.TemporaryDirectory() as directory:
