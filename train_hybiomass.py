@@ -153,6 +153,15 @@ class PreparedDataset(Dataset):
         return torch.from_numpy(embeddings), torch.from_numpy((target - self.mean) / self.std).unsqueeze(0)
 
 
+def augment_batch(inputs, targets):
+    """Apply the same random right-angle rotation and reflection to inputs and labels."""
+    rotations = torch.randint(4, ()).item()
+    inputs, targets = torch.rot90(inputs, rotations, (-2, -1)), torch.rot90(targets, rotations, (-2, -1))
+    if torch.rand(()) < 0.5:
+        inputs, targets = inputs.flip(-1), targets.flip(-1)
+    return inputs, targets
+
+
 def patch_rmse(pred, target):
     losses = []
     for p, t in zip(pred.float(), target):
@@ -217,6 +226,8 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--resume", action="store_true", help="Resume the last completed epoch in --run")
+    parser.add_argument("--regularized", action="store_true", help="Use spatial augmentation, AdamW and early stopping")
+    parser.add_argument("--validation-only", action="store_true", help="Do not evaluate the test split")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1 or args.workers < 0:
         parser.error("epochs and batch size must be positive; workers cannot be negative")
@@ -259,8 +270,8 @@ def main():
         manifest = json.loads((args.run / "manifest.json").read_text())
         if manifest["splits"] != split_manifest:
             raise ValueError("Prepared dataset or split differs from the original run")
-        for key in ("data", "seed", "batch_size", "device", "input", "enmap_data", "embedding_data", "reference_run"):
-            original = manifest["config"].get(key, "tessera" if key == "input" else None)
+        for key in ("data", "seed", "batch_size", "device", "input", "enmap_data", "embedding_data", "reference_run", "regularized", "validation_only"):
+            original = manifest["config"].get(key, "tessera" if key == "input" else False if key in ("regularized", "validation_only") else None)
             current = str(getattr(args, key)) if isinstance(getattr(args, key), Path) else getattr(args, key)
             if original != current and not (key == "enmap_data" and args.input == "tessera"):
                 raise ValueError(f"Cannot change {key} when resuming")
@@ -293,13 +304,15 @@ def main():
             manifest["input_mean"], manifest["input_std"] = input_mean.tolist(), input_std.tolist()
         (args.run / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     model = UNet(in_channels=channels).to(device)
-    optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)
-    best, first_epoch = float("inf"), 1
+    optimizer = (torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=1e-4) if args.regularized
+                 else torch.optim.Adam(model.parameters(), lr=1e-4))
+    best, best_epoch, first_epoch = float("inf"), 0, 1
     if args.resume:
         checkpoint = torch.load(args.run / "last.pt", map_location="cpu", weights_only=True)
         model.load_state_dict(checkpoint["model"])
         optimizer.load_state_dict(checkpoint["optimizer"])
         best, first_epoch = checkpoint["best"], checkpoint["epoch"] + 1
+        best_epoch = checkpoint.get("best_epoch", 0)
         torch.set_rng_state(checkpoint["torch_rng"])
         if device.type == "cuda":
             torch.cuda.set_rng_state(checkpoint["cuda_rng"], device)
@@ -309,6 +322,8 @@ def main():
         model.train()
         losses = []
         for batch, (x, target) in enumerate(loaders["train"], 1):
+            if args.regularized:
+                x, target = augment_batch(x, target)
             x, target = x.to(device, non_blocking=True), target.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
@@ -328,12 +343,19 @@ def main():
         with (args.run / "metrics.jsonl").open("a") as f:
             f.write(json.dumps(summary) + "\n")
         if val["mean_patch_rmse_mg_ha"] < best:
-            best = val["mean_patch_rmse_mg_ha"]
+            best, best_epoch = val["mean_patch_rmse_mg_ha"], epoch
             save_checkpoint(args.run / "best.pt", {"model": model.state_dict(), "epoch": epoch,
                                                      "target_mean": mean, "target_std": std})
         save_checkpoint(args.run / "last.pt", {"model": model.state_dict(), "optimizer": optimizer.state_dict(),
-                                                 "epoch": epoch, "best": best, "torch_rng": torch.get_rng_state(),
+                                                 "epoch": epoch, "best": best, "best_epoch": best_epoch,
+                                                 "torch_rng": torch.get_rng_state(),
                                                  "cuda_rng": torch.cuda.get_rng_state(device) if device.type == "cuda" else None})
+        if args.regularized and epoch - best_epoch >= 15:
+            print(f"Early stopping after {epoch} epochs; best epoch {best_epoch}", flush=True)
+            break
+    if args.validation_only:
+        print(f"Validation-only run finished; best epoch {best_epoch}", flush=True)
+        return
     model.load_state_dict(torch.load(args.run / "best.pt", map_location=device, weights_only=True)["model"])
     result = evaluate(model, loaders["test"], device, mean, std, clip_negative=True)
     (args.run / "test_metrics.json").write_text(json.dumps(result, indent=2) + "\n")

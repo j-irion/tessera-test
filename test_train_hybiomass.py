@@ -12,6 +12,17 @@ from train_hybiomass import PreparedDataset, UNet, enmap_stats, evaluate, patch_
 
 
 class TrainingTest(unittest.TestCase):
+    def test_augmentation_keeps_inputs_labels_and_mask_aligned(self):
+        x = torch.arange(16, dtype=torch.float32).reshape(1, 1, 4, 4)
+        target = x.clone()
+        target[0, 0, 1, 2] = float("nan")
+        for _ in range(20):
+            transformed, labels = train_hybiomass.augment_batch(x, target)
+            mask = torch.isfinite(labels)
+            self.assertTrue(torch.equal(transformed[mask], labels[mask]))
+            self.assertEqual(torch.isnan(labels).sum().item(), 1)
+            self.assertEqual(transformed[~mask].item(), x[0, 0, 1, 2].item())
+
     def test_split_keeps_same_tile_together_across_regions(self):
         paths = [Path("a/00016/1.npz"), Path("b/00016/2.npz")]
         split = split_paths(paths, 42)
