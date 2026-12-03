@@ -62,6 +62,18 @@ def split_paths(paths, seed):
     return groups
 
 
+def holdout_region_paths(paths, region, seed):
+    paths = sorted(paths)
+    test = [path for path in paths if path.parts[-3] == region]
+    heldout_tiles = {path.parent.name for path in test}
+    groups = {"train": [], "val": [], "test": test}
+    for path in paths:
+        if path.parts[-3] != region and path.parent.name not in heldout_tiles:
+            split = "train" if split_for_tile(path.parent.name, seed) == "train" else "val"
+            groups[split].append(path)
+    return groups
+
+
 def target_stats(paths):
     count, total, squares = 0, 0.0, 0.0
     for index, path in enumerate(paths, 1):
@@ -228,6 +240,7 @@ def main():
     parser.add_argument("--resume", action="store_true", help="Resume the last completed epoch in --run")
     parser.add_argument("--regularized", action="store_true", help="Use spatial augmentation, AdamW and early stopping")
     parser.add_argument("--validation-only", action="store_true", help="Do not evaluate the test split")
+    parser.add_argument("--holdout-region", help="Hold out a region and exclude its source tiles from training and validation")
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1 or args.workers < 0:
         parser.error("epochs and batch size must be positive; workers cannot be negative")
@@ -240,7 +253,8 @@ def main():
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
-    splits = split_paths(args.data.glob("*/*/*.npz"), args.seed)
+    paths = args.data.glob("*/*/*.npz")
+    splits = holdout_region_paths(paths, args.holdout_region, args.seed) if args.holdout_region else split_paths(paths, args.seed)
     if args.input == "alphaearth":
         splits = {name: usable_alphaearth_paths(paths, args.embedding_data) for name, paths in splits.items()}
     for name, paths in splits.items():
@@ -270,7 +284,7 @@ def main():
         manifest = json.loads((args.run / "manifest.json").read_text())
         if manifest["splits"] != split_manifest:
             raise ValueError("Prepared dataset or split differs from the original run")
-        for key in ("data", "seed", "batch_size", "device", "input", "enmap_data", "embedding_data", "reference_run", "regularized", "validation_only"):
+        for key in ("data", "seed", "batch_size", "device", "input", "enmap_data", "embedding_data", "reference_run", "regularized", "validation_only", "holdout_region"):
             original = manifest["config"].get(key, "tessera" if key == "input" else False if key in ("regularized", "validation_only") else None)
             current = str(getattr(args, key)) if isinstance(getattr(args, key), Path) else getattr(args, key)
             if original != current and not (key == "enmap_data" and args.input == "tessera"):

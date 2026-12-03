@@ -28,6 +28,16 @@ class TrainingTest(unittest.TestCase):
         split = split_paths(paths, 42)
         self.assertEqual(sorted(len(p) for p in split.values()), [0, 0, 2])
 
+    def test_geographic_holdout_excludes_shared_tiles(self):
+        paths = [Path("data/north_america/00016/1.npz"), Path("data/europe/00016/2.npz"),
+                 Path("data/europe/00017/3.npz"), Path("data/africa/00018/4.npz")]
+        splits = train_hybiomass.holdout_region_paths(paths, "north_america", 42)
+        self.assertEqual(splits["test"], [paths[0]])
+        self.assertNotIn(paths[1], splits["train"] + splits["val"])
+        self.assertEqual(set(splits["train"] + splits["val"]), set(paths[2:]))
+        self.assertFalse({p.parent.name for p in splits["test"]} &
+                         {p.parent.name for p in splits["train"] + splits["val"]})
+
     def test_masked_loss_ignores_missing_labels(self):
         pred = torch.tensor([[[[1.0, 999.0], [3.0, 2.0]]]], requires_grad=True)
         target = torch.tensor([[[[1.0, float("nan")], [1.0, float("nan")]]]])

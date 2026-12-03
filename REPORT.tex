@@ -198,6 +198,27 @@ AlphaEarth + U-Net & 45 & 72.34 & 66.47 & 0.581 \\
 \end{tabular}
 \end{table}
 
+\subsection*{Regularization experiment}
+\begin{itemize}
+\item All three models were retrained with random right-angle rotations and flips, AdamW with weight decay $10^{-4}$, and early stopping after 15 epochs without validation improvement. All reached the 80-epoch limit.
+\item Validation deterioration was reduced; the regularized checkpoints have not been evaluated on the test set. The test tables above still use the original models.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Validation mean patch RMSE (Mg/ha), original versus regularized}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & Original best & Original epoch 80 & Regularized best & Regularized epoch 80 \\
+\midrule
+TESSERA & 68.69 & 74.66 & 68.14 & 68.52 \\
+EnMAP & 79.72 & 85.51 & 79.75 & 80.16 \\
+AlphaEarth & 66.47 & 71.01 & 66.36 & 66.49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section*{4. RMSE by GEDI reference biomass}
 \begin{itemize}
 \item Bins use GEDI reference values on the common test pixels; bounds are inclusive below and exclusive above, except 400+. RMSE is pixel-weighted.

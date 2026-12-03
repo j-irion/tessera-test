@@ -1,4 +1,5 @@
 """Compare all saved models on the common valid GEDI test pixels."""
+import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -61,15 +62,27 @@ def evaluate(mode, run, channels, paths):
 
 
 def main():
-    output = BASE / "common_mask_comparison.json"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--geographic", action="store_true", help="Evaluate North America holdout runs")
+    args = parser.parse_args()
+    runs = ({"tessera": ("tessera_north_america_holdout_01", 128),
+             "enmap": ("enmap_north_america_holdout_01", 202),
+             "alphaearth": ("alphaearth_north_america_holdout_01", 64)} if args.geographic else RUNS)
+    output = BASE / ("north_america_holdout_common_mask.json" if args.geographic else "common_mask_comparison.json")
     if output.exists():
         raise FileExistsError(f"Refusing to overwrite {output}")
-    manifests = [json.loads((BASE / name / "manifest.json").read_text()) for name, _ in RUNS.values()]
+    manifests = [json.loads((BASE / name / "manifest.json").read_text()) for name, _ in runs.values()]
     reference = manifests[0]["splits"]["test"]
-    if any(m["splits"]["test"] != reference for m in manifests[1:]):
-        raise ValueError("Test patch splits differ; inspect before comparing")
-    paths = [Path(path) for path in reference]
-    results = {mode: evaluate(mode, BASE / run, channels, paths) for mode, (run, channels) in RUNS.items()}
+    if manifests[1]["splits"]["test"] != reference:
+        raise ValueError("EnMAP test patch split differs from TESSERA")
+    alpha_paths = set(manifests[2]["splits"]["test"])
+    if not alpha_paths.issubset(reference):
+        raise ValueError("AlphaEarth test patches differ from TESSERA")
+    paths = [Path(path) for path in reference if path in alpha_paths]
+    if not paths:
+        raise ValueError("No common test patches")
+    print(f"Evaluating {len(paths)}/{len(reference)} common test patches", flush=True)
+    results = {mode: evaluate(mode, BASE / run, channels, paths) for mode, (run, channels) in runs.items()}
     for region in results["tessera"]["regions"]:
         a = results["tessera"]["regions"][region]
         for mode in ("enmap", "alphaearth"):
