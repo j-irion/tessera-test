@@ -36,9 +36,21 @@ def find_scene(bounds, acquired, crs, transform):
                                         "datetime": f"{start}/{end}", "limit": 1000}, timeout=60)
     response.raise_for_status()
     result = response.json()
-    if any(link.get("rel") == "next" for link in result.get("links", [])):
-        raise ValueError("Too many Sentinel-2 scenes for pilot; narrow the date range")
-    candidates = [s for s in result["features"] if shape(s["geometry"]).covers(box(*bounds))]
+    scenes = []
+    for _ in range(20):
+        page = result["features"]
+        scenes.extend(page)
+        next_url = next((link["href"] for link in result.get("links", []) if link.get("rel") == "next"), None)
+        if not page or not next_url:
+            break
+        if not next_url.startswith(STAC + "?"):
+            raise ValueError("Unexpected STAC pagination URL")
+        response = requests.get(next_url, timeout=60)
+        response.raise_for_status()
+        result = response.json()
+    else:
+        raise ValueError("Too many Sentinel-2 scene pages; narrow the date range")
+    candidates = [s for s in scenes if shape(s["geometry"]).covers(box(*bounds))]
     candidates.sort(key=lambda s: abs((datetime.fromisoformat(s["properties"]["datetime"].replace("Z", "+00:00")) - acquired).total_seconds()))
     for scene in candidates[:20]:
         print(f"Checking cloud mask: {scene['id']}", flush=True)
