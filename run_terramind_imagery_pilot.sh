@@ -4,7 +4,7 @@ shopt -s nullglob
 root="$HOME/tessera-test"
 cd "$HOME/pangaea-bench" || exit 1
 failed=0
-for region in africa australasia europe north_america north_asia south_america south_asia; do
+for region in south_asia africa australasia europe north_america north_asia south_america; do
   patches=("$root/data/prepared/$region/"*/*.npz)
   if (( ${#patches[@]} == 0 )); then
     echo "No reference patches for $region" >&2
@@ -13,7 +13,7 @@ for region in africa australasia europe north_america north_asia south_america s
   fi
   reference=${patches[0]}
   tile=$(basename "$(dirname "$reference")")
-  output="$root/data/terramind_pilot/$region/$tile/$(basename "$reference")"
+  output="$root/data/terramind_composite_pilot/$region/$tile/$(basename "$reference")"
   if [[ -e "$output" ]]; then
     echo "$output already exists, preserving it"
     continue

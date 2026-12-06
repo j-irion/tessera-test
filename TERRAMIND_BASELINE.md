@@ -1,0 +1,22 @@
+# TerraMind biomass pilot
+
+This is a feasibility pilot, not yet a full baseline or a published protocol. It uses frozen TerraMind 1.0 large and public Sentinel-2 L2A imagery. The existing TESSERA, AlphaEarth and EnMAP datasets and model runs are not modified.
+
+## Sentinel-2 preparation
+
+For each HyBiomass patch, use Earth Search `sentinel-2-l2a` observations whose footprint covers the patch in a fixed window from 30 days before to 30 days after its EnMAP acquisition date, inclusive by date. This is retrospective: it can include imagery later than EnMAP and GEDI observations. Record each contributing scene ID and timestamp. SCL classes 4, 5 and 6 are accepted; all other classes, including clouds, shadows, snow and unclassified, are masked. Erode the clear mask by one pixel on the 224x224 processing grid to reduce cloud-edge contamination (the outer patch edge itself is not eroded). SCL is imperfect and clouds just outside the cropped patch are not buffered.
+
+Resample the 12 L2A bands B01, B02, B03, B04, B05, B06, B07, B08, B8A, B09, B11 and B12 to the exact 224x224 grid covering the original 128x128 HyBiomass patch. Apply each STAC band's scale and offset; convert reflectance to x10,000 units. For every band and pixel take the median across all available clear observations in the window. A per-band median need not correspond to a real spectrum, and different pixels may use different dates. Save the clear-observation count per pixel and list of contributing scenes. Missing composite pixels are filled with the published pretraining mean after normalization, and are excluded from GEDI scoring; self-attention can still propagate effects of missing inputs. Track actual valid-label coverage and evaluate all methods on the same valid pixels.
+
+Use the published TerraMind L2A means and standard deviations (IBM TerraMind configuration). Input is resized to 224x224, so the 14x14 transformer token grid covers the whole ~3.84 km patch: tokens are much coarser than HyBiomass's 30 m labels. This differs from native 10 m data and can affect comparison. Do not describe the features as 30 m observations if they are interpolated to the target grid.
+
+References: [IBM TerraMind configuration and normalization](https://github.com/IBM/terramind/blob/main/configs/terramind_v1_base_sen1floods11.yaml), [Sentinel-2 L2A and SCL documentation](https://s2.pages.eopf.copernicus.eu/msi/s2msi/main/PDFS_ADFS/L2/PDFS_S2_MSI_L2.html), [Google Earth Engine cloud masking and compositing example](https://developers.google.com/earth-engine/tutorials/community/sentinel-2-s2cloudless).
+
+## Run the pilot
+
+```
+cd ~/tessera-test
+bash run_terramind_imagery_pilot.sh
+```
+
+This selects one existing HyBiomass patch per region and writes separate files under `data/terramind_composite_pilot/`. It refuses to overwrite a patch and reports per-scene and per-band progress. The earlier single-scene pilot remains in `data/terramind_pilot/`. The sample is too small to estimate global coverage or quality; measure both over a larger representative sample before full extraction. Repeated COG window reads are remote streaming, not complete source-file downloads.

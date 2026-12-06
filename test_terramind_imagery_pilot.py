@@ -4,31 +4,30 @@ from unittest.mock import patch
 
 import numpy as np
 
-from terramind_imagery_pilot import find_scene
+from terramind_imagery_pilot import find_scenes, median_composite
 
 
-class SceneSelectionTest(unittest.TestCase):
-    @patch("terramind_imagery_pilot.read_window")
+class CompositeTest(unittest.TestCase):
+    def test_median_ignores_clouds_and_preserves_missing_pixels(self):
+        images = [np.array([[[1, 100], [3, 10]]]), np.array([[[3, 6], [99, 20]]])]
+        masks = [np.array([[True, False], [True, False]]), np.array([[True, True], [False, False]])]
+        result, valid, count = median_composite(images, masks)
+        np.testing.assert_equal(result[0], [[2, 6], [3, np.nan]])
+        np.testing.assert_equal(valid, [[True, True], [True, False]])
+        np.testing.assert_equal(count, [[2, 1], [1, 0]])
+        with self.assertRaises(ValueError):
+            median_composite([], [])
+
     @patch("terramind_imagery_pilot.requests.get")
-    def test_selects_nearest_sufficiently_clear_full_coverage(self, get, read):
+    def test_paginates_and_sorts_by_acquisition_date(self, get):
         def scene(name, day):
             return {"id": name, "geometry": {"type": "Polygon", "coordinates": [[[-1,-1], [2,-1], [2,2], [-1,2], [-1,-1]]]},
-                    "properties": {"datetime": f"2023-01-{day:02d}T12:00:00Z"}, "assets": {"scl": {}}}
-        get.return_value.json.return_value = {"features": [scene("cloudy", 2), scene("clear", 3)], "links": []}
-        read.side_effect = [np.ma.array(np.full((224, 224), 9)), np.ma.array(np.full((224, 224), 4))]
-        found, valid = find_scene((0, 0, 1, 1), datetime(2023, 1, 2, 12, tzinfo=timezone.utc), "EPSG:4326", None)
-        self.assertEqual(found["id"], "clear")
-        self.assertTrue(valid.all())
-
-    @patch("terramind_imagery_pilot.requests.get")
-    def test_paginates_until_empty_page(self, get):
-        page = {"features": [{"id": "one", "geometry": {"type": "Polygon", "coordinates": [[[-1,-1], [2,-1], [2,2], [-1,2], [-1,-1]]]},
-                               "properties": {"datetime": "2023-01-02T12:00:00Z"}, "assets": {"scl": {}}}],
+                    "properties": {"datetime": f"2023-01-{day:02d}T12:00:00Z"}}
+        page = {"features": [scene("later", 3)],
                 "links": [{"rel": "next", "href": "https://earth-search.aws.element84.com/v1/search?next=1"}]}
-        get.return_value.json.side_effect = [page, {"features": [], "links": []}]
-        with patch("terramind_imagery_pilot.read_window", return_value=np.ma.array(np.full((224, 224), 4))):
-            scene, _ = find_scene((0, 0, 1, 1), datetime(2023, 1, 2, 12, tzinfo=timezone.utc), "EPSG:4326", None)
-        self.assertEqual(scene["id"], "one")
+        get.return_value.json.side_effect = [page, {"features": [scene("near", 2)], "links": []}]
+        scenes = find_scenes((0, 0, 1, 1), datetime(2023, 1, 2, 12, tzinfo=timezone.utc))
+        self.assertEqual([s["id"] for s in scenes], ["near", "later"])
         self.assertEqual(get.call_count, 2)
 
 
