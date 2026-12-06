@@ -1,7 +1,9 @@
 """Benchmark deterministic, single-scene Sentinel-2 TerraMind preparation."""
 import csv
 import json
+import os
 import random
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -43,7 +45,7 @@ def sample_paths(paths, seed=42):
     return selected
 
 
-def prepare(path, acquired, model):
+def prepare(path, acquired, model, output_root=OUTPUT, verbose=True):
     started = time.monotonic()
     with np.load(path, allow_pickle=False) as patch:
         transform = Affine(*patch["transform"]); crs = str(patch["crs"])
@@ -57,12 +59,14 @@ def prepare(path, acquired, model):
     checked = 0
     for scene in candidates[:3]:
         checked += 1
-        print(f"Checking {scene['id']} ({checked}/3)", flush=True)
+        if verbose:
+            print(f"Checking {scene['id']} ({checked}/3)", flush=True)
         scl = read_window(scene["assets"]["scl"], crs, t224, Resampling.nearest)
         clear = (~np.ma.getmaskarray(scl)) & np.isin(scl.data, [4, 5, 6])
         clear = binary_erosion(clear, structure=np.ones((3, 3), dtype=bool), border_value=1)
         if clear.mean() < 0.95:
-            print(f"Cloud mask clear {clear.mean():.1%}; rejecting scene", flush=True)
+            if verbose:
+                print(f"Cloud mask clear {clear.mean():.1%}; rejecting scene", flush=True)
             continue
         bands = []
         for i, key in enumerate(ASSETS, 1):
@@ -71,7 +75,8 @@ def prepare(path, acquired, model):
             clear &= ~np.ma.getmaskarray(raster)
             meta = asset["raster:bands"][0]
             bands.append((raster.filled(0).astype(np.float32) * meta["scale"] + meta.get("offset", 0)) * 10000)
-            print(f"Read Sentinel-2 band {i}/{len(ASSETS)} ({key})", flush=True)
+            if verbose:
+                print(f"Read Sentinel-2 band {i}/{len(ASSETS)} ({key})", flush=True)
         if clear.mean() < 0.95:
             continue
         fraction = np.zeros((128, 128), dtype=np.float32)
@@ -87,12 +92,17 @@ def prepare(path, acquired, model):
             features = model({"optical": torch.from_numpy(x)[None, :, None].cuda()})[-1].float().cpu().numpy()[0]
         if features.shape != (1024, 14, 14) or not np.isfinite(features).all():
             raise ValueError("Unexpected TerraMind spatial features")
-        output = OUTPUT / "patches" / path.parts[-3] / path.parent.name / path.name
+        output = output_root / "patches" / path.parts[-3] / path.parent.name / path.name
         output.parent.mkdir(parents=True, exist_ok=True)
-        with output.open("xb") as f:
-            np.savez_compressed(f, features=features, target=target, valid=valid, scene=scene["id"],
-                                scene_datetime=scene["properties"]["datetime"], enmap_datetime=acquired.isoformat(),
-                                crs=crs, transform=tuple(transform)[:6])
+        fd, temporary = tempfile.mkstemp(prefix=".terramind-", suffix=".npz", dir=output.parent)
+        try:
+            with os.fdopen(fd, "wb") as f:
+                np.savez_compressed(f, features=features, target=target, valid=valid, scene=scene["id"],
+                                    scene_datetime=scene["properties"]["datetime"], enmap_datetime=acquired.isoformat(),
+                                    crs=crs, transform=tuple(transform)[:6])
+            os.link(temporary, output)
+        finally:
+            Path(temporary).unlink(missing_ok=True)
         return {"status": "prepared", "seconds": time.monotonic() - started, "search_seconds": search_seconds,
                 "candidates_checked": checked, "clear_fraction": float(clear.mean()),
                 "common_labels": int(np.isfinite(target).sum()), "reference_labels": reference_labels,
