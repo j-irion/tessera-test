@@ -20,3 +20,9 @@ bash run_terramind_imagery_pilot.sh
 ```
 
 This selects one existing HyBiomass patch per region and writes separate files under `data/terramind_composite_pilot/`. It refuses to overwrite a patch and reports per-scene and per-band progress. The earlier single-scene pilot remains in `data/terramind_pilot/`. The sample is too small to estimate global coverage or quality; measure both over a larger representative sample before full extraction. Repeated COG window reads are remote streaming, not complete source-file downloads.
+
+## Single-scene throughput benchmark
+
+`benchmark_terramind_single_scene.py` selects 49 patches deterministically: 3 train, 2 validation and 2 test patches in each region, each from a different source tile. It uses the existing tile-split assignment and retains the sample manifest. With the TerraMind encoder loaded once, it tests at most the three acquisitions nearest the EnMAP date within ±30 days. An acquisition is accepted only when its eroded SCL clear mask and all 12 available bands cover at least 95% of the patch. Otherwise the patch is excluded. It saves imagery dates, masks, label counts, per-patch durations and errors in the new `data/terramind_single_scene_benchmark_01/` directory, refusing to overwrite it.
+
+This is a fixed exploratory rule, not an estimate of globally representative coverage: the sample is region/split-balanced and has only seven patches per region. Clear-scene rejection can disproportionately exclude cloudy regions and seasons. Assess timing and coverage before choosing the full experiment protocol. The single-scene benchmark and median-composite pilot are different preprocessing approaches and must not be mixed silently.
