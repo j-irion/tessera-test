@@ -33,7 +33,7 @@ def find_scene(bounds, acquired, crs, transform):
     start = (acquired - timedelta(days=60)).strftime("%Y-%m-%dT00:00:00Z")
     end = (acquired + timedelta(days=60)).strftime("%Y-%m-%dT23:59:59Z")
     response = requests.get(STAC, params={"collections": "sentinel-2-l2a", "bbox": ",".join(map(str, bounds)),
-                                        "datetime": f"{start}/{end}", "limit": 100}, timeout=60)
+                                        "datetime": f"{start}/{end}", "limit": 1000}, timeout=60)
     response.raise_for_status()
     result = response.json()
     if any(link.get("rel") == "next" for link in result.get("links", [])):
