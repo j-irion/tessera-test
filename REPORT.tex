@@ -318,4 +318,40 @@ Total & 580,344 & 381,923 & 228,002 & 102,101 & 47,660 \\
 \end{tabular}
 \end{table}
 
+\section*{5. Geographic transfer: North America holdout}
+\begin{itemize}
+\item Trained the regularized models without North American patches, using 17,537 training and 7,120 validation patches from the other regions. The held-out region contains 9,566 patches.
+\item For the matched comparison below, both versions of each model were evaluated on the same 971 North American test patches and 528,168 common valid GEDI pixels. The region-holdout models also had less training data and different validation sets, so the gap cannot be attributed to geography alone.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Test performance on the entire held-out North America region; 4,766,930 common valid pixels}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Pixel RMSE (Mg/ha) $\downarrow$ & $R^2\uparrow$ & Best epoch \\
+\midrule
+AlphaEarth & 78.64 & 0.556 & 31 \\
+TESSERA & 98.37 & 0.305 & 75 \\
+EnMAP & 105.86 & 0.195 & 62 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{North American pixel RMSE (Mg/ha) on identical test patches}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Region represented in training & Region held out & Increase \\
+\midrule
+AlphaEarth & 73.69 & 78.23 & 4.54 \\
+TESSERA & 76.60 & 100.06 & 23.47 \\
+EnMAP & 97.16 & 107.18 & 10.03 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \end{document}
