@@ -354,4 +354,35 @@ EnMAP & 97.16 & 107.18 & 10.03 \\
 \end{tabular}
 \end{table}
 
+\section*{6. TerraMind input availability}
+\begin{itemize}
+\item For each HyBiomass patch, we checked the three nearest Sentinel-2 L2A scenes within $\pm30$ days of the EnMAP acquisition date. A patch was retained if a scene had at least 95\% clear coverage after cloud and shadow masking.
+\item Excluded patches occur in all seven regions. Exclusion does not mean imagery is unavailable: another scene outside the three checked could be usable. Coverage differences may affect comparisons, which should use common valid test pixels.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{TerraMind Sentinel-2 input availability by region}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Region & Total patches & Retained & Excluded & Excluded (\%) \\
+\midrule
+Africa & 1,041 & 708 & 333 & 32.0 \\
+Australasia & 5,626 & 3,891 & 1,735 & 30.8 \\
+Europe & 5,225 & 3,648 & 1,577 & 30.2 \\
+North America & 9,566 & 6,999 & 2,567 & 26.8 \\
+North Asia & 3,743 & 2,242 & 1,501 & 40.1 \\
+South America & 4,725 & 3,352 & 1,373 & 29.1 \\
+South Asia & 4,297 & 3,097 & 1,200 & 27.9 \\
+\midrule
+Total & 34,223 & 23,937 & 10,286 & 30.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item All prepared patches were excluded in 439 of 2,782 source tiles; another 1,027 tiles contain both retained and excluded patches. A TerraMind biomass model has not yet been trained.
+\end{itemize}
+
 \end{document}
