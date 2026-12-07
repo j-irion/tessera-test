@@ -3,7 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
-import shutil
+import re
 import subprocess
 import tarfile
 import zipfile
@@ -18,7 +18,6 @@ from download_biomassters_archives import NAMES, REPO, REVISION
 
 ARCHIVES = Path.home() / "tessera-test/data/biomassters_archive_01"
 DATA = Path.home() / "tessera-test/data/biomassters_paper_01"
-WORK = Path.home() / "tessera-test/data/biomassters_zip_work_01"
 SPLITS = {"train": "train", "validate": "val", "test": "test"}
 
 
@@ -26,6 +25,8 @@ def select_chips(rows):
     groups = defaultdict(set)
     all_splits = defaultdict(set)
     for row in rows:
+        if not re.fullmatch(r"[0-9a-f]{8}", row["chip_id"]):
+            raise ValueError(f"Invalid BioMassters chip ID: {row['chip_id']}")
         if row["split"] not in SPLITS:
             raise ValueError(f"Unknown split {row['split']}")
         all_splits[row["chip_id"]].add(row["split"])
@@ -72,29 +73,21 @@ def extract_targets():
 
 
 def extract_features(archive_name, directory, chips, zip_exe):
-    merged = WORK / (directory + "_merged.zip")
-    if merged.exists():
-        raise FileExistsError(f"Refusing to overwrite {merged}")
-    print(f"Joining split ZIP for {directory} (this needs temporary disk space)", flush=True)
-    subprocess.run([zip_exe, "-q", "-s", "0", str(ARCHIVES / archive_name), "--out", str(merged)], check=True)
     target_dir = DATA / directory
-    target_dir.mkdir(exist_ok=False)
-    with zipfile.ZipFile(merged) as z:
-        index = {}
-        for entry in z.infolist():
-            p = Path(entry.filename)
-            if len(p.parts) == 2 and p.parts[0] == directory and p.name.endswith("_S2_06.tif"):
-                if p.name in index:
-                    raise ValueError(f"Duplicate archive file: {p.name}")
-                index[p.name] = entry
-        for i, chip in enumerate(chips, 1):
-            name = f"{chip}_S2_06.tif"
-            if name not in index:
-                raise FileNotFoundError(f"Missing expected archive entry {directory}/{name}")
-            with z.open(index[name]) as source, (target_dir / name).open("xb") as dest:
-                shutil.copyfileobj(source, dest)
-            if i % 500 == 0 or i == len(chips):
-                print(f"Extracted {directory}: {i}/{len(chips)}", flush=True)
+    if target_dir.exists():
+        raise FileExistsError(f"Refusing to overwrite {target_dir}")
+    if any(not re.fullmatch(r"[0-9a-f]{8}", chip) for chip in chips):
+        raise ValueError("Invalid chip ID in extraction list")
+    file_list = DATA / f"{directory}_selected_files.txt"
+    with file_list.open("x") as f:
+        for chip in chips:
+            f.write(f"{directory}/{chip}_S2_06.tif\n")
+    print(f"Extracting {len(chips)} selected images from {archive_name}", flush=True)
+    subprocess.run([zip_exe, "x", str(ARCHIVES / archive_name), f"-o{DATA}", "-aos", "-bsp1", "-bb0",
+                    f"@{file_list}"], check=True)
+    missing = [chip for chip in chips if not (target_dir / f"{chip}_S2_06.tif").is_file()]
+    if missing:
+        raise FileNotFoundError(f"Missing {len(missing)} selected {directory} images, e.g. {missing[0]}")
 
 
 def validate_and_stats(groups):
@@ -125,18 +118,18 @@ def validate_and_stats(groups):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--zip", required=True, help="Path to Info-ZIP zip executable with split-archive support")
+    parser.add_argument("--7zip", required=True, dest="zip_exe", help="Path to 7-Zip executable with split-archive support")
     args = parser.parse_args()
-    if DATA.exists() or WORK.exists():
+    if DATA.exists():
         raise FileExistsError("Existing BioMassters preparation output; refusing to overwrite or mix data")
     verify_archives()
     with (ARCHIVES / "biomassters_chip_tracker.csv").open(newline="") as f:
         groups = select_chips(csv.DictReader(f))
     print("Official splits with available S2 month 06:", {k: len(v) for k, v in groups.items()}, flush=True)
-    DATA.mkdir(parents=True, exist_ok=False); WORK.mkdir(parents=True, exist_ok=False)
+    DATA.mkdir(parents=True, exist_ok=False)
     extract_targets()
-    extract_features("train_features.zip", "train_features", sorted(groups["train"] + groups["val"]), args.zip)
-    extract_features("test_features_splits.zip", "test_features", groups["test"], args.zip)
+    extract_features("train_features.zip", "train_features", sorted(groups["train"] + groups["val"]), args.zip_exe)
+    extract_features("test_features_splits.zip", "test_features", groups["test"], args.zip_exe)
     for split, chips in groups.items():
         with (DATA / f"{split}_Data_list.csv").open("x", newline="") as f:
             w = csv.writer(f); w.writerow(["chip_id"]); w.writerows([[c] for c in chips])

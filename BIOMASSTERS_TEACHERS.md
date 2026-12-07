@@ -12,17 +12,17 @@ The PANGAEA BioMassters loader otherwise silently replaces missing monthly image
 
 ## Data and execution
 
-`download_biomassters_archives.py` downloads the public IBM-NASA release to the separate `data/biomassters_archive_01/` directory, prints byte/percentage progress via aria2, verifies SHA-256, and preserves prior outputs. The run can be resumed with `--resume`. The release is approximately 200 GB compressed; extraction and merged split ZIPs need substantial additional disk space. Do not delete the source archives or merged files without an explicit decision.
+`download_biomassters_archives.py` downloads the public IBM-NASA release to the separate `data/biomassters_archive_01/` directory, prints byte/percentage progress via aria2, verifies SHA-256, and preserves prior outputs. The run can be resumed with `--resume`. The release is approximately 200 GB compressed; extraction needs additional disk space. Do not delete the source archives or merged files without an explicit decision.
 
 Once the archive download has finished successfully, run:
 
 ```bash
 cd ~/tessera-test
-.venv-v11/bin/python -u prepare_biomassters_data.py --zip /path/to/zip
+.venv-v11/bin/python -u prepare_biomassters_data.py --7zip /path/to/7za
 bash run_biomassters_teachers.sh
 ```
 
-The preparation verifies hashes, retains the official splits, extracts the chosen optical month and targets, validates inputs and labels, and computes training-only statistics. It uses new output directories and refuses to overwrite an existing preparation. It requires the Info-ZIP `zip` command to merge multi-part ZIP files.
+The preparation verifies hashes, retains the official splits, extracts the chosen optical month and targets, validates inputs and labels, and computes training-only statistics. It uses new output directories and refuses to overwrite an existing preparation. It requires 7-Zip with multi-part ZIP support and extracts only the selected Sentinel-2 month; it does not merge or alter the source archives.
 
 The launcher executes SSL4EO, DOFA and TerraMind sequentially, aborts on failure, and refuses to overwrite `data/runs/biomassters_paper_teachers_01/`. Its inputs are preflight-checked; it will not launch without a complete dataset. Logs, configs and checkpoints are separate from all previous work. Individual model, decoder, preprocessing and data smoke tests must pass before starting expensive training. The exact original method is not possible for dense regression; the deviations above are intentional, not hidden.
 

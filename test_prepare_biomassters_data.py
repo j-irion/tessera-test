@@ -12,37 +12,37 @@ from prepare_biomassters_data import select_chips
 class BioMasstersSplitsTest(unittest.TestCase):
     def test_selects_s2_month_six_and_keeps_official_splits(self):
         rows = [
-            {"chip_id": "a", "split": "train", "satellite": "S2", "filename": "a_S2_06.tif"},
-            {"chip_id": "a", "split": "train", "satellite": "S1", "filename": "a_S1_06.tif"},
-            {"chip_id": "b", "split": "validate", "satellite": "S2", "filename": "b_S2_06.tif"},
-            {"chip_id": "c", "split": "test", "satellite": "S2", "filename": "c_S2_06.tif"},
-            {"chip_id": "d", "split": "train", "satellite": "S2", "filename": "d_S2_05.tif"},
+            {"chip_id": "0000000a", "split": "train", "satellite": "S2", "filename": "0000000a_S2_06.tif"},
+            {"chip_id": "0000000a", "split": "train", "satellite": "S1", "filename": "0000000a_S1_06.tif"},
+            {"chip_id": "0000000b", "split": "validate", "satellite": "S2", "filename": "0000000b_S2_06.tif"},
+            {"chip_id": "0000000c", "split": "test", "satellite": "S2", "filename": "0000000c_S2_06.tif"},
+            {"chip_id": "0000000d", "split": "train", "satellite": "S2", "filename": "0000000d_S2_05.tif"},
         ]
-        self.assertEqual(select_chips(rows), {"train": ["a"], "val": ["b"], "test": ["c"]})
-        rows.append({"chip_id": "a", "split": "test", "satellite": "S1", "filename": "a_S1_01.tif"})
+        self.assertEqual(select_chips(rows), {"train": ["0000000a"], "val": ["0000000b"], "test": ["0000000c"]})
+        rows.append({"chip_id": "0000000a", "split": "test", "satellite": "S1", "filename": "0000000a_S1_01.tif"})
         with self.assertRaises(ValueError):
             select_chips(rows)
 
-    @unittest.skipUnless(os.environ.get("BIOMASSTERS_ZIP"), "Info-ZIP executable not supplied")
+    @unittest.skipUnless(os.environ.get("BIOMASSTERS_ZIP") and os.environ.get("BIOMASSTERS_7ZIP"), "ZIP test executables not supplied")
     def test_extract_from_real_split_zip_without_overwriting(self):
-        zip_exe = os.environ["BIOMASSTERS_ZIP"]
+        zip_exe, seven_zip = os.environ["BIOMASSTERS_ZIP"], os.environ["BIOMASSTERS_7ZIP"]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             source = root / "source/train_features"
             source.mkdir(parents=True)
             expected = os.urandom(200_000)
-            (source / "abc_S2_06.tif").write_bytes(expected)
-            archive, data, work = root / "archives", root / "data", root / "work"
-            for path in (archive, data, work):
+            (source / "0000000a_S2_06.tif").write_bytes(expected)
+            archive, data = root / "archives", root / "data"
+            for path in (archive, data):
                 path.mkdir()
             subprocess.run([zip_exe, "-q", "-0", "-r", "-s", "64k", str(archive / "train_features.zip"), "train_features"],
                            cwd=source.parent, check=True)
             self.assertTrue((archive / "train_features.z01").exists())
-            with patch.object(prep, "ARCHIVES", archive), patch.object(prep, "DATA", data), patch.object(prep, "WORK", work):
-                prep.extract_features("train_features.zip", "train_features", ["abc"], zip_exe)
-                self.assertEqual((data / "train_features/abc_S2_06.tif").read_bytes(), expected)
+            with patch.object(prep, "ARCHIVES", archive), patch.object(prep, "DATA", data):
+                prep.extract_features("train_features.zip", "train_features", ["0000000a"], seven_zip)
+                self.assertEqual((data / "train_features/0000000a_S2_06.tif").read_bytes(), expected)
                 with self.assertRaises(FileExistsError):
-                    prep.extract_features("train_features.zip", "train_features", ["abc"], zip_exe)
+                    prep.extract_features("train_features.zip", "train_features", ["0000000a"], seven_zip)
 
 
 if __name__ == "__main__":
