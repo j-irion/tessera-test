@@ -35,6 +35,10 @@ source .venv/bin/activate
 source env.sh
 export PYTHONPATH="$PANGAEA:$HOME/tessera-test${PYTHONPATH:+:$PYTHONPATH}"
 export PANGAEA_DIST_BACKEND=gloo
+for model in ssl4eo dofa terramind; do
+  echo "=== Real-data GPU smoke test: $model ==="
+  python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real
+done
 mkdir "$RUNS"
 
 run_teacher() {

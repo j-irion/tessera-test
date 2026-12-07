@@ -14,6 +14,8 @@ import numpy as np
 import rasterio
 import tifffile
 
+from download_biomassters_archives import NAMES, REPO, REVISION
+
 ARCHIVES = Path.home() / "tessera-test/data/biomassters_archive_01"
 DATA = Path.home() / "tessera-test/data/biomassters_paper_01"
 WORK = Path.home() / "tessera-test/data/biomassters_zip_work_01"
@@ -38,6 +40,9 @@ def select_chips(rows):
 
 def verify_archives():
     manifest = json.loads((ARCHIVES / "manifest.json").read_text())
+    if (manifest.get("repo") != REPO or manifest.get("revision") != REVISION or
+            [item["name"] for item in manifest.get("files", [])] != NAMES):
+        raise ValueError("Unexpected BioMassters archive manifest")
     for item in manifest["files"]:
         path = ARCHIVES / item["name"]
         if not path.is_file() or path.stat().st_size != item["size"] or Path(str(path) + ".aria2").exists():

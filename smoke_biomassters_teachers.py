@@ -1,6 +1,7 @@
 """Run one paper-sized synthetic GPU training step for a BioMassters teacher."""
 import argparse
 import logging
+import json
 from pathlib import Path
 
 import torch
@@ -19,6 +20,7 @@ SPECS = {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model", choices=SPECS)
+    parser.add_argument("--real", action="store_true", help="Use a prepared BioMassters chip and paper preprocessing")
     args = parser.parse_args()
     encoder_name, batch, lr, bands = SPECS[args.model]
     root = Path.home() / "pangaea-bench"
@@ -30,8 +32,24 @@ def main():
     decoder_cfg = OmegaConf.load(root / "configs/decoder/reg_upernet.yaml")
     model = instantiate(decoder_cfg, encoder=encoder, finetune=True).cuda().train()
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.05)
-    images = {"optical": torch.randn((batch, len(bands), 1, 224, 224), device="cuda")}
-    labels = torch.ones((batch, 256, 256), device="cuda")
+    if args.real:
+        data = Path.home() / "tessera-test/data/biomassters_paper_01"
+        stats = json.loads((data / "ready.json").read_text())["statistics"]
+        dataset_cfg = OmegaConf.load(root / "configs/dataset/biomassters.yaml")
+        dataset_cfg.root_path = str(data)
+        dataset_cfg.multi_temporal, dataset_cfg.temp = 1, 6
+        dataset_cfg.data_mean.optical, dataset_cfg.data_std.optical = stats["mean"], stats["std"]
+        dataset = instantiate(dataset_cfg, split="train")
+        preprocess_cfg = OmegaConf.load(root / "configs/preprocessing/cls_resize.yaml")
+        preprocess = instantiate(preprocess_cfg.train, dataset_cfg=dataset_cfg, encoder_cfg=cfg, _recursive_=False)
+        sample = preprocess(dataset[0])
+        images = {key: value.unsqueeze(0).repeat(batch, 1, 1, 1, 1).cuda() for key, value in sample["image"].items()}
+        labels = sample["target"].unsqueeze(0).repeat(batch, 1, 1).cuda()
+        if set(images) != {"optical"} or not torch.isfinite(images["optical"]).all() or not torch.isfinite(labels).all():
+            raise ValueError("Invalid real BioMassters preprocessing")
+    else:
+        images = {"optical": torch.randn((batch, len(bands), 1, 224, 224), device="cuda")}
+        labels = torch.ones((batch, 256, 256), device="cuda")
     prediction = model(images, output_shape=(256, 256)).squeeze(1)
     if prediction.shape != labels.shape:
         raise ValueError(f"Prediction/target shape mismatch: {prediction.shape}, {labels.shape}")
@@ -43,7 +61,7 @@ def main():
     if not gradients or not all(torch.isfinite(grad).all() for grad in gradients):
         raise ValueError("Encoder has missing or non-finite gradients")
     optimizer.step()
-    print(f"{args.model}: full FP32 fine-tuning step passed, batch={batch}, "
+    print(f"{args.model}: {'real' if args.real else 'synthetic'} full FP32 fine-tuning step passed, batch={batch}, "
           f"loss={loss.item():.4f}, peak={torch.cuda.max_memory_allocated() / 1024**3:.2f} GiB", flush=True)
 
 
