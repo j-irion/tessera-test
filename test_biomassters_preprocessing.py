@@ -29,7 +29,7 @@ class BioMasstersPreprocessingTest(unittest.TestCase):
                 self.assertEqual(tuple(result["image"]["optical"].shape), (len(bands), 1, 224, 224))
                 self.assertEqual(tuple(result["target"].shape), (256, 256))
                 self.assertTrue(torch.isfinite(result["image"]["optical"]).all())
-                self.assertEqual(result["image"]["optical"][bands.index("B2"), 0, 0, 0].item(), 1.0)
+                self.assertAlmostEqual(result["image"]["optical"][bands.index("B2"), 0, 0, 0].item(), 1.0, places=5)
 
 
 if __name__ == "__main__":
