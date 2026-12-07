@@ -4,10 +4,19 @@ from unittest.mock import patch
 
 import numpy as np
 
-from terramind_imagery_pilot import find_scenes, median_composite
+from terramind_imagery_pilot import find_scenes, median_composite, read_window
 
 
 class CompositeTest(unittest.TestCase):
+    @patch("terramind_imagery_pilot.WarpedVRT")
+    @patch("terramind_imagery_pilot.rasterio.open")
+    @patch("terramind_imagery_pilot.rasterio.Env")
+    def test_public_s3_is_read_without_credentials(self, env, source, vrt):
+        vrt.return_value.__enter__.return_value.read.return_value = np.ma.array([[4]])
+        result = read_window({"href": "s3://public/test.jp2"}, "EPSG:4326", None, None)
+        self.assertEqual(result.item(), 4)
+        self.assertEqual(env.call_args.kwargs["AWS_NO_SIGN_REQUEST"], "YES")
+
     def test_median_ignores_clouds_and_preserves_missing_pixels(self):
         images = [np.array([[[1, 100], [3, 10]]]), np.array([[[3, 6], [99, 20]]])]
         masks = [np.array([[True, False], [True, False]]), np.array([[True, True], [False, False]])]

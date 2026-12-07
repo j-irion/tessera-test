@@ -28,7 +28,7 @@ STAC = "https://earth-search.aws.element84.com/v1/search"
 
 
 def read_window(asset, crs, transform, resampling):
-    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="3"), rasterio.open(asset["href"]) as source:
+    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR", GDAL_HTTP_MAX_RETRY="3", AWS_NO_SIGN_REQUEST="YES"), rasterio.open(asset["href"]) as source:
         with WarpedVRT(source, crs=crs, transform=transform, width=224, height=224, resampling=resampling) as vrt:
             return vrt.read(1, masked=True)
 
