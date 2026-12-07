@@ -1,5 +1,17 @@
 # BioMassters paper-teacher fine-tuning
 
+## Current experiment: Sentinel-2 time series
+
+The single-month queue was stopped at the user's request; its partial SSL4EO checkpoint and logs are preserved. The current experiment uses all available monthly Sentinel-2 imagery from the original 12-month window, without geographic holdout and without additional augmentation. The same pretrained ViT-L teachers and their respective original m-So2Sat optimizer settings described below are retained. The official BioMassters chip splits are used, including chips without month 06 as long as they have at least one optical image. Sentinel-1 is not used.
+
+The PANGAEA BioMassters loader fills missing months with zeros but does not correctly mark them as missing. `biomassters_temporal.py` explicitly records optical-month availability and uses the same trainable encoder for each available month; output features are averaged with a missing-month mask before a shared UPerNet regression decoder. Mean aggregation is permutation invariant: it uses the set of available observations but does not model month ordering. MSE is used for dense biomass regression, and best checkpoints are selected by validation MSE. Activation checkpointing limits GPU memory but adds computation. This temporal decoder is an adaptation, not the classification head used in the paper.
+
+`prepare_biomassters_timeseries_data.py` extracts all available optical months from the verified archives into a new dataset directory, preserves the existing labels through read-only use of symlinked directories, and computes input mean and standard deviation across all available training images only. `run_biomassters_timeseries_teachers.sh` runs real-data GPU smoke tests, then fine-tunes SSL4EO, DOFA and TerraMind sequentially using their existing teacher-specific learning rates and batch sizes. `run_biomassters_timeseries_pipeline.sh` waits for preparation to complete and stops on failures. All time-series outputs are separate from the stopped run and existing results.
+
+The use of 12 monthly frames requires substantially more compute than the stopped single-month run. Measure the first epoch rather than assuming the single-month ETA. Validation and test splits remain the official BioMassters splits; this is not a geographic-transfer experiment.
+
+## Earlier single-month setup (stopped)
+
 ## Scope and provenance
 
 BioMassters is a separate dataset from HyBiomass: Finnish Sentinel-1/Sentinel-2 imagery and dense lidar-calibrated above-ground biomass labels. Do not mix it with `data/prepared/` or previous runs. This setup uses the original full 80/20 train/validation and official test split metadata from the IBM-NASA BioMassters release, restricted to chips with the same available Sentinel-2 month 06; no Sentinel-1 is used. It is not a full multi-temporal BioMassters reproduction.
