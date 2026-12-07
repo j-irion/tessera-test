@@ -1,7 +1,15 @@
+import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 
+import numpy as np
+import rasterio
+import tifffile
 import torch
+from hydra.utils import instantiate
+from omegaconf import OmegaConf
+from rasterio.transform import from_origin
 
 from biomassters_temporal import TemporalUPerNet
 
@@ -30,6 +38,31 @@ class TemporalAggregationTest(unittest.TestCase):
         self.assertEqual(sequence.grad[0, 0, 1].abs().sum().item(), 0)
         self.assertGreater(sequence.grad[1, 0, 1].abs().sum().item(), 0)
         self.assertIsNotNone(encoder.weight.grad)
+
+    def test_missing_month_mask_survives_preprocessing(self):
+        root = Path.home() / "pangaea-bench"
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory)
+            (data / "train_features").mkdir(); (data / "train_agbm").mkdir()
+            (data / "train_Data_list.csv").write_text("chip_id\nabc12345\n")
+            for month in (0, 11):
+                tifffile.imwrite(data / "train_features" / f"abc12345_S2_{month:02d}.tif",
+                                 np.ones((256, 256, 11), dtype=np.uint16))
+            with rasterio.open(data / "train_agbm/abc12345_agbm.tif", "w", driver="GTiff", height=256,
+                               width=256, count=1, dtype="float32", transform=from_origin(1, 1, 1, 1)) as label:
+                label.write(np.ones((256, 256), np.float32), 1)
+            cfg = OmegaConf.load(root / "configs/dataset/biomassters.yaml")
+            cfg._target_ = "biomassters_temporal.TemporalBioMassters"
+            cfg.root_path = str(data); cfg.multi_temporal = 12
+            cfg.data_mean.optical = [0.] * 11; cfg.data_std.optical = [1.] * 11
+            dataset = instantiate(cfg, split="train")
+            enc = OmegaConf.load(root / "configs/encoder/ssl4eo_mae_optical_vitl.yaml")
+            pre = OmegaConf.load(root / "configs/preprocessing/cls_resize.yaml")
+            pre.train._target_ = "biomassters_temporal.TemporalPreprocessor"
+            transform = instantiate(pre.train, dataset_cfg=cfg, encoder_cfg=enc, _recursive_=False)
+            optical = transform(dataset[0])["image"]["optical"]
+            self.assertEqual(tuple(optical.shape), (14, 12, 224, 224))
+            torch.testing.assert_close(optical[-1, :, 0, 0], torch.tensor([1.] + [0.] * 10 + [1.]))
 
     def test_rejects_all_missing_months(self):
         stub = SimpleNamespace()

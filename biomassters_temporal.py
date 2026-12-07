@@ -2,6 +2,8 @@
 from pathlib import Path
 
 import numpy as np
+import rasterio
+import tifffile
 import torch
 import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
@@ -13,14 +15,24 @@ from pangaea.engine.data_preprocessor import Preprocessor
 
 class TemporalBioMassters(BioMassters):
     def __getitem__(self, index):
-        data = super().__getitem__(index)
-        chip = self.id_list.iloc[index]
-        available = np.array([(Path(self.dir_features) / f"{chip}_S2_{month:02d}.tif").is_file()
-                              for month in range(self.multi_temporal)], dtype=bool)
-        if not available.any():
+        chip = str(self.id_list.iloc[index])
+        images, available = [], []
+        for month in range(self.multi_temporal):
+            path = Path(self.dir_features) / f"{chip}_S2_{month:02d}.tif"
+            present = path.is_file()
+            image = tifffile.imread(path) if present else np.zeros((self.img_size, self.img_size, 11), dtype=np.float32)
+            if image.shape != (self.img_size, self.img_size, 11) or not np.isfinite(image).all():
+                raise ValueError(f"Invalid optical imagery: {path}")
+            images.append(image); available.append(present)
+        if not any(available):
             raise ValueError(f"No optical observations for {chip}")
-        data["metadata"]["optical_available"] = available
-        return data
+        with rasterio.open(Path(self.dir_labels) / f"{chip}_agbm.tif") as label:
+            target = label.read(1, masked=True)
+            if np.ma.getmaskarray(target).any() or not np.isfinite(target.data).all():
+                raise ValueError(f"Invalid biomass labels for {chip}")
+        optical = np.moveaxis(np.stack(images).astype(np.float32), -1, 0)
+        return {"image": {"optical": torch.from_numpy(optical)}, "target": torch.from_numpy(target.data).float(),
+                "metadata": {"optical_available": np.asarray(available, dtype=bool)}}
 
 
 class TemporalPreprocessor(Preprocessor):
