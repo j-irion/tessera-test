@@ -40,12 +40,16 @@ mkdir "$RUNS"
 run_teacher() {
   local name=$1 encoder=$2 batch=$3 lr=$4 eval_interval=$5 bands=$6
   local output="$RUNS/$name"
+  local -a extra=()
+  if [[ "$name" == terramind ]]; then
+    extra=('~encoder.input_bands.sar')
+  fi
   mkdir "$output"
   echo "=== Fine-tuning $name: batch=$batch learning_rate=$lr ==="
   torchrun --standalone --nproc_per_node=1 pangaea/run.py \
     dataset=biomassters "dataset.root_path=$DATA" dataset.multi_temporal=1 dataset.temp=6 \
     "dataset.data_mean.optical=${stats[0]}" "dataset.data_std.optical=${stats[1]}" \
-    "encoder=$encoder" "encoder.input_bands=$bands" decoder=reg_upernet preprocessing=cls_resize \
+    "encoder=$encoder" "encoder.input_bands=$bands" "${extra[@]}" decoder=reg_upernet preprocessing=cls_resize \
     criterion=mse task=regression finetune=true seed=234 \
     "batch_size=$batch" test_batch_size=1 num_workers=4 test_num_workers=4 \
     "optimizer.lr=$lr" optimizer.weight_decay=0.05 task.trainer.n_epochs=50 \
