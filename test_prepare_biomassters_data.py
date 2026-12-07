@@ -28,15 +28,15 @@ class BioMasstersSplitsTest(unittest.TestCase):
         zip_exe, seven_zip = os.environ["BIOMASSTERS_ZIP"], os.environ["BIOMASSTERS_7ZIP"]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            source = root / "source/train_features"
+            source = root / "source/Volumes/Samsung/DrivenData/train_features"
             source.mkdir(parents=True)
             expected = os.urandom(200_000)
             (source / "0000000a_S2_06.tif").write_bytes(expected)
             archive, data = root / "archives", root / "data"
             for path in (archive, data):
                 path.mkdir()
-            subprocess.run([zip_exe, "-q", "-0", "-r", "-s", "64k", str(archive / "train_features.zip"), "train_features"],
-                           cwd=source.parent, check=True)
+            subprocess.run([zip_exe, "-q", "-0", "-r", "-s", "64k", str(archive / "train_features.zip"), "Volumes"],
+                           cwd=root / "source", check=True)
             self.assertTrue((archive / "train_features.z01").exists())
             with patch.object(prep, "ARCHIVES", archive), patch.object(prep, "DATA", data):
                 prep.extract_features("train_features.zip", "train_features", ["0000000a"], seven_zip)

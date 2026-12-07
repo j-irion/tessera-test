@@ -78,12 +78,32 @@ def extract_features(archive_name, directory, chips, zip_exe):
         raise FileExistsError(f"Refusing to overwrite {target_dir}")
     if any(not re.fullmatch(r"[0-9a-f]{8}", chip) for chip in chips):
         raise ValueError("Invalid chip ID in extraction list")
+    archive = ARCHIVES / archive_name
+    wanted = {f"{chip}_S2_06.tif" for chip in chips}
+    found = {}
+    duplicates = set()
+    with subprocess.Popen([zip_exe, "l", "-slt", "-ba", str(archive)], stdout=subprocess.PIPE,
+                          text=True) as listing:
+        for line in listing.stdout:
+            if line.startswith("Path = "):
+                path = Path(line.removeprefix("Path = ").strip())
+                if path.name in wanted and path.parent.name == directory:
+                    if path.name in found:
+                        duplicates.add(path.name)
+                    found[path.name] = str(path)
+        if listing.wait() != 0:
+            raise RuntimeError(f"Cannot list archive {archive}")
+    if duplicates:
+        raise ValueError(f"Duplicate archive entries, e.g. {next(iter(duplicates))}")
+    if len(found) != len(wanted):
+        raise FileNotFoundError(f"Missing {len(wanted) - len(found)} requested images in {archive}")
     file_list = DATA / f"{directory}_selected_files.txt"
     with file_list.open("x") as f:
-        for chip in chips:
-            f.write(f"{directory}/{chip}_S2_06.tif\n")
+        for name in sorted(wanted):
+            f.write(found[name] + "\n")
+    target_dir.mkdir(exist_ok=False)
     print(f"Extracting {len(chips)} selected images from {archive_name}", flush=True)
-    subprocess.run([zip_exe, "x", str(ARCHIVES / archive_name), f"-o{DATA}", "-aos", "-bsp1", "-bb0",
+    subprocess.run([zip_exe, "e", str(archive), f"-o{target_dir}", "-aos", "-bsp1", "-bb0",
                     f"@{file_list}"], check=True)
     missing = [chip for chip in chips if not (target_dir / f"{chip}_S2_06.tif").is_file()]
     if missing:
