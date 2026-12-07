@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model", choices=SPECS)
     parser.add_argument("--real", action="store_true", help="Use a prepared BioMassters chip and paper preprocessing")
+    parser.add_argument("--data", type=Path, default=Path.home() / "tessera-test/data/biomassters_paper_01")
     args = parser.parse_args()
     encoder_name, batch, lr, bands = SPECS[args.model]
     root = Path.home() / "pangaea-bench"
@@ -33,7 +34,7 @@ def main():
     model = instantiate(decoder_cfg, encoder=encoder, finetune=True).cuda().train()
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.05)
     if args.real:
-        data = Path.home() / "tessera-test/data/biomassters_paper_01"
+        data = args.data
         stats = json.loads((data / "ready.json").read_text())["statistics"]
         dataset_cfg = OmegaConf.load(root / "configs/dataset/biomassters.yaml")
         dataset_cfg.root_path = str(data)
