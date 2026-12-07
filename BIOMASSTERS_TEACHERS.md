@@ -1,16 +1,20 @@
 # BioMassters paper-teacher fine-tuning
 
-## Current experiment: Sentinel-2 time series
+## Time-series experiment (stopped)
 
-The single-month queue was stopped at the user's request; its partial SSL4EO checkpoint and logs are preserved. The current experiment uses all available monthly Sentinel-2 imagery from the original 12-month window, without geographic holdout and without additional augmentation. The same pretrained ViT-L teachers and their respective original m-So2Sat optimizer settings described below are retained. The official BioMassters chip splits are used, including chips without month 06 as long as they have at least one optical image. Sentinel-1 is not used.
+The time-series queue was stopped at the user's request during its first SSL4EO epoch; its checkpoint, logs and prepared data are preserved. It used all available monthly Sentinel-2 imagery from the original 12-month window, without geographic holdout and without additional augmentation. The same pretrained ViT-L teachers and their respective original m-So2Sat optimizer settings described below are retained. The official BioMassters chip splits are used, including chips without month 06 as long as they have at least one optical image. Sentinel-1 is not used.
 
 The PANGAEA BioMassters loader fills missing months with zeros but does not correctly mark them as missing. `biomassters_temporal.py` explicitly records optical-month availability and uses the same trainable encoder for each available month; output features are averaged with a missing-month mask before a shared UPerNet regression decoder. Mean aggregation is permutation invariant: it uses the set of available observations but does not model month ordering. MSE is used for dense biomass regression, and best checkpoints are selected by validation MSE. Activation checkpointing limits GPU memory but adds computation. This temporal decoder is an adaptation, not the classification head used in the paper.
 
 `prepare_biomassters_timeseries_data.py` extracts all available optical months from the verified archives into a new dataset directory, preserves the existing labels through read-only use of symlinked directories, and computes input mean and standard deviation across all available training images only. `run_biomassters_timeseries_teachers.sh` runs real-data GPU smoke tests, then fine-tunes SSL4EO, DOFA and TerraMind sequentially using their existing teacher-specific learning rates and batch sizes. `run_biomassters_timeseries_pipeline.sh` waits for preparation to complete and stops on failures. All time-series outputs are separate from the stopped run and existing results.
 
-The use of 12 monthly frames requires substantially more compute than the stopped single-month run. Measure the first epoch rather than assuming the single-month ETA. Validation and test splits remain the official BioMassters splits; this is not a geographic-transfer experiment.
+The use of 12 monthly frames requires substantially more compute than the single-month run. Validation and test splits remain the official BioMassters splits; this is not a geographic-transfer experiment.
 
-## Earlier single-month setup (stopped)
+## Current single-month continuation
+
+`run_biomassters_teachers.sh --resume-ssl /path/to/checkpoint__best.pth` continues the saved SSL4EO run and then starts DOFA and TerraMind sequentially, with outputs in the separate `data/runs/biomassters_singlemonth_continue_01/` directory. PANGAEA saves its best checkpoint before training the labeled epoch but its loader resumes at `epoch + 1`; `adjust_pangaea_resume.py` verifies the optimizer update count and writes a new checkpoint with the corrected epoch boundary, preserving the original and the optimizer/scheduler state. PANGAEA does not save all random-number-generator state, so the resumed training is not bit-for-bit identical to an uninterrupted run.
+
+## Single-month setup
 
 ## Scope and provenance
 

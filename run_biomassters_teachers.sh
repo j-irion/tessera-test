@@ -5,6 +5,15 @@ set -euo pipefail
 PANGAEA="$HOME/pangaea-bench"
 DATA="$HOME/tessera-test/data/biomassters_paper_01"
 RUNS="$HOME/tessera-test/data/runs/biomassters_paper_teachers_01"
+SSL_SOURCE=""
+if [[ $# -gt 0 ]]; then
+  if [[ $# -ne 2 || "$1" != "--resume-ssl" || ! -f "$2" ]]; then
+    echo "Usage: $0 [--resume-ssl /path/to/checkpoint__best.pth]" >&2
+    exit 2
+  fi
+  SSL_SOURCE=$2
+  RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
+fi
 if [[ ! -f "$DATA/ready.json" ]]; then
   echo "BioMassters is not prepared; see BIOMASSTERS_TEACHERS.md. No training started." >&2
   exit 1
@@ -40,6 +49,10 @@ for model in ssl4eo dofa terramind; do
   python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real
 done
 mkdir "$RUNS"
+if [[ -n "$SSL_SOURCE" ]]; then
+  python -u "$HOME/tessera-test/adjust_pangaea_resume.py" "$SSL_SOURCE" "$RUNS/resume_ssl4eo.pt" \
+    --ready "$DATA/ready.json" --batch-size 4
+fi
 
 run_teacher() {
   local name=$1 encoder=$2 batch=$3 lr=$4 eval_interval=$5 bands=$6
@@ -47,6 +60,8 @@ run_teacher() {
   local -a extra=()
   if [[ "$name" == terramind ]]; then
     extra=('~encoder.input_bands.sar')
+  elif [[ "$name" == ssl4eo && -n "$SSL_SOURCE" ]]; then
+    extra=("ckpt_dir=$RUNS/resume_ssl4eo.pt")
   fi
   mkdir "$output"
   echo "=== Fine-tuning $name: batch=$batch learning_rate=$lr ==="
