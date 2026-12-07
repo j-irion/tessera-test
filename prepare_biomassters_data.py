@@ -73,13 +73,19 @@ def extract_targets():
 
 
 def extract_features(archive_name, directory, chips, zip_exe):
+    extract_selected_features(archive_name, directory, [f"{chip}_S2_06.tif" for chip in chips], zip_exe)
+
+
+def extract_selected_features(archive_name, directory, filenames, zip_exe):
     target_dir = DATA / directory
     if target_dir.exists():
         raise FileExistsError(f"Refusing to overwrite {target_dir}")
-    if any(not re.fullmatch(r"[0-9a-f]{8}", chip) for chip in chips):
-        raise ValueError("Invalid chip ID in extraction list")
+    if any(not re.fullmatch(r"[0-9a-f]{8}_S2_(0[0-9]|1[01])\.tif", name) for name in filenames):
+        raise ValueError("Invalid BioMassters optical filename")
     archive = ARCHIVES / archive_name
-    wanted = {f"{chip}_S2_06.tif" for chip in chips}
+    wanted = set(filenames)
+    if len(wanted) != len(filenames):
+        raise ValueError("Duplicate filenames requested")
     found = {}
     duplicates = set()
     with subprocess.Popen([zip_exe, "l", "-slt", "-ba", str(archive)], stdout=subprocess.PIPE,
@@ -102,10 +108,10 @@ def extract_features(archive_name, directory, chips, zip_exe):
         for name in sorted(wanted):
             f.write(found[name] + "\n")
     target_dir.mkdir(exist_ok=False)
-    print(f"Extracting {len(chips)} selected images from {archive_name}", flush=True)
+    print(f"Extracting {len(filenames)} selected images from {archive_name}", flush=True)
     subprocess.run([zip_exe, "e", str(archive), f"-o{target_dir}", "-aos", "-bsp1", "-bb0",
                     f"@{file_list}"], check=True)
-    missing = [chip for chip in chips if not (target_dir / f"{chip}_S2_06.tif").is_file()]
+    missing = [name for name in filenames if not (target_dir / name).is_file()]
     if missing:
         raise FileNotFoundError(f"Missing {len(missing)} selected {directory} images, e.g. {missing[0]}")
 
