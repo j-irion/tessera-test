@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Paper teacher settings, adapted explicitly to dense spatial regression.
+set -euo pipefail
+
+PANGAEA="$HOME/pangaea-bench"
+DATA="$HOME/tessera-test/data/biomassters_paper_01"
+RUNS="$HOME/tessera-test/data/runs/biomassters_paper_teachers_01"
+if [[ ! -f "$DATA/ready.json" ]]; then
+  echo "BioMassters is not prepared; see BIOMASSTERS_TEACHERS.md. No training started." >&2
+  exit 1
+fi
+if [[ -e "$RUNS" ]]; then
+  echo "Refusing to overwrite existing teacher runs: $RUNS" >&2
+  exit 1
+fi
+for file in pretrained_models/B13_vitl16_mae_ep99.pth pretrained_models/DOFA_ViT_large_e100.pth pretrained_models/TerraMind_v1_large.pt; do
+  [[ -f "$PANGAEA/$file" ]] || { echo "Missing pretrained weights: $PANGAEA/$file" >&2; exit 1; }
+done
+for split in train val test; do
+  [[ -s "$DATA/${split}_Data_list.csv" ]] || { echo "Missing $split split" >&2; exit 1; }
+done
+readarray -t stats < <("$PANGAEA/.venv/bin/python" - "$DATA/ready.json" <<'PY'
+import json, math, sys
+s = json.load(open(sys.argv[1]))["statistics"]
+for key in ("mean", "std"):
+    values = s[key]
+    if len(values) != 11 or not all(math.isfinite(v) and (key != "std" or v > 0) for v in values):
+        raise ValueError(f"Invalid optical {key} statistics")
+    print("[" + ",".join(map(str, values)) + "]")
+PY
+)
+[[ ${#stats[@]} == 2 ]] || { echo "Invalid statistics" >&2; exit 1; }
+cd "$PANGAEA"
+source .venv/bin/activate
+source env.sh
+export PYTHONPATH="$PANGAEA:$HOME/tessera-test${PYTHONPATH:+:$PYTHONPATH}"
+export PANGAEA_DIST_BACKEND=gloo
+mkdir "$RUNS"
+
+run_teacher() {
+  local name=$1 encoder=$2 batch=$3 lr=$4 eval_interval=$5 bands=$6
+  local output="$RUNS/$name"
+  mkdir "$output"
+  echo "=== Fine-tuning $name: batch=$batch learning_rate=$lr ==="
+  torchrun --standalone --nproc_per_node=1 pangaea/run.py \
+    dataset=biomassters "dataset.root_path=$DATA" dataset.multi_temporal=1 dataset.temp=6 \
+    "dataset.data_mean.optical=${stats[0]}" "dataset.data_std.optical=${stats[1]}" \
+    "encoder=$encoder" "encoder.input_bands=$bands" decoder=reg_upernet preprocessing=cls_resize \
+    criterion=mse task=regression finetune=true seed=234 \
+    "batch_size=$batch" test_batch_size=1 num_workers=4 test_num_workers=4 \
+    "optimizer.lr=$lr" optimizer.weight_decay=0.05 task.trainer.n_epochs=50 \
+    "task.trainer.eval_interval=$eval_interval" task.trainer.ckpt_interval=50 \
+    task.trainer.precision=fp32 task.trainer.best_metric_key=MSE task.evaluator.inference_mode=whole \
+    "work_dir=$output" 2>&1 | tee "$output/launcher.log"
+}
+
+run_teacher ssl4eo ssl4eo_mae_optical_vitl 4 1e-5 1 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B9,B10,B11,B12]}'
+run_teacher dofa dofa_large 4 1e-5 1 '{optical:[B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12]}'
+run_teacher terramind terramind_large 8 1e-4 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
