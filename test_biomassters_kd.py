@@ -1,3 +1,5 @@
+import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -5,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from biomassters_kd import Student, View, subsets
+from biomassters_kd import Student, View, read_manifest, subsets
 
 
 class KdTest(unittest.TestCase):
@@ -30,6 +32,18 @@ class KdTest(unittest.TestCase):
             self.assertEqual(view[0][2], 3)
             self.assertTrue(torch.all(view[0][1] == 3))
             self.assertTrue(torch.all(view[1][1] == 1))
+
+    def test_manifest_checksum_detects_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            manifest = root / "random10.json"
+            manifest.write_text(json.dumps({"chip_ids": ["a", "b"]}))
+            digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+            (root / "replication_plan.json").write_text(json.dumps({"subsets": {"random10": {"manifest_sha256": digest}}}))
+            self.assertEqual(read_manifest(root, "random10"), ["a", "b"])
+            manifest.write_text(json.dumps({"chip_ids": ["a", "c"]}))
+            with self.assertRaises(ValueError):
+                read_manifest(root, "random10")
 
     def test_student_dense_forward_backward(self):
         torch.set_num_threads(1)

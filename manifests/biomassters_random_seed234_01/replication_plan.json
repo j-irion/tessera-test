@@ -1,0 +1,85 @@
+{
+  "seed": 234,
+  "training_chips": 6531,
+  "source": "March BioMassters training split",
+  "training_order_sha256": "4c17d4742f3ce9009e114a516d1c10af9e344cbcd5a119667b2a6d508837f1e0",
+  "random50_partition": [
+    "random50",
+    "random50_02"
+  ],
+  "random10_partition": [
+    "random10",
+    "random10_02",
+    "random10_03",
+    "random10_04",
+    "random10_05",
+    "random10_06",
+    "random10_07",
+    "random10_08",
+    "random10_09",
+    "random10_10"
+  ],
+  "subsets": {
+    "random50": {
+      "count": 3265,
+      "ordered_chip_ids_sha256": "72cabdf514ae4cd1788960801f3fcff8a6b669bc261e2f634a045023b0c9a265",
+      "manifest_sha256": "e3b7bdea18c4573d06d173c38403820daca4caecb94c97a8c3a22344417a605b"
+    },
+    "random50_02": {
+      "count": 3266,
+      "ordered_chip_ids_sha256": "3a85752f1fbff4e014436e2c6a64b1fe7acdd190075d23f6f5ec7c0af1a4430d",
+      "manifest_sha256": "38a3b5fed28456014fa836f7187d939eeb0b2afff74af194efafa5e6f7ecf13d"
+    },
+    "random10": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "461e9036d0f2491aaf320079aacaa11ec58319ed270429a35d26ecde4c994a6a",
+      "manifest_sha256": "4c218a69d4bb668cf7b23a59864592d3254f641faadc542ce92023e0a65b1868"
+    },
+    "random10_02": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "fad23587d6397edd84dd548699c35f553108aef6d137c4b684427ccacaec7a55",
+      "manifest_sha256": "1ce333f9479c5eb1285de4cbff19fe2d853efc24e8da7033a9a671e5ecfe5d46"
+    },
+    "random10_03": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "d18db02c48f46b9170a0c7d21d0e12d678dbcb34434736e453066a34dde10c09",
+      "manifest_sha256": "023f92fcbd12ce30e82e11537a3a5924614a69a4cee035c3a2a6929bc375ba69"
+    },
+    "random10_04": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "cf125dbc820870ec59ed0133926d9bc380752e788a152b8ce958ec8efcd9f8e1",
+      "manifest_sha256": "d302ffb74e3ef8ec36673a21462e6d0cec9413538b17ddaef4eb8a38269607ae"
+    },
+    "random10_05": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "ab3bd28e7f66c6fd82f0135c91c1b9fe8dae825bef7331d91efeb2008956a39f",
+      "manifest_sha256": "e1bb83371c400b1f3b69fe3d1656ff595777964a497678d9b91e54cf855a56bc"
+    },
+    "random10_06": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "dd758e89cff239ef1631bfd6c0917147879a25b9584b79c322dc20e948b87154",
+      "manifest_sha256": "963d076b94e5fbc5b2db814c2c647142325242fea185153afc820601810495c6"
+    },
+    "random10_07": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "d0075567c79f7fce45febd89d59b3529a5a708a484de57b88cdee3f9dcdf67b7",
+      "manifest_sha256": "fe27d290eb23b843f654618c8a3cebccec18c6feaf8eccb75a86c86c1d42fb82"
+    },
+    "random10_08": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "c029296fded3aee83111ba4e071334f9a77ba7e1b0802de284cdd5e8c5c3ad9c",
+      "manifest_sha256": "0ab248f977b88e90d676053bb0c8cf4f12f10b6053685b2dd3e0403f2bb183e8"
+    },
+    "random10_09": {
+      "count": 653,
+      "ordered_chip_ids_sha256": "50578c31124d348b2d07d7b557fe6bc0b0df0b37f46340efc1d253b36b238362",
+      "manifest_sha256": "919f4835316bbf3f005fad979b391212c74eafd75a7323a3b8c826cf6a459d05"
+    },
+    "random10_10": {
+      "count": 654,
+      "ordered_chip_ids_sha256": "0722d8b761a0a7f10821f1299492705933d9a7fba300bfa3d3553cf766f544c9",
+      "manifest_sha256": "e0b5b08d34bbd678ddb56594422d8614b698ae4a0c8fc79423873fe664b2087c"
+    }
+  },
+  "note": "Within each budget folds partition all training chips; different budgets necessarily overlap."
+}

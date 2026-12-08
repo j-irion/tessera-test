@@ -22,7 +22,7 @@ ROOT = Path.home() / "tessera-test/data"
 DATA = ROOT / "biomassters_paper_01"
 PANGAEA = Path.home() / "pangaea-bench"
 TEACHERS = ROOT / "runs/biomassters_singlemonth_regularized_01"
-RUN = ROOT / "runs/biomassters_kd_random_seed234_01"
+RUN = Path(os.environ.get("BIOMASSTERS_KD_RUN", str(ROOT / "runs/biomassters_kd_random_seed234_01")))
 SEED = 234
 
 
@@ -110,6 +110,16 @@ def hash_ids(chips):
     return hashlib.sha256("\n".join(chips).encode()).hexdigest()
 
 
+def read_manifest(run, budget):
+    contents = (run / f"{budget}.json").read_bytes()
+    plan_path = run / "replication_plan.json"
+    if budget != "full" and plan_path.exists():
+        expected = json.loads(plan_path.read_text())["subsets"][budget]["manifest_sha256"]
+        if hashlib.sha256(contents).hexdigest() != expected:
+            raise ValueError(f"Subset manifest checksum mismatch: {budget}")
+    return json.loads(contents)["chip_ids"]
+
+
 def prepare_manifests(cfg):
     chips = ids(instantiate(cfg, split="train"))
     if RUN.exists():
@@ -174,7 +184,7 @@ def train(name, budget, cfg, epochs=50, batch_size=8):
     path = RUN / "students" / f"{name}_{budget}"
     if path.exists(): raise FileExistsError(f"Refusing to overwrite {path}")
     raw = instantiate(cfg, split="train"); all_ids = ids(raw)
-    manifest = json.loads((RUN / f"{budget}.json").read_text())["chip_ids"]
+    manifest = read_manifest(RUN, budget)
     lookup = {name: i for i, name in enumerate(all_ids)}
     if len(manifest) != len(set(manifest)) or not set(manifest) <= set(all_ids): raise ValueError("Invalid subset manifest")
     indices = [lookup[c] for c in manifest]
