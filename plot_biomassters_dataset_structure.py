@@ -12,7 +12,7 @@ import tifffile
 
 ROOT = Path.home() / "tessera-test/data"
 DATA = ROOT / "biomassters_paper_01"
-OUTPUT = ROOT / "biomassters_dataset_structure_01"
+OUTPUT = ROOT / "biomassters_dataset_structure_02"
 LAGS = np.array([1, 2, 4, 8, 16, 32, 64, 128])
 
 
@@ -93,10 +93,11 @@ def main():
     for arr, label, color in [(values, "Reference pixels (sampled)", "#397a9f"),
                               (means, "Mean biomass per chip", "#e68b36")]:
         x, y = ecdf_curve(arr); ax.plot(x, y*100, label=label, color=color, linewidth=2)
+    xmax = float(np.quantile(values, .999))
     ax.set(xlabel="Reference biomass (Mg/ha)", ylabel="Observations at or below value (%)",
-           title="Continuous distribution of biomass", ylim=(0, 100))
+           title="Continuous distribution of biomass", xlim=(0, xmax), ylim=(0, 100))
     ax.legend(frameon=False)
-    fig.text(.5, -.02, f"{len(chips):,} training chips · 256 random pixels per chip · no biomass classes", ha="center", fontsize=9)
+    fig.text(.5, -.02, f"{len(chips):,} training chips · 256 random pixels per chip · x-axis ends at sampled pixel 99.9th percentile ({xmax:.0f} Mg/ha)", ha="center", fontsize=8)
     save(fig, "biomassters_biomass_cdf")
 
     fig, ax = plt.subplots(figsize=(7.1, 5), layout="constrained")
