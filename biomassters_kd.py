@@ -1,0 +1,241 @@
+"""One-seed BioMassters dense student baselines and teacher-only regression KD."""
+import argparse
+import hashlib
+import json
+import math
+import os
+import random
+from pathlib import Path
+
+import numpy as np
+import timm
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from hydra.utils import instantiate
+from omegaconf import OmegaConf
+from torch.utils.data import DataLoader, Dataset
+
+from smoke_biomassters_teachers import SPECS
+
+ROOT = Path.home() / "tessera-test/data"
+DATA = ROOT / "biomassters_paper_01"
+PANGAEA = Path.home() / "pangaea-bench"
+TEACHERS = ROOT / "runs/biomassters_singlemonth_regularized_01"
+RUN = ROOT / "runs/biomassters_kd_random_seed234_01"
+SEED = 234
+
+
+def subsets(chips, seed=SEED):
+    if len(chips) < 10 or len(chips) != len(set(chips)):
+        raise ValueError("Training chips must be unique and nonempty")
+    order = np.random.default_rng(seed).permutation(len(chips))
+    n10, n50 = len(chips)//10, len(chips)//2
+    return {"full": list(chips), "random10": [chips[i] for i in order[:n10]],
+            "random50": [chips[i] for i in order[n10:n10+n50]]}
+
+
+def fix_seed(seed):
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+
+def configurations():
+    stats = json.loads((DATA / "ready.json").read_text())["statistics"]
+    cfg = OmegaConf.load(PANGAEA / "configs/dataset/biomassters.yaml")
+    cfg.root_path = str(DATA); cfg.multi_temporal = 1; cfg.temp = 6
+    cfg.data_mean.optical = stats["mean"]; cfg.data_std.optical = stats["std"]
+    return cfg
+
+
+def preprocessor(cfg, bands):
+    p = OmegaConf.load(PANGAEA / "configs/preprocessing/cls_resize.yaml")
+    encoder_cfg = OmegaConf.create({"input_size": 224, "input_bands": {"optical": list(bands)}})
+    return instantiate(p.val, dataset_cfg=cfg, encoder_cfg=encoder_cfg, _recursive_=False)
+
+
+def student_bands(cfg):
+    return [band for band in cfg.bands.optical if band != "CLP"]
+
+
+class View(Dataset):
+    def __init__(self, dataset, prep, indices, cache=None):
+        self.dataset, self.prep, self.indices, self.cache_path = dataset, prep, indices, cache
+        self.cache = None
+
+    def __len__(self):
+        return len(self.indices)
+
+    def __getitem__(self, i):
+        index = int(self.indices[i]); sample = self.prep(self.dataset[index])
+        image = sample["image"]["optical"][:, 0]
+        if self.cache_path is None:
+            target = sample["target"]
+        else:
+            if self.cache is None:
+                self.cache = np.load(self.cache_path, mmap_mode="r", allow_pickle=False)
+            target = torch.from_numpy(np.array(self.cache[index], copy=True))
+        if not torch.isfinite(image).all() or not torch.isfinite(target).all():
+            raise ValueError(f"Invalid image or target at index {index}")
+        return image, target, index
+
+
+class Student(nn.Module):
+    def __init__(self, channels=10):
+        super().__init__()
+        self.encoder = timm.create_model("mobilenetv3_large_075", pretrained=False, in_chans=channels, features_only=True)
+        self.lateral = nn.ModuleList(nn.Conv2d(c, 64, 1) for c in self.encoder.feature_info.channels()[1:])
+        self.head = nn.Sequential(nn.Conv2d(64, 64, 3, padding=1), nn.ReLU(), nn.Conv2d(64, 1, 1))
+
+    def forward(self, image):
+        features = self.encoder(image)[1:]
+        x = self.lateral[-1](features[-1])
+        for layer, feature in zip(reversed(self.lateral[:-1]), reversed(features[:-1])):
+            x = F.interpolate(x, size=feature.shape[-2:], mode="bilinear", align_corners=False) + layer(feature)
+        x = self.head(x)
+        return F.interpolate(x, size=(256, 256), mode="bilinear", align_corners=False)[:, 0]
+
+
+def loader(dataset, batch, shuffle=False):
+    generator = torch.Generator().manual_seed(SEED)
+    return DataLoader(dataset, batch_size=batch, shuffle=shuffle, num_workers=4, pin_memory=True, generator=generator)
+
+
+def ids(dataset):
+    return list(dataset.id_list.astype(str))
+
+
+def hash_ids(chips):
+    return hashlib.sha256("\n".join(chips).encode()).hexdigest()
+
+
+def prepare_manifests(cfg):
+    chips = ids(instantiate(cfg, split="train"))
+    if RUN.exists():
+        raise FileExistsError(f"Refusing to overwrite {RUN}")
+    RUN.mkdir(parents=True, exist_ok=False)
+    result = subsets(chips)
+    for name, items in result.items():
+        (RUN / f"{name}.json").write_text(json.dumps({"seed": SEED, "method": "uniform random without replacement; disjoint budgets" if name != "full" else "full train", "chip_ids": items}, indent=2) + "\n")
+    print("Prepared manifests", {k: len(v) for k, v in result.items()}, flush=True)
+
+
+def cache_teacher(name, cfg):
+    raw = instantiate(cfg, split="train"); chips = ids(raw)
+    expected = json.loads((RUN / "full.json").read_text())["chip_ids"]
+    if chips != expected:
+        raise ValueError("Training chip ordering changed")
+    paths = list((TEACHERS / name).rglob("checkpoint__best.pth"))
+    if len(paths) != 1:
+        raise ValueError(f"Expected exactly one best regularized {name} checkpoint")
+    directory = RUN / "cache"; directory.mkdir(exist_ok=True)
+    path, temporary, marker = directory / f"{name}.npy", directory / f"{name}.npy.part", directory / f"{name}.json"
+    if path.exists() or temporary.exists() or marker.exists():
+        raise FileExistsError(f"Refusing to overwrite cache for {name}")
+    encoder_name, _, _, bands = SPECS[name]
+    enc_cfg = OmegaConf.load(PANGAEA / "configs/encoder" / (encoder_name + ".yaml")); enc_cfg.input_bands = {"optical": bands}
+    encoder = instantiate(enc_cfg)
+    dec_cfg = OmegaConf.load(PANGAEA / "configs/decoder/reg_upernet.yaml")
+    model = instantiate(dec_cfg, encoder=encoder, finetune=True)
+    checkpoint = torch.load(paths[0], map_location="cpu", weights_only=False, mmap=True)
+    model.load_state_dict(checkpoint["model"], strict=True); epoch = int(checkpoint["epoch"]); del checkpoint
+    model = model.cuda().eval()
+    view = View(raw, preprocessor(cfg, bands), list(range(len(raw))))
+    data = loader(view, 4)
+    cache = np.lib.format.open_memmap(temporary, mode="w+", dtype=np.float32, shape=(len(raw), 256, 256))
+    with torch.inference_mode():
+        for image, _, idx in data:
+            pred = model({"optical": image.cuda(non_blocking=True).unsqueeze(2)}, output_shape=(256, 256))[:, 0]
+            if not torch.isfinite(pred).all(): raise ValueError("Non-finite teacher output")
+            cache[idx.numpy()] = pred.cpu().numpy()
+            if int(idx[-1])+1 == len(raw) or (int(idx[-1])+1) % 400 == 0:
+                print(f"{name} teacher cache {int(idx[-1])+1}/{len(raw)}", flush=True)
+    cache.flush(); del cache
+    os.replace(temporary, path)
+    marker.write_text(json.dumps({"teacher": name, "checkpoint": str(paths[0]), "epoch": epoch,
+        "train_ids_sha256": hash_ids(chips), "shape": [len(raw), 256, 256], "dtype": "float32"}, indent=2) + "\n")
+    print(f"Completed {name} cache {path}", flush=True)
+
+
+def validate(model, dataloader):
+    model.eval(); total = 0.; count = 0
+    with torch.inference_mode():
+        for image, target, _ in dataloader:
+            prediction = model(image.cuda(non_blocking=True)); target = target.cuda(non_blocking=True)
+            if not torch.isfinite(prediction).all(): raise ValueError("Non-finite student prediction")
+            total += F.mse_loss(prediction, target, reduction="sum").item(); count += target.numel()
+    if not count: raise ValueError("No evaluation pixels")
+    return total / count
+
+
+def train(name, budget, cfg, epochs=50, batch_size=8):
+    if name not in ("supervised", *SPECS): raise ValueError(name)
+    path = RUN / "students" / f"{name}_{budget}"
+    if path.exists(): raise FileExistsError(f"Refusing to overwrite {path}")
+    raw = instantiate(cfg, split="train"); all_ids = ids(raw)
+    manifest = json.loads((RUN / f"{budget}.json").read_text())["chip_ids"]
+    lookup = {name: i for i, name in enumerate(all_ids)}
+    if len(manifest) != len(set(manifest)) or not set(manifest) <= set(all_ids): raise ValueError("Invalid subset manifest")
+    indices = [lookup[c] for c in manifest]
+    cache = None
+    if name != "supervised":
+        cache = RUN / "cache" / f"{name}.npy"; meta = json.loads(cache.with_suffix(".json").read_text())
+        if meta["train_ids_sha256"] != hash_ids(all_ids) or meta["shape"] != [len(all_ids), 256, 256]: raise ValueError("Teacher cache provenance mismatch")
+        probe = np.load(cache, mmap_mode="r", allow_pickle=False)
+        if list(probe.shape) != meta["shape"] or probe.dtype != np.float32: raise ValueError("Teacher cache shape mismatch")
+        del probe
+    val = instantiate(cfg, split="val"); test = instantiate(cfg, split="test")
+    prep = preprocessor(cfg, student_bands(cfg))
+    train_data = View(raw, prep, indices, cache)
+    train_loader = loader(train_data, batch_size, True)
+    val_loader = loader(View(val, prep, list(range(len(val)))), batch_size)
+    test_loader = loader(View(test, prep, list(range(len(test)))), batch_size)
+    fix_seed(SEED)
+    model = Student(len(student_bands(cfg))).cuda()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4, weight_decay=.05)
+    steps = len(train_loader)*epochs
+    schedule = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[int(steps*.6), int(steps*.9)], gamma=.1)
+    path.mkdir(parents=True, exist_ok=False)
+    history = []; best = math.inf; best_epoch = 0
+    for epoch in range(1, epochs+1):
+        model.train(); total = 0.; count = 0
+        for image, target, _ in train_loader:
+            image = image.cuda(non_blocking=True); target = target.cuda(non_blocking=True)
+            pred = model(image); loss = F.mse_loss(pred, target)
+            if not torch.isfinite(loss): raise ValueError("Non-finite training loss")
+            optimizer.zero_grad(set_to_none=True); loss.backward(); optimizer.step(); schedule.step()
+            total += loss.item()*len(image); count += len(image)
+        val_mse = validate(model, val_loader)
+        row = {"epoch": epoch, "train_mse": total/count, "val_mse": val_mse, "val_rmse": math.sqrt(val_mse), "lr": optimizer.param_groups[0]["lr"]}
+        history.append(row); print(f"{name} {budget}: " + json.dumps(row), flush=True)
+        if val_mse < best:
+            best, best_epoch = val_mse, epoch
+            torch.save(model.state_dict(), path / "student_best.pth.tmp")
+            os.replace(path / "student_best.pth.tmp", path / "student_best.pth")
+        (path / "history.json").write_text(json.dumps(history, indent=2) + "\n")
+    model.load_state_dict(torch.load(path / "student_best.pth", map_location="cuda", weights_only=True))
+    test_mse = validate(model, test_loader)
+    result = {"method": "supervised_mse" if cache is None else "teacher_only_mse", "teacher": None if cache is None else name,
+        "budget": budget, "train_chips": len(indices), "seed": SEED, "epochs": epochs, "batch_size": batch_size,
+        "student": "mobilenetv3_large_075_fpn", "student_bands": student_bands(cfg), "best_epoch": best_epoch,
+        "best_val_mse": best, "test_mse": test_mse, "test_rmse": math.sqrt(test_mse)}
+    (path / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(); sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("manifests")
+    cache = sub.add_parser("cache"); cache.add_argument("teacher", choices=SPECS)
+    student = sub.add_parser("train"); student.add_argument("method", choices=("supervised", *SPECS)); student.add_argument("budget", choices=("full", "random50", "random10"))
+    args = parser.parse_args()
+    if not torch.cuda.is_available(): raise RuntimeError("CUDA unavailable")
+    fix_seed(SEED); cfg = configurations()
+    if args.action == "manifests": prepare_manifests(cfg)
+    elif args.action == "cache": cache_teacher(args.teacher, cfg)
+    else: train(args.method, args.budget, cfg)
+
+
+if __name__ == "__main__":
+    main()

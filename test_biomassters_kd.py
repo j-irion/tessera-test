@@ -1,0 +1,46 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from biomassters_kd import Student, View, subsets
+
+
+class KdTest(unittest.TestCase):
+    def test_uniform_subsets_are_disjoint_reproducible_and_exact(self):
+        chips = [f"{i:08x}" for i in range(6531)]
+        a, b = subsets(chips), subsets(chips)
+        self.assertEqual(a, b)
+        self.assertEqual((len(a["random10"]), len(a["random50"])), (653, 3265))
+        self.assertFalse(set(a["random10"]) & set(a["random50"]))
+        self.assertTrue(set(a["random10"]) | set(a["random50"]) <= set(chips))
+        with self.assertRaises(ValueError):
+            subsets(["same"] * 10)
+
+    def test_cached_targets_follow_original_chip_index(self):
+        class Fake:
+            def __getitem__(self, i):
+                return {"image": {"optical": torch.ones(10, 1, 2, 2)}, "target": torch.full((2, 2), i)}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "cache.npy"
+            np.save(path, np.stack([np.full((2, 2), i, np.float32) for i in range(5)]))
+            view = View(Fake(), lambda x: x, [3, 1], path)
+            self.assertEqual(view[0][2], 3)
+            self.assertTrue(torch.all(view[0][1] == 3))
+            self.assertTrue(torch.all(view[1][1] == 1))
+
+    def test_student_dense_forward_backward(self):
+        torch.set_num_threads(1)
+        model = Student(10).eval()
+        x = torch.randn(2, 10, 224, 224)
+        y = model(x)
+        self.assertEqual(tuple(y.shape), (2, 256, 256))
+        loss = y.square().mean(); loss.backward()
+        self.assertTrue(torch.isfinite(loss))
+        self.assertTrue(any(p.grad is not None for p in model.encoder.parameters()))
+
+
+if __name__ == "__main__":
+    unittest.main()
