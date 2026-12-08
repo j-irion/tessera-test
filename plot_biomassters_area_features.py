@@ -10,7 +10,7 @@ import umap
 
 ROOT = Path.home() / "tessera-test/data"
 SOURCE = ROOT / "biomassters_area_features_01"
-OUTPUT = ROOT / "biomassters_area_figures_01"
+OUTPUT = ROOT / "biomassters_area_figures_02"
 MODELS = (("ssl4eo", "SSL4EO"), ("dofa", "DOFA"), ("terramind", "TerraMind"))
 SEED = 234
 
@@ -107,9 +107,10 @@ def main():
     limit = float(np.quantile(biomass, .999))
     fig, ax = plt.subplots(figsize=(7.1, 5), layout="constrained")
     ax.scatter(ndvi[valid], biomass[valid], s=7, alpha=.25, color="#548a68", linewidths=0, rasterized=True)
+    xlim = (max(-1, float(ndvi[valid].min()) - .03), min(1, float(ndvi[valid].max()) + .03))
     ax.set(xlabel="March NDVI from mean red and near-infrared reflectance", ylabel="Mean reference biomass per area (Mg/ha)",
-           title="Vegetation index and biomass", xlim=(-1, 1), ylim=(0, limit))
-    fig.text(.5, -.03, f"{valid.sum():,} valid areas · 200 validation chips · 16 areas per chip · y-axis ends at sampled 99.9th percentile ({limit:.1f} Mg/ha)\nNo cloud or snow masking; NDVI is a simple diagnostic, not a biomass prediction", ha="center", fontsize=8)
+           title="Vegetation index and biomass", xlim=xlim, ylim=(0, limit))
+    fig.text(.5, -.03, f"{valid.sum():,} valid areas · x-axis covers observed NDVI · y-axis ends at sampled biomass 99.9th percentile ({limit:.1f} Mg/ha)\n200 validation chips · 16 areas per chip · no cloud or snow masking · not a biomass prediction", ha="center", fontsize=8)
     save(fig, "biomassters_area_ndvi_vs_biomass")
     (OUTPUT / "metrics.json").write_text(json.dumps({"random_mean_absolute_difference": baseline,
         "area_count": len(biomass), "valid_ndvi_count": int(valid.sum()), "mean_absolute_difference_by_neighbor_rank": results}, indent=2) + "\n")
