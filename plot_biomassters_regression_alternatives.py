@@ -26,14 +26,6 @@ def neighbors(features, k):
     return np.argsort(distance, axis=1)[:, :k]
 
 
-def neighbor_matrix(labels, index, edges):
-    classes = np.clip(np.digitize(labels, edges[1:-1]), 0, len(edges)-2)
-    counts = np.zeros((len(edges)-1, len(edges)-1), dtype=np.int64)
-    np.add.at(counts, (np.repeat(classes, index.shape[1]), classes[index].ravel()), 1)
-    totals = counts.sum(axis=1, keepdims=True)
-    return np.divide(counts, totals, out=np.zeros_like(counts, dtype=float), where=totals != 0), np.bincount(classes, minlength=len(edges)-1)
-
-
 def save(fig, name):
     for suffix in ("png", "pdf"):
         fig.savefig(OUTPUT / f"{name}.{suffix}", dpi=250, bbox_inches="tight")
@@ -74,23 +66,6 @@ def main():
     fig.suptitle("Do nearby pretrained features have similar biomass?", fontsize=14, fontweight="bold")
     fig.text(0.5, -0.02, "1,000 training chips · leave-one-chip-out neighbors · points are NOT the teachers' biomass predictions", ha="center", fontsize=9)
     save(fig, "biomassters_knn_regression")
-
-    edges = np.array([0, 25, 50, 75, 100, 125, np.inf]); names = ["0–25", "25–50", "50–75", "75–100", "100–125", "125+"]
-    fig, axes = plt.subplots(1, 3, figsize=(13, 4.1), layout="constrained", sharex=True, sharey=True)
-    for ax, (name, (title, _)) in zip(axes, MODELS.items()):
-        matrix, counts = neighbor_matrix(y, indices[name][:, :10], edges)
-        im = ax.imshow(matrix * 100, vmin=0, vmax=100, cmap="Blues", aspect="equal")
-        for (i, j), value in np.ndenumerate(matrix):
-            ax.text(j, i, f"{value*100:.0f}", ha="center", va="center", fontsize=8,
-                    color="white" if value > .55 else "#222222")
-        ax.set_title(title); ax.set_xticks(range(len(names)), names, rotation=45, ha="right")
-        ax.set_yticks(range(len(names)), [f"{n} (n={c})" for n, c in zip(names, counts)])
-        ax.set_xlabel("Neighbor reference biomass range (Mg/ha)")
-    axes[0].set_ylabel("Query reference biomass range (Mg/ha)")
-    fig.colorbar(im, ax=axes, label="Neighbors in range (%)", shrink=0.85)
-    fig.suptitle("Biomass composition of feature-space neighborhoods", fontsize=14, fontweight="bold")
-    fig.text(0.5, -0.035, "Same 1,000 training chips; 10 nearest other chips per query · each row sums to 100%", ha="center", fontsize=9)
-    save(fig, "biomassters_neighborhood_heatmaps")
 
     rng = np.random.default_rng(234)
     left = rng.integers(0, len(y), 100_000); right = rng.integers(0, len(y)-1, 100_000)
