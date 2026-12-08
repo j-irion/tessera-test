@@ -6,13 +6,16 @@ PANGAEA="$HOME/pangaea-bench"
 DATA="$HOME/tessera-test/data/biomassters_paper_01"
 RUNS="$HOME/tessera-test/data/runs/biomassters_paper_teachers_01"
 SSL_SOURCE=""
-if [[ $# -gt 0 ]]; then
-  if [[ $# -ne 2 || "$1" != "--resume-ssl" || ! -f "$2" ]]; then
-    echo "Usage: $0 [--resume-ssl /path/to/checkpoint__best.pth]" >&2
-    exit 2
-  fi
+REGULARIZED=0
+if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
+  REGULARIZED=1
+  RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_regularized_01"
+elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
+elif [[ $# -ne 0 ]]; then
+  echo "Usage: $0 [--regularized | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
   echo "BioMassters is not prepared; see BIOMASSTERS_TEACHERS.md. No training started." >&2
@@ -62,6 +65,12 @@ run_teacher() {
     extra=('~encoder.input_bands.sar')
   elif [[ "$name" == ssl4eo && -n "$SSL_SOURCE" ]]; then
     extra=("ckpt_dir=$RUNS/resume_ssl4eo.pt")
+  fi
+  if [[ "$REGULARIZED" == 1 ]]; then
+    eval_interval=1
+    extra+=(preprocessing.train._target_=biomassters_regularization.AugmentedPreprocessor
+            task.trainer._target_=biomassters_regularization.EarlyStoppingRegTrainer
+            +task.trainer.patience=10)
   fi
   mkdir "$output"
   echo "=== Fine-tuning $name: batch=$batch learning_rate=$lr ==="

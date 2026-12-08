@@ -10,7 +10,11 @@ The PANGAEA BioMassters loader fills missing months with zeros but does not corr
 
 The use of 12 monthly frames requires substantially more compute than the single-month run. Validation and test splits remain the official BioMassters splits; this is not a geographic-transfer experiment.
 
-## Current single-month continuation
+## Single-month regularization experiment
+
+`run_biomassters_teachers.sh --regularized` starts new SSL4EO, DOFA and TerraMind runs without modifying the completed single-month baselines. All three use random right-angle rotations and reflections applied identically to Sentinel-2 inputs and the biomass map before preprocessing; validation and test inputs are not augmented. All retain their paper-run AdamW weight decay, batch size, learning rate, scheduler and 50-epoch maximum. Each model is validated every epoch and stops after 10 consecutive completed epochs without validation MSE improvement, preserving the best-validation checkpoint. This changes TerraMind's validation interval from five epochs to one; report it as an intentional change. Test scores are for final evaluation, not regularization selection.
+
+## Single-month continuation
 
 `run_biomassters_teachers.sh --resume-ssl /path/to/checkpoint__best.pth` continues the saved SSL4EO run and then starts DOFA and TerraMind sequentially, with outputs in the separate `data/runs/biomassters_singlemonth_continue_01/` directory. PANGAEA saves its best checkpoint before training the labeled epoch but its loader resumes at `epoch + 1`; `adjust_pangaea_resume.py` verifies the optimizer update count and writes a new checkpoint with the corrected epoch boundary, preserving the original and the optimizer/scheduler state. PANGAEA does not save all random-number-generator state, so the resumed training is not bit-for-bit identical to an uninterrupted run.
 
