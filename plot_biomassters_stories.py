@@ -16,7 +16,7 @@ DATA = ROOT / "biomassters_paper_01"
 MONTHLY = ROOT / "biomassters_timeseries_01/train_features"
 SOURCE = ROOT / "biomassters_dataset_structure_02/statistics.npz"
 EMBEDDINGS = ROOT / "biomassters_embedding_visualization_01"
-OUTPUT = ROOT / "biomassters_story_figures_01"
+OUTPUT = ROOT / "biomassters_story_figures_02"
 
 
 def kcenter(features, count, start):
@@ -93,7 +93,7 @@ def main():
     if not available:
         raise ValueError("No training chip has all four seasonal observations")
     idx = min(available, key=lambda i: (abs(float(means[i])-median), str(ids[i])))
-    images = contrast([rgb_raw(MONTHLY / f"{ids[idx]}_S2_{m:02d}.tif") for m, _ in months])
+    images = [contrast([rgb_raw(MONTHLY / f"{ids[idx]}_S2_{m:02d}.tif")])[0] for m, _ in months]
     fig, axes = plt.subplots(1, 5, figsize=(15, 3.8), layout="constrained")
     for ax, image, (_, month) in zip(axes, images, months):
         ax.imshow(image); ax.set_title(month); ax.set_xticks([]); ax.set_yticks([])
@@ -101,7 +101,7 @@ def main():
     axes[-1].set_title("Reference biomass"); axes[-1].set_xticks([]); axes[-1].set_yticks([])
     fig.colorbar(im, ax=axes[-1], label="Mg/ha", extend="max", shrink=.78)
     fig.suptitle(f"One location across the seasons · chip {ids[idx]}", fontsize=13, fontweight="bold")
-    fig.text(.5, -.02, "Training chip closest to the median mean with all four months available · shared RGB contrast · biomass color capped at training pixel 99th percentile", ha="center", fontsize=8)
+    fig.text(.5, -.02, "Training chip closest to the median mean with all four months available · RGB contrast adjusted separately (brightness not comparable)\nBiomass color capped at training pixel 99th percentile", ha="center", fontsize=8)
     save(fig, "biomassters_one_location_seasons")
 
     with np.load(EMBEDDINGS / "labels.npz", allow_pickle=False) as d:
