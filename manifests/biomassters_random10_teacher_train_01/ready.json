@@ -1,0 +1,46 @@
+{
+  "splits": {
+    "train": 653,
+    "val": 1640,
+    "test": 2773
+  },
+  "month": 6,
+  "statistics": {
+    "mean": [
+      3060.3510256149502,
+      3081.609538360175,
+      3158.3564984028044,
+      3475.6714148061383,
+      3866.1705474619844,
+      3835.2102859520437,
+      4029.7075710092167,
+      3833.541912481942,
+      699.0446915677642,
+      596.0644699493922,
+      13.293173376670476
+    ],
+    "std": [
+      3211.193260132508,
+      3087.536283363325,
+      3137.992699936171,
+      3111.5157945220585,
+      2853.5534016174383,
+      2675.1393114367397,
+      2769.8454565621487,
+      2535.5475013750556,
+      688.4661455496619,
+      639.0091708088064,
+      39.959006428185766
+    ],
+    "pixels": 42795008
+  },
+  "official_split_source": "ibm-nasa-geospatial/BioMassters",
+  "selection": {
+    "split": "train",
+    "method": "existing student random10 subset",
+    "seed": 234,
+    "source_manifest": "/home/irion/tessera-test/manifests/biomassters_random_seed234_01/random10.json",
+    "source_manifest_sha256": "4c218a69d4bb668cf7b23a59864592d3254f641faadc542ce92023e0a65b1868",
+    "source_dataset": "/home/irion/tessera-test/data/biomassters_paper_01"
+  }
+}
