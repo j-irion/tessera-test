@@ -1,0 +1,9 @@
+{
+  "subsets": {
+    "median90": {
+      "manifest_sha256": "209b8fea27b20adb6822e272b10f71194c04a79914407cf1a2aa5dfbee831b1a"
+    }
+  },
+  "normalization": "original full training split, matching prior supervised students",
+  "reference_dataset": "/home/irion/tessera-test/data/biomassters_paper_01"
+}
