@@ -440,7 +440,7 @@ TerraMind KD & 49.23 & $50.61\pm0.07$ & $55.69\pm1.46$ \\
 
 \begin{table}[H]
 \centering
-\caption{Individual random-subset test RMSE (Mg/ha), using the same subset for all four methods. Fold names match the saved manifests.}
+\caption{Individual 50\% random-subset test RMSE (Mg/ha). Fold names match the saved manifests.}
 \small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -448,6 +448,17 @@ Subset & Supervised & SSL4EO KD & DOFA KD & TerraMind KD \\
 \midrule
 \texttt{random50} & 50.92 & 50.88 & 51.47 & 50.56 \\
 \texttt{random50\_02} & 50.66 & 50.72 & 51.19 & 50.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Individual 10\% random-subset test RMSE (Mg/ha). Fold names match the saved manifests.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Subset & Supervised & SSL4EO KD & DOFA KD & TerraMind KD \\
 \midrule
 \texttt{random10} & 54.18 & 54.19 & 54.40 & 54.23 \\
 \texttt{random10\_02} & 54.83 & 55.05 & 55.25 & 55.17 \\
