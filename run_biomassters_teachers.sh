@@ -10,11 +10,15 @@ REGULARIZED=0
 if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
   REGULARIZED=1
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_regularized_01"
+elif [[ $# -eq 1 && "$1" == "--median90" ]]; then
+  REGULARIZED=1
+  DATA="$HOME/tessera-test/data/biomassters_median90_train_01"
+  RUNS="$HOME/tessera-test/data/runs/biomassters_median90_teachers_01"
 elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--regularized | --median90 | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
@@ -49,7 +53,7 @@ export PYTHONPATH="$PANGAEA:$HOME/tessera-test${PYTHONPATH:+:$PYTHONPATH}"
 export PANGAEA_DIST_BACKEND=gloo
 for model in ssl4eo dofa terramind; do
   echo "=== Real-data GPU smoke test: $model ==="
-  python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real
+  python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real --data "$DATA"
 done
 mkdir "$RUNS"
 if [[ -n "$SSL_SOURCE" ]]; then
