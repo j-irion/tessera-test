@@ -6,9 +6,9 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
 
-\title{Biomass Estimation on HyBiomass\\with Satellite Embeddings}
+\title{Biomass Estimation on HyBiomass and BioMassters}
 \author{Results summary}
-\date{Status: 30 November 2026}
+\date{Status: 9 December 2026}
 
 \begin{document}
 \maketitle
@@ -384,5 +384,83 @@ Total & 34,223 & 23,937 & 10,286 & 30.1 \\
 \begin{itemize}
 \item All prepared patches were excluded in 439 of 2,782 source tiles; another 1,027 tiles contain both retained and excluded patches. A TerraMind biomass model has not yet been trained.
 \end{itemize}
+
+\section*{7. BioMassters: one-month teacher and distillation experiments}
+
+\subsection*{Dataset and experimental setup}
+BioMassters is a separate dataset from HyBiomass: it consists of Finnish Sentinel-2 chips with dense airborne-LiDAR-calibrated above-ground biomass reference maps. The experiments below use March imagery only and the existing train, validation and test splits; they are not geographic-transfer experiments. Restricting to chips with March imagery leaves 6,531 training, 1,640 validation and 2,773 test chips. Each chip has a $256\times256$ reference map at 10 m resolution. Results in this section are not directly comparable to the GEDI-derived HyBiomass results above.
+
+The three teachers (SSL4EO, DOFA and TerraMind) were fine-tuned on the full March training split using their pretrained encoders, a spatial UPerNet regression decoder and mean squared error (MSE). The regularized runs add aligned rotations and reflections and validation-based early stopping with a patience of 10 epochs; both original and regularized runs use AdamW weight decay 0.05. Teachers retain their paper-derived model-specific learning rates and batch sizes. The best-validation checkpoint is evaluated on the fixed test set. Original TerraMind was validated every five epochs, while the regularized run was validated every epoch; this provides more checkpoint-selection opportunities. The original SSL4EO continuation restored optimizer and scheduler state but not the original random-number state.
+
+\begin{table}[H]
+\centering
+\caption{BioMassters teacher performance on the same March test split. Lower pixel RMSE is better; checkpoint epochs are the labels saved by the training framework.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Teacher & Original RMSE & Regularized RMSE & Original epoch & Regularized epoch \\
+\midrule
+SSL4EO & 45.93 & 45.04 & 31 & 40 \\
+DOFA & 45.50 & 44.29 & 21 & 31 \\
+TerraMind & 44.56 & 43.59 & 10 & 50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+All RMSE values in this section are in Mg/ha. DOFA's regularized training stopped after 41 epochs; SSL4EO and TerraMind reached the 50-epoch limit. Each regularized teacher improved test RMSE relative to its original run. Validation curves also show less deterioration after the best checkpoint, although augmented training losses are not directly comparable to unaugmented losses.
+
+\subsection*{Student and random-subset protocol}
+The student is a randomly initialized MobileNet-v3-Large 0.75 encoder with a lightweight multiscale spatial decoder, using the ten available Sentinel-2 spectral bands. This spatial regression architecture adapts the paper's classification student; it is not the original classification head. All students use batch size 8, AdamW with learning rate $10^{-4}$ and weight decay 0.05, 50 epochs, and learning-rate reductions by a factor of ten at 60\% and 90\% of training iterations. Inputs are resized, band-selected and normalized with training-only statistics; no student augmentation is used. Checkpoints are selected by validation MSE and evaluated on the fixed test set.
+
+The supervised student minimizes pixel-wise MSE against the reference biomass map. For teacher-only knowledge distillation (KD), the same student instead minimizes pixel-wise MSE against the corresponding full-data \emph{regularized} teacher's predictions. The teachers are not retrained on subsets. Classification softmax and temperature are not used; no mixed reference-and-teacher KD objective was tested.
+
+\begin{itemize}
+\item Seed 234 is used for the random partition and student training. Subsets are sampled uniformly at the \emph{chip} level, without biomass classes or stratification, and the same chip manifests are used for supervised and all three KD methods.
+\item The 50\% experiment comprises two disjoint halves of 3,265 and 3,266 chips. The 10\% experiment comprises ten disjoint folds: nine with 653 chips and one with 654. Within each budget, the subsets cover all 6,531 training chips exactly once; subsets at different budgets necessarily overlap.
+\item The validation and test sets do not overlap the training chips. Exact ordered chip IDs, subset sizes and SHA-256 checksums are recorded in \texttt{manifests/biomassters\_random\_seed234\_01/}. The same manifests and teacher caches are reused across methods.
+\item All subsets use 50 epochs, so smaller subsets receive fewer optimizer updates. Standard deviations below describe variation \emph{across subsets}, not across model-initialization seeds. Results are from one training seed.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{BioMassters student test pixel RMSE (Mg/ha). Random-subset results are mean $\pm$ sample standard deviation over two 50\% halves and ten 10\% folds.}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Student training & Full data & 50\% random ($n=2$) & 10\% random ($n=10$) \\
+\midrule
+Supervised, no KD & 48.99 & $50.79\pm0.18$ & $55.09\pm0.61$ \\
+SSL4EO KD & 49.19 & $50.80\pm0.11$ & $55.54\pm1.38$ \\
+DOFA KD & 49.41 & $51.33\pm0.20$ & $56.00\pm2.36$ \\
+TerraMind KD & 49.23 & $50.61\pm0.07$ & $55.69\pm1.46$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 52 planned student runs completed. The full-data supervised student achieved 48.99 Mg/ha, compared with 49.19--49.41 Mg/ha for the three full-data KD students. At 50\%, supervised and TerraMind KD have similar mean RMSE; at 10\%, none of the teacher-only KD methods improved the mean RMSE over supervised training in this one-seed experiment. The observed subset variation, including high KD errors on some 10\% folds, makes these descriptive results rather than evidence of a general KD advantage or disadvantage. No teacher-guided coreset student has been trained yet.
+
+\begin{table}[H]
+\centering
+\caption{Individual random-subset test RMSE (Mg/ha), using the same subset for all four methods. Fold names match the saved manifests.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Subset & Supervised & SSL4EO KD & DOFA KD & TerraMind KD \\
+\midrule
+\texttt{random50} & 50.92 & 50.88 & 51.47 & 50.56 \\
+\texttt{random50\_02} & 50.66 & 50.72 & 51.19 & 50.66 \\
+\midrule
+\texttt{random10} & 54.18 & 54.19 & 54.40 & 54.23 \\
+\texttt{random10\_02} & 54.83 & 55.05 & 55.25 & 55.17 \\
+\texttt{random10\_03} & 55.02 & 55.42 & 55.00 & 54.82 \\
+\texttt{random10\_04} & 54.82 & 54.58 & 54.73 & 54.46 \\
+\texttt{random10\_05} & 56.51 & 55.88 & 56.30 & 58.87 \\
+\texttt{random10\_06} & 54.71 & 54.89 & 54.80 & 54.94 \\
+\texttt{random10\_07} & 55.23 & 55.67 & 55.25 & 55.79 \\
+\texttt{random10\_08} & 55.00 & 55.42 & 55.49 & 55.70 \\
+\texttt{random10\_09} & 55.47 & 59.20 & 62.47 & 57.60 \\
+\texttt{random10\_10} & 55.09 & 55.11 & 56.32 & 55.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}
