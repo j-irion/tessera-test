@@ -411,6 +411,27 @@ TerraMind & 44.56 & 43.59 & 10 & 50 \\
 \item Regularized DOFA stopped after 41 epochs; SSL4EO and TerraMind reached 50. Validation deterioration after the best checkpoint was smaller in the regularized runs.
 \end{itemize}
 
+\subsection*{Teacher fine-tuning on approximately 10\% of chips}
+\begin{itemize}
+\item Fine-tuned each pretrained teacher using either the student experiment's \texttt{random10} subset (653 chips) or the median $>90$ Mg/ha subset (668 chips), with the same regularization, seed and fixed validation/test splits.
+\item One random subset was tested; normalization was computed separately for each training subset.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Teacher test pixel RMSE (Mg/ha) after fine-tuning on different training subsets}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Teacher & Full training (6,531) & Random 10\% (653) & Median $>90$ (668) \\
+\midrule
+SSL4EO & 45.04 & 85.65 & 87.25 \\
+DOFA & 44.29 & 82.73 & 86.81 \\
+TerraMind & 43.59 & 48.49 & 54.08 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection*{Student and random-subset results}
 \begin{itemize}
 \item Randomly initialized MobileNet-v3-Large 0.75 with a spatial decoder; 50 epochs, batch size 8 and AdamW. Supervised training uses reference maps; teacher-only KD uses the full-data regularized teacher's biomass predictions. Both use pixel-wise MSE.
