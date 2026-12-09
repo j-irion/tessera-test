@@ -474,4 +474,77 @@ Subset & Supervised & SSL4EO KD & DOFA KD & TerraMind KD \\
 \end{tabular}
 \end{table}
 
+\subsection*{BioMassters test RMSE by reference biomass}
+\begin{itemize}
+\item Bins use individual reference pixels from the same 2,773 test chips. Lower bounds are inclusive; upper bounds are exclusive. The 300+ bin combines all pixels at or above 300 Mg/ha.
+\item RMSE is pooled across pixels within each bin. Subset values are mean $\pm$ sample standard deviation over two 50\% halves or ten 10\% folds, using one training seed.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{BioMassters test reference-pixel distribution}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Reference biomass (Mg/ha) & Pixels & Share (\%) \\
+\midrule
+0 to $<100$ & 135,998,993 & 74.84 \\
+100 to $<200$ & 35,832,086 & 19.72 \\
+200 to $<300$ & 7,744,711 & 4.26 \\
+300+ & 2,155,538 & 1.19 \\
+\midrule
+Total & 181,731,328 & 100.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Full-data teacher and student test RMSE by reference biomass (Mg/ha)}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Model & 0 to $<100$ & 100 to $<200$ & 200 to $<300$ & 300+ \\
+\midrule
+SSL4EO teacher, original & 29.02 & 48.48 & 99.50 & 223.85 \\
+DOFA teacher, original & 29.17 & 48.21 & 97.07 & 219.90 \\
+TerraMind teacher, original & 29.15 & 45.53 & 93.92 & 218.14 \\
+\midrule
+SSL4EO teacher, regularized & 28.86 & 47.10 & 96.35 & 219.58 \\
+DOFA teacher, regularized & 28.91 & 46.00 & 93.29 & 214.92 \\
+TerraMind teacher, regularized & 27.96 & 46.12 & 92.18 & 212.02 \\
+\midrule
+Supervised student & 30.63 & 50.52 & 109.16 & 240.65 \\
+SSL4EO KD student & 31.06 & 49.95 & 109.77 & 241.59 \\
+DOFA KD student & 32.09 & 49.39 & 108.71 & 240.58 \\
+TerraMind KD student & 31.11 & 50.59 & 109.41 & 240.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Random-subset student test RMSE by reference biomass (Mg/ha); mean $\pm$ sample standard deviation across subsets.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Training subset & 0 to $<100$ & 100 to $<200$ & 200 to $<300$ & 300+ \\
+\midrule
+50\% supervised & $32.53\pm0.39$ & $51.07\pm0.26$ & $113.52\pm0.35$ & $247.12\pm0.30$ \\
+50\% SSL4EO KD & $31.26\pm0.25$ & $52.05\pm0.01$ & $116.20\pm0.16$ & $249.72\pm0.28$ \\
+50\% DOFA KD & $34.75\pm0.91$ & $49.22\pm0.27$ & $111.92\pm4.00$ & $246.21\pm4.21$ \\
+50\% TerraMind KD & $33.10\pm1.63$ & $50.63\pm1.87$ & $111.23\pm2.47$ & $244.27\pm2.20$ \\
+\midrule
+10\% supervised & $36.83\pm1.35$ & $52.93\pm1.25$ & $124.07\pm1.91$ & $261.27\pm1.90$ \\
+10\% SSL4EO KD & $36.58\pm2.12$ & $53.90\pm1.44$ & $126.56\pm2.27$ & $263.83\pm2.11$ \\
+10\% DOFA KD & $37.71\pm3.55$ & $53.67\pm2.07$ & $125.99\pm2.45$ & $263.38\pm2.41$ \\
+10\% TerraMind KD & $37.07\pm2.55$ & $53.71\pm1.08$ & $126.17\pm2.65$ & $263.33\pm2.80$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item Most test pixels (74.84\%) are below 100 Mg/ha; 1.19\% are in the 300+ bin, where RMSE is substantially higher.
+\end{itemize}
+
 \end{document}
