@@ -1,0 +1,31 @@
+{
+  "thresholds_mg_ha": {
+    "50": 90,
+    "75": 145,
+    "95": 268
+  },
+  "comparison": "strictly_greater_than",
+  "full_chips": 6531,
+  "p50_chips": 668,
+  "new_subsets": {
+    "75": {
+      "chips": 670,
+      "pixels": 43909120,
+      "below_100_pixels": 22068851,
+      "at_least_300_pixels": 1745218
+    },
+    "95": {
+      "chips": 649,
+      "pixels": 42532864,
+      "below_100_pixels": 23643611,
+      "at_least_300_pixels": 2069509
+    }
+  },
+  "overlap_counts": {
+    "p50_p75": 446,
+    "p50_p95": 273,
+    "p75_p95": 428
+  },
+  "xmax": 470.6499938964844,
+  "plot": "Every training reference pixel; previous full and p50 curves reused on the same x grid"
+}
