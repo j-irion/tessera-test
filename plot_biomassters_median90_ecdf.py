@@ -22,6 +22,20 @@ def ecdf_at(sorted_values, points):
     return np.searchsorted(sorted_values, points, side="right") / len(sorted_values)
 
 
+def save_figure(x, full_cdf, subset_cdf, metadata, output):
+    xmax = metadata["xmax"]
+    fig, ax = plt.subplots(figsize=(7.6, 5), layout="constrained")
+    ax.plot(x, full_cdf*100, color="#397a9f", linewidth=2.4, label=f"All training chips (n={metadata['full_chips']:,})")
+    ax.plot(x, subset_cdf*100, color="#e28a39", linewidth=2.4, label=f"Median >90 subset (n={metadata['subset_chips']:,})")
+    ax.set(title="How does the median >90 selection change biomass?", xlabel="Reference biomass per pixel (Mg/ha)",
+           ylabel="Pixels at or below biomass (%)", xlim=(0, xmax), ylim=(0, 100))
+    ax.grid(alpha=.18); ax.legend(frameon=False, loc="lower right")
+    fig.text(.5, -.09, f"Every training reference pixel · subset is part of the full training set\nX-axis ends at the larger of the two 99.9th percentiles ({xmax:.1f} Mg/ha)", ha="center", fontsize=8)
+    for ext in ("png", "pdf"):
+        fig.savefig(output / f"biomassters_median90_pixel_ecdf.{ext}", dpi=250, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     if OUTPUT.exists():
         raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
@@ -65,16 +79,7 @@ def main():
               "plot": "ECDF calculated from every reference pixel; x-axis ends at the larger of the two 99.9th percentiles"}
     with (OUTPUT / "metadata.json").open("x") as f:
         json.dump(result, f, indent=2); f.write("\n")
-    fig, ax = plt.subplots(figsize=(7.6, 5), layout="constrained")
-    ax.plot(x, full_cdf*100, color="#397a9f", linewidth=2.4, label=f"All training chips (n={len(chips):,})")
-    ax.plot(x, subset_cdf*100, color="#e28a39", linewidth=2.4, label=f"Median >90 subset (n={len(chosen):,})")
-    ax.set(title="How does the median >90 selection change biomass?", xlabel="Reference biomass per pixel (Mg/ha)",
-           ylabel="Pixels at or below biomass (%)", xlim=(0, xmax), ylim=(0, 100))
-    ax.grid(alpha=.18); ax.legend(frameon=False, loc="lower right")
-    fig.text(.5, -.025, f"Every training reference pixel · subset is part of the full training set\nX-axis ends at the larger of the two 99.9th percentiles ({xmax:.1f} Mg/ha)", ha="center", fontsize=8)
-    for ext in ("png", "pdf"):
-        fig.savefig(OUTPUT / f"biomassters_median90_pixel_ecdf.{ext}", dpi=250, bbox_inches="tight")
-    plt.close(fig)
+    save_figure(x, full_cdf, subset_cdf, result, OUTPUT)
     print(f"Saved {OUTPUT}", flush=True)
 
 
