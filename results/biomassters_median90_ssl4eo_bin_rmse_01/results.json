@@ -1,0 +1,64 @@
+{
+  "selection": "training chip reference median >90 Mg/ha",
+  "training_chips": 668,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_median90_teachers_01/ssl4eo/20261209_131547_b2bf7a_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+  "checkpoint_epoch": 39,
+  "test_chips": 2773,
+  "bins": [
+    "0_to_below_100",
+    "100_to_below_200",
+    "200_to_below_300",
+    "300_plus"
+  ],
+  "pixel_counts": [
+    135998993,
+    35832086,
+    7744711,
+    2155538
+  ],
+  "full_data_rmse": [
+    28.85947144368275,
+    47.098107457463364,
+    96.34719747825876,
+    219.5820456407004
+  ],
+  "median90_rmse": [
+    40.014723699281,
+    123.33371866796158,
+    215.41868863567603,
+    348.2053301116179
+  ],
+  "difference_median90_minus_full": [
+    11.15525225559825,
+    76.2356112104982,
+    119.07149115741727,
+    128.62328447091753
+  ],
+  "median90_overall_rmse": 87.25359883968119,
+  "raw_five_bin_statistics": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      1801195,
+      354343
+    ],
+    "squared_error_sums": [
+      217758610944.89334,
+      545049247305.61536,
+      359394951291.57007,
+      172972149198.71533,
+      88380263045.01004
+    ],
+    "bin_rmse": [
+      40.014723699281,
+      123.33371866796158,
+      215.41868863567603,
+      309.8901159169197,
+      499.4197535797667
+    ],
+    "overall_rmse": 87.25359883968119,
+    "saved_overall_rmse": 87.254
+  },
+  "normalization": "recomputed from the 668 selected training chips"
+}
