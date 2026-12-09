@@ -1,4 +1,5 @@
-"""Add 75th- and 95th-percentile subsets to the median-90 pixel ECDF."""
+"""Compare percentile-selected subsets with the median-90 pixel ECDF."""
+import argparse
 import csv
 import hashlib
 import json
@@ -34,8 +35,13 @@ def selected_ids(rows, percentile, threshold=90):
 
 
 def main():
-    if OUTPUT.exists():
-        raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--matched", action="store_true", help="Use p75 >145 and p95 >268")
+    args = parser.parse_args()
+    output = ROOT / "data/biomassters_percentile_matched_ecdf_01" if args.matched else OUTPUT
+    thresholds = {50: 90, 75: 145 if args.matched else 90, 95: 268 if args.matched else 90}
+    if output.exists():
+        raise FileExistsError(f"Refusing to overwrite {output}")
     split_path = DATA / "train_Data_list.csv"
     with split_path.open(newline="") as f:
         chips = [r["chip_id"] for r in csv.DictReader(f)]
@@ -46,22 +52,25 @@ def main():
         rows = [r for r in csv.DictReader(f) if r["split"] == "train"]
     if [r["chip_id"] for r in rows] != chips or len(chips) != 6531:
         raise ValueError("Percentile chip order differs from the training split")
-    selected = {q: set(selected_ids(rows, q)) for q in (50, 75, 95)}
+    selected = {q: set(selected_ids(rows, q, thresholds[q])) for q in (50, 75, 95)}
     manifest = json.loads((ROOT / "data/biomassters_median90_train_01/subset_manifest.json").read_text())
-    if selected[50] != set(manifest["training_chip_ids"]) or not selected[50] <= selected[75] <= selected[95]:
-        raise ValueError("Saved percentile selections do not match or are not nested")
-    if [len(selected[q]) for q in (50, 75, 95)] != [668, 3872, 6174]:
+    if selected[50] != set(manifest["training_chip_ids"]):
+        raise ValueError("Median-90 selection does not match the saved training subset")
+    if not args.matched and not selected[50] <= selected[75] <= selected[95]:
+        raise ValueError("Same-threshold percentile subsets must be nested")
+    expected_sizes = [668, 670, 649] if args.matched else [668, 3872, 6174]
+    if [len(selected[q]) for q in (50, 75, 95)] != expected_sizes:
         raise ValueError("Unexpected percentile subset sizes")
     prior = json.loads((PREVIOUS / "metadata.json").read_text())
     if prior["full_chips"] != len(chips) or prior["subset_chips"] != len(selected[50]):
         raise ValueError("Previous ECDF does not match the saved subsets")
     with np.load(PREVIOUS / "ecdf.npz", allow_pickle=False) as d:
         x, full_cdf, median_cdf = (d[k].copy() for k in ("biomass", "full_cdf", "subset_cdf"))
-    OUTPUT.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=False)
     pixels = {q: np.empty(len(selected[q])*256*256, np.float32) for q in (75, 95)}
     offsets = {75: 0, 95: 0}
     for i, chip in enumerate(chips, 1):
-        if chip not in selected[95]:
+        if chip not in selected[75] and chip not in selected[95]:
             continue
         with rasterio.open(DATA / "train_agbm" / f"{chip}_agbm.tif") as source:
             y = source.read(1, masked=True)
@@ -84,26 +93,29 @@ def main():
         summary[str(q)] = {"chips": len(selected[q]), "pixels": len(pixels[q]),
                            "below_100_pixels": below100, "at_least_300_pixels": at_least300}
         del pixels[q]
-    np.savez_compressed(OUTPUT / "ecdf.npz", biomass=x, full_cdf=full_cdf, p50_cdf=median_cdf,
+    np.savez_compressed(output / "ecdf.npz", biomass=x, full_cdf=full_cdf, p50_cdf=median_cdf,
                         p75_cdf=curves[75], p95_cdf=curves[95])
-    metadata = {"threshold_mg_ha": 90, "comparison": "strictly_greater_than", "full_chips": len(chips),
+    metadata = {"thresholds_mg_ha": thresholds, "comparison": "strictly_greater_than", "full_chips": len(chips),
                 "p50_chips": len(selected[50]), "new_subsets": summary,
+                "overlap_counts": {"p50_p75": len(selected[50] & selected[75]), "p50_p95": len(selected[50] & selected[95]),
+                                   "p75_p95": len(selected[75] & selected[95])},
                 "xmax": prior["xmax"], "plot": "Every training reference pixel; previous full and p50 curves reused on the same x grid"}
-    with (OUTPUT / "metadata.json").open("x") as f:
+    with (output / "metadata.json").open("x") as f:
         json.dump(metadata, f, indent=2); f.write("\n")
     fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
     ax.plot(x, full_cdf*100, color="#397a9f", linewidth=2.4, label=f"All training chips (n={len(chips):,})")
-    ax.plot(x, median_cdf*100, color="#e28a39", linewidth=2.4, label=f"50th percentile >90 (n={len(selected[50]):,})")
-    ax.plot(x, curves[75]*100, color="#239276", linewidth=2.4, label=f"75th percentile >90 (n={len(selected[75]):,})")
-    ax.plot(x, curves[95]*100, color="#9b58a4", linewidth=2.4, linestyle="--", label=f"95th percentile >90 (n={len(selected[95]):,})")
+    ax.plot(x, median_cdf*100, color="#e28a39", linewidth=2.4, label=f"50th percentile >{thresholds[50]} (n={len(selected[50]):,})")
+    ax.plot(x, curves[75]*100, color="#239276", linewidth=2.4, label=f"75th percentile >{thresholds[75]} (n={len(selected[75]):,})")
+    ax.plot(x, curves[95]*100, color="#9b58a4", linewidth=2.4, linestyle="--", label=f"95th percentile >{thresholds[95]} (n={len(selected[95]):,})")
     ax.set(title="How percentile-based selection changes biomass", xlabel="Reference biomass per pixel (Mg/ha)",
            ylabel="Pixels at or below biomass (%)", xlim=(0, float(x[-1])), ylim=(0, 100))
     ax.grid(alpha=.18); ax.legend(frameon=False, loc="lower right", fontsize=9)
     fig.text(.5, -.09, f"Every training reference pixel · each subset is part of the full training set\nSame x-axis as the previous ECDF; values above {float(x[-1]):.1f} Mg/ha are outside the displayed range", ha="center", fontsize=8)
+    stem = "biomassters_percentile_matched_pixel_ecdf" if args.matched else "biomassters_percentile90_pixel_ecdf"
     for ext in ("png", "pdf"):
-        fig.savefig(OUTPUT / f"biomassters_percentile90_pixel_ecdf.{ext}", dpi=250, bbox_inches="tight")
+        fig.savefig(output / f"{stem}.{ext}", dpi=250, bbox_inches="tight")
     plt.close(fig)
-    print(f"Saved {OUTPUT}", flush=True)
+    print(f"Saved {output}", flush=True)
 
 
 if __name__ == "__main__":
