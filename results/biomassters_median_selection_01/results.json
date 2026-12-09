@@ -1,0 +1,138 @@
+{
+  "source": "/home/irion/tessera-test/data/biomassters_paper_01",
+  "description": "median of all 256x256 reference pixels; strictly greater than threshold",
+  "bin_labels": [
+    "0_to_below_100",
+    "100_to_below_200",
+    "200_to_below_300",
+    "300_plus"
+  ],
+  "thresholds_mg_ha": [
+    150,
+    200
+  ],
+  "source_splits": {
+    "train": {
+      "chips": 6531,
+      "pixel_counts": [
+        320290218,
+        84799848,
+        18106866,
+        4818684
+      ],
+      "manifest_sha256": "7f5ac9c1f7da2b0abbe00cc0afad3d0a5d0bf95dfab7d6cb32ae6e37f65e2938"
+    },
+    "val": {
+      "chips": 1640,
+      "pixel_counts": [
+        79916597,
+        21763176,
+        4617358,
+        1181909
+      ],
+      "manifest_sha256": "3a3d104092f68791f8f69c2198471e5129d923ac9a433e125630ead9d859521d"
+    },
+    "test": {
+      "chips": 2773,
+      "pixel_counts": [
+        135998993,
+        35832086,
+        7744711,
+        2155538
+      ],
+      "manifest_sha256": "ab8e0e005d23b9ed1aa630cd60d22d977f8ff165a7d51a2caadf4fcd04c7ad4e"
+    }
+  },
+  "selected": {
+    "150": {
+      "train": {
+        "chip_ids": [
+          "06e3d6af",
+          "304a6fcc",
+          "43d681f2",
+          "713fa586",
+          "74c1f904",
+          "ef4e10ce"
+        ],
+        "medians": [
+          152.93000030517578,
+          159.5500030517578,
+          169.82000732421875,
+          165.80999755859375,
+          155.1300048828125,
+          153.19000244140625
+        ],
+        "pixel_counts": [
+          102967,
+          157619,
+          90988,
+          41642
+        ]
+      },
+      "val": {
+        "chip_ids": [
+          "a2b2b102"
+        ],
+        "medians": [
+          157.0500030517578
+        ],
+        "pixel_counts": [
+          16014,
+          29865,
+          13870,
+          5787
+        ]
+      },
+      "test": {
+        "chip_ids": [
+          "75ad30b4",
+          "aef630f0",
+          "cdf8ca48"
+        ],
+        "medians": [
+          156.5800018310547,
+          158.35000610351562,
+          156.74000549316406
+        ],
+        "pixel_counts": [
+          49922,
+          92539,
+          42038,
+          12109
+        ]
+      }
+    },
+    "200": {
+      "train": {
+        "chip_ids": [],
+        "medians": [],
+        "pixel_counts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "val": {
+        "chip_ids": [],
+        "medians": [],
+        "pixel_counts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "test": {
+        "chip_ids": [],
+        "medians": [],
+        "pixel_counts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

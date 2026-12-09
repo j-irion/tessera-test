@@ -547,4 +547,52 @@ Training subset & 0 to $<100$ & 100 to $<200$ & 200 to $<300$ & 300+ \\
 \item Most test pixels (74.84\%) are below 100 Mg/ha; 1.19\% are in the 300+ bin, where RMSE is substantially higher.
 \end{itemize}
 
+\subsection*{Median-based high-biomass subsets}
+\begin{itemize}
+\item Select a chip if the median of its $256\times256$ reference biomass pixels is strictly above the threshold. Counts cover all March chips; training chips are shown separately.
+\item Median $>150$ Mg/ha selects 10 of 10,944 chips: 6 training, 1 validation and 3 test. Median $>200$ selects none; the highest March chip median is 169.82 Mg/ha.
+\item Full-March pixel shares in the four bins are 74.76\%, 19.85\%, 4.25\% and 1.14\%; training-only shares are 74.83\%, 19.81\%, 4.23\% and 1.13\%.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Pixels in chips with median reference biomass $>150$ Mg/ha}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reference biomass (Mg/ha) & All March pixels & Share (\%) & Training pixels & Share (\%) \\
+\midrule
+0 to $<100$ & 168,903 & 25.77 & 102,967 & 26.19 \\
+100 to $<200$ & 280,023 & 42.73 & 157,619 & 40.08 \\
+200 to $<300$ & 146,896 & 22.41 & 90,988 & 23.14 \\
+300+ & 59,538 & 9.08 & 41,642 & 10.59 \\
+\midrule
+Total & 655,360 & 100.00 & 393,216 & 100.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Pixels in chips with median reference biomass $>200$ Mg/ha}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reference biomass (Mg/ha) & All March pixels & Share (\%) & Training pixels & Share (\%) \\
+\midrule
+0 to $<100$ & 0 & -- & 0 & -- \\
+100 to $<200$ & 0 & -- & 0 & -- \\
+200 to $<300$ & 0 & -- & 0 & -- \\
+300+ & 0 & -- & 0 & -- \\
+\midrule
+Total & 0 & -- & 0 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item The $>150$ subset has a higher share of high-biomass pixels than the full dataset, but only six training chips. The $>200$ subset is empty; percentages are undefined.
+\item Validation and test labels were included only for these descriptive counts, not for student training. Further tuning based on test-set summaries would compromise its independence.
+\end{itemize}
+
 \end{document}
