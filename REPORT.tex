@@ -457,8 +457,24 @@ TerraMind KD & 49.23 & $50.61\pm0.07$ & $55.69\pm1.46$ \\
 
 \begin{itemize}
 \item All 52 full-data and random-subset runs completed. At 10\%, no KD method improved mean RMSE over supervised training. Standard deviations reflect subsets, not training seeds; no teacher-guided coreset has been tested yet.
-\item A supervised student trained on the 668 chips with training-reference median $>90$ Mg/ha achieved test RMSE 65.10 Mg/ha (best validation epoch 12), versus 54.18 for \texttt{random10} (653 chips) and $55.09\pm0.61$ over the ten random subsets. Both use the same full-training input normalization and fixed validation/test splits.
+\item The median $>90$ selection uses training reference labels. All supervised students use the same full-training input normalization and fixed validation/test splits; the median-selected student's best validation checkpoint was epoch 12.
 \end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Supervised student test pixel RMSE (Mg/ha) by training subset}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Training subset & Training chips & Test RMSE \\
+\midrule
+Median $>90$ Mg/ha & 668 & 65.10 \\
+Random 10\% (\texttt{random10}) & 653 & 54.18 \\
+Ten random 10\% subsets (mean $\pm$ SD) & 653--654 & $55.09\pm0.61$ \\
+Full training set & 6,531 & 48.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[H]
 \centering
