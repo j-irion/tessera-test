@@ -179,7 +179,7 @@ def validate(model, dataloader):
     return total / count
 
 
-def train(name, budget, cfg, epochs=50, batch_size=8):
+def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False):
     if name not in ("supervised", *SPECS): raise ValueError(name)
     path = RUN / "students" / f"{name}_{budget}"
     if path.exists(): raise FileExistsError(f"Refusing to overwrite {path}")
@@ -188,6 +188,11 @@ def train(name, budget, cfg, epochs=50, batch_size=8):
     lookup = {name: i for i, name in enumerate(all_ids)}
     if len(manifest) != len(set(manifest)) or not set(manifest) <= set(all_ids): raise ValueError("Invalid subset manifest")
     indices = [lookup[c] for c in manifest]
+    if three_month:
+        from biomassters_three_month import MONTHS, ThreeMonthBioMassters
+        if name != "supervised" or not isinstance(raw, ThreeMonthBioMassters):
+            raise ValueError("Three-month training requires the supervised student and three-month dataset")
+        indices = [i * len(MONTHS) + m for i in indices for m in range(len(MONTHS))]
     cache = None
     if name != "supervised":
         cache = RUN / "cache" / f"{name}.npy"; meta = json.loads(cache.with_suffix(".json").read_text())
@@ -227,9 +232,11 @@ def train(name, budget, cfg, epochs=50, batch_size=8):
     model.load_state_dict(torch.load(path / "student_best.pth", map_location="cuda", weights_only=True))
     test_mse = validate(model, test_loader)
     result = {"method": "supervised_mse" if cache is None else "teacher_only_mse", "teacher": None if cache is None else name,
-        "budget": budget, "train_chips": len(indices), "seed": SEED, "epochs": epochs, "batch_size": batch_size,
+        "budget": budget, "train_chips": len(manifest), "seed": SEED, "epochs": epochs, "batch_size": batch_size,
         "student": "mobilenetv3_large_075_fpn", "student_bands": student_bands(cfg), "best_epoch": best_epoch,
         "best_val_mse": best, "test_mse": test_mse, "test_rmse": math.sqrt(test_mse)}
+    if three_month:
+        result.update({"train_observations": len(indices), "training_months": list(MONTHS), "evaluation_month": 6})
     (path / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result), flush=True)
 

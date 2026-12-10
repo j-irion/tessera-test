@@ -7,6 +7,7 @@ DATA="$HOME/tessera-test/data/biomassters_paper_01"
 RUNS="$HOME/tessera-test/data/runs/biomassters_paper_teachers_01"
 SSL_SOURCE=""
 REGULARIZED=0
+THREE_MONTH=0
 if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
   REGULARIZED=1
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_regularized_01"
@@ -18,11 +19,16 @@ elif [[ $# -eq 1 && "$1" == "--random10" ]]; then
   REGULARIZED=1
   DATA="$HOME/tessera-test/data/biomassters_random10_teacher_train_01"
   RUNS="$HOME/tessera-test/data/runs/biomassters_random10_teachers_01"
+elif [[ $# -eq 2 && "$1" == "--three-month" && ( "$2" == "full" || "$2" == "random10" || "$2" == "median90" ) ]]; then
+  REGULARIZED=1
+  THREE_MONTH=1
+  DATA="$HOME/tessera-test/data/biomassters_3month_01/$2"
+  RUNS="$HOME/tessera-test/data/runs/biomassters_3month_01/teachers/$2"
 elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --median90 | --random10 | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
@@ -55,9 +61,11 @@ source .venv/bin/activate
 source env.sh
 export PYTHONPATH="$PANGAEA:$HOME/tessera-test${PYTHONPATH:+:$PYTHONPATH}"
 export PANGAEA_DIST_BACKEND=gloo
+smoke_extra=()
+if [[ "$THREE_MONTH" == 1 ]]; then smoke_extra+=(--three-month); fi
 for model in ssl4eo dofa terramind; do
   echo "=== Real-data GPU smoke test: $model ==="
-  python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real --data "$DATA"
+  python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real --data "$DATA" "${smoke_extra[@]}"
 done
 mkdir "$RUNS"
 if [[ -n "$SSL_SOURCE" ]]; then
@@ -69,8 +77,11 @@ run_teacher() {
   local name=$1 encoder=$2 batch=$3 lr=$4 eval_interval=$5 bands=$6
   local output="$RUNS/$name"
   local -a extra=()
+  if [[ "$THREE_MONTH" == 1 ]]; then
+    extra+=(dataset._target_=biomassters_three_month.ThreeMonthBioMassters)
+  fi
   if [[ "$name" == terramind ]]; then
-    extra=('~encoder.input_bands.sar')
+    extra+=('~encoder.input_bands.sar')
   elif [[ "$name" == ssl4eo && -n "$SSL_SOURCE" ]]; then
     extra=("ckpt_dir=$RUNS/resume_ssl4eo.pt")
   fi

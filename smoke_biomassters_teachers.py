@@ -21,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("model", choices=SPECS)
     parser.add_argument("--real", action="store_true", help="Use a prepared BioMassters chip and paper preprocessing")
+    parser.add_argument("--three-month", action="store_true", help="Check three separate training observations per chip")
     parser.add_argument("--data", type=Path, default=Path.home() / "tessera-test/data/biomassters_paper_01")
     args = parser.parse_args()
     encoder_name, batch, lr, bands = SPECS[args.model]
@@ -38,14 +39,19 @@ def main():
         stats = json.loads((data / "ready.json").read_text())["statistics"]
         dataset_cfg = OmegaConf.load(root / "configs/dataset/biomassters.yaml")
         dataset_cfg.root_path = str(data)
+        if args.three_month:
+            dataset_cfg._target_ = "biomassters_three_month.ThreeMonthBioMassters"
         dataset_cfg.multi_temporal, dataset_cfg.temp = 1, 6
         dataset_cfg.data_mean.optical, dataset_cfg.data_std.optical = stats["mean"], stats["std"]
         dataset = instantiate(dataset_cfg, split="train")
         preprocess_cfg = OmegaConf.load(root / "configs/preprocessing/cls_resize.yaml")
         preprocess = instantiate(preprocess_cfg.train, dataset_cfg=dataset_cfg, encoder_cfg=cfg, _recursive_=False)
-        sample = preprocess(dataset[0])
-        images = {key: value.unsqueeze(0).repeat(batch, 1, 1, 1, 1).cuda() for key, value in sample["image"].items()}
-        labels = sample["target"].unsqueeze(0).repeat(batch, 1, 1).cuda()
+        samples = [preprocess(dataset[i]) for i in range(3 if args.three_month else 1)]
+        if any(not torch.equal(sample["target"], samples[0]["target"]) for sample in samples):
+            raise ValueError("Months of the same chip have different targets")
+        images = {key: torch.stack([samples[i % len(samples)]["image"][key] for i in range(batch)]).cuda()
+                  for key in samples[0]["image"]}
+        labels = torch.stack([samples[i % len(samples)]["target"] for i in range(batch)]).cuda()
         if set(images) != {"optical"} or not torch.isfinite(images["optical"]).all() or not torch.isfinite(labels).all():
             raise ValueError("Invalid real BioMassters preprocessing")
     else:
