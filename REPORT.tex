@@ -626,6 +626,15 @@ Median $>90$ (668) & 59.97 & 41.90 & 106.98 & 245.21 \\
 \end{table}
 
 \subsection*{Classification and regression settings}
-Our regression experiments use March Sentinel-2 imagery from BioMassters, where each chip has a continuous biomass map. SSL4EO, DOFA and TerraMind have UPerNet regression heads, and the MobileNet student has a spatial decoder for pixel-wise biomass prediction. Classification KD compares class probabilities softened with temperature $\tau=8$ and tests $\alpha=0$ and $\alpha=0.5$, where $\alpha$ weights the reference-label loss. For regression, the student minimizes pixel-wise MSE against predictions from the full-data teacher. This corresponds to $\alpha=0$, with no temperature or mixed teacher/reference loss. Supervised students learn from the reference maps. In both settings, students train for 50 epochs with batch size 8, AdamW and seed 234. Regression checkpoints are selected by validation MSE and assessed using pooled pixel RMSE, including biomass-specific bins. CS and SP rely on class structure and were not adapted for regression. The median-based subset instead uses reference medians from the training split.
+Our regression experiments use March Sentinel-2 imagery from BioMassters, where each chip has a continuous biomass map.
+SSL4EO, DOFA and TerraMind have UPerNet regression heads, and the MobileNet student has a spatial decoder for pixel-wise biomass prediction.
+Classification KD compares class probabilities softened with temperature $\tau=8$ and tests $\alpha=0$ and $\alpha=0.5$, where $\alpha$ weights the reference-label loss.
+For regression, the student minimizes pixel-wise MSE against predictions from the full-data teacher.
+This corresponds to $\alpha=0$, with no temperature or mixed teacher/reference loss.
+Supervised students learn from the reference maps.
+In both settings, students train for 50 epochs with batch size 8, AdamW and seed 234.
+Regression checkpoints are selected by validation MSE and assessed using pooled pixel RMSE, including biomass-specific bins.
+CS and SP rely on class structure and were not adapted for regression.
+The median-based subset instead uses reference medians from the training split.
 
 \end{document}
