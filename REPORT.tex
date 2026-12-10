@@ -625,4 +625,7 @@ Median $>90$ (668) & 59.97 & 41.90 & 106.98 & 245.21 \\
 \end{tabular}
 \end{table}
 
+\subsection*{Classification and regression settings}
+We extend image-level classification to dense biomass regression on March Sentinel-2 imagery from BioMassters, where each chip has a continuous biomass map. The same three teachers use UPerNet regression heads, and the MobileNet student has a spatial decoder that predicts biomass per pixel. Classification KD uses softened class probabilities ($\tau=8$) and considers $\alpha=0$ and $\alpha=0.5$, where $\alpha$ weights the reference-label loss. Regression KD minimizes pixel-wise MSE against the full-data teacher's predictions, equivalent to $\alpha=0$; temperature and mixed-loss KD are not used. Both student settings use 50 epochs, batch size 8, AdamW and seed 234. We train supervised regression students separately on reference maps, select checkpoints by validation MSE, and report pixel RMSE overall and by biomass bin. The median-based subset uses training labels; the class-based CS and SP selection methods used for classification have not been adapted to regression.
+
 \end{document}
