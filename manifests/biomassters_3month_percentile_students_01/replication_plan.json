@@ -1,0 +1,20 @@
+{
+  "subsets": {
+    "p75_145": {
+      "chips": 670,
+      "manifest_sha256": "782b56c96d6ceadf8c158a39fae2e7b932ebd4b836006eeceacbe5d6594c7c1b"
+    },
+    "p95_268": {
+      "chips": 649,
+      "manifest_sha256": "454ac7e73c2206785eaa7884d177d3ec94aa2d519338b18f0bb3cba975be4014"
+    }
+  },
+  "training_months": [
+    6,
+    7,
+    8
+  ],
+  "evaluation_month": 6,
+  "normalization": "full three-month training imagery",
+  "selection_labels": "training reference maps"
+}
