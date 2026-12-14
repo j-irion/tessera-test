@@ -131,8 +131,12 @@ def prepare_manifests(cfg):
     print("Prepared manifests", {k: len(v) for k, v in result.items()}, flush=True)
 
 
-def cache_teacher(name, cfg):
+def cache_teacher(name, cfg, three_month=False):
     raw = instantiate(cfg, split="train"); chips = ids(raw)
+    if three_month:
+        from biomassters_three_month import MONTHS, ThreeMonthBioMassters
+        if not isinstance(raw, ThreeMonthBioMassters) or len(raw) != len(chips) * len(MONTHS):
+            raise ValueError("Invalid three-month teacher cache dataset")
     expected = json.loads((RUN / "full.json").read_text())["chip_ids"]
     if chips != expected:
         raise ValueError("Training chip ordering changed")
@@ -163,8 +167,11 @@ def cache_teacher(name, cfg):
                 print(f"{name} teacher cache {int(idx[-1])+1}/{len(raw)}", flush=True)
     cache.flush(); del cache
     os.replace(temporary, path)
-    marker.write_text(json.dumps({"teacher": name, "checkpoint": str(paths[0]), "epoch": epoch,
-        "train_ids_sha256": hash_ids(chips), "shape": [len(raw), 256, 256], "dtype": "float32"}, indent=2) + "\n")
+    metadata = {"teacher": name, "checkpoint": str(paths[0]), "epoch": epoch,
+                "train_ids_sha256": hash_ids(chips), "shape": [len(raw), 256, 256], "dtype": "float32"}
+    if three_month:
+        metadata.update({"training_months": list(MONTHS), "order": "chip-major, month-minor"})
+    marker.write_text(json.dumps(metadata, indent=2) + "\n")
     print(f"Completed {name} cache {path}", flush=True)
 
 
@@ -179,6 +186,11 @@ def validate(model, dataloader):
     return total / count
 
 
+def expand_three_month_indices(indices):
+    from biomassters_three_month import MONTHS
+    return [i * len(MONTHS) + m for i in indices for m in range(len(MONTHS))]
+
+
 def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False):
     if name not in ("supervised", *SPECS): raise ValueError(name)
     path = RUN / "students" / f"{name}_{budget}"
@@ -190,13 +202,18 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False):
     indices = [lookup[c] for c in manifest]
     if three_month:
         from biomassters_three_month import MONTHS, ThreeMonthBioMassters
-        if name != "supervised" or not isinstance(raw, ThreeMonthBioMassters):
-            raise ValueError("Three-month training requires the supervised student and three-month dataset")
-        indices = [i * len(MONTHS) + m for i in indices for m in range(len(MONTHS))]
+        if not isinstance(raw, ThreeMonthBioMassters) or len(raw) != len(all_ids) * len(MONTHS):
+            raise ValueError("Three-month training requires the three-month dataset")
+        indices = expand_three_month_indices(indices)
     cache = None
     if name != "supervised":
         cache = RUN / "cache" / f"{name}.npy"; meta = json.loads(cache.with_suffix(".json").read_text())
-        if meta["train_ids_sha256"] != hash_ids(all_ids) or meta["shape"] != [len(all_ids), 256, 256]: raise ValueError("Teacher cache provenance mismatch")
+        if meta["train_ids_sha256"] != hash_ids(all_ids) or meta["shape"] != [len(raw), 256, 256]: raise ValueError("Teacher cache provenance mismatch")
+        if three_month:
+            paths = list((TEACHERS / name).rglob("checkpoint__best.pth"))
+            if (meta.get("training_months") != list(MONTHS) or meta.get("order") != "chip-major, month-minor"
+                    or len(paths) != 1 or meta.get("checkpoint") != str(paths[0])):
+                raise ValueError("Teacher cache month ordering or checkpoint mismatch")
         probe = np.load(cache, mmap_mode="r", allow_pickle=False)
         if list(probe.shape) != meta["shape"] or probe.dtype != np.float32: raise ValueError("Teacher cache shape mismatch")
         del probe

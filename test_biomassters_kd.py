@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from biomassters_kd import Student, View, read_manifest, subsets
+from biomassters_kd import Student, View, expand_three_month_indices, read_manifest, subsets
 
 
 class KdTest(unittest.TestCase):
@@ -32,6 +32,20 @@ class KdTest(unittest.TestCase):
             self.assertEqual(view[0][2], 3)
             self.assertTrue(torch.all(view[0][1] == 3))
             self.assertTrue(torch.all(view[1][1] == 1))
+
+    def test_three_month_cache_indices_follow_chip_order(self):
+        indices = expand_three_month_indices([3, 1])
+        self.assertEqual(indices, [9, 10, 11, 3, 4, 5])
+        class Fake:
+            def __getitem__(self, i):
+                return {"image": {"optical": torch.ones(10, 1, 2, 2)}, "target": torch.full((2, 2), -1)}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "cache.npy"
+            np.save(path, np.stack([np.full((2, 2), i, np.float32) for i in range(12)]))
+            view = View(Fake(), lambda x: x, indices, path)
+            for i, index in enumerate(indices):
+                self.assertEqual(view[i][2], index)
+                self.assertTrue(torch.all(view[i][1] == index))
 
     def test_manifest_checksum_detects_changes(self):
         with tempfile.TemporaryDirectory() as d:
