@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -14,7 +15,7 @@ RUN = Path.home() / "tessera-test/data/runs/biomassters_3month_01/students"
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("budget", choices=("prepare", "full", "random10", "median90"))
+    parser.add_argument("budget", choices=("prepare", "full", "random10", "median90", "p75_145", "p95_268"))
     args = parser.parse_args()
     if args.budget == "prepare":
         if RUN.exists(): raise FileExistsError(f"Refusing to overwrite {RUN}")
@@ -34,7 +35,7 @@ def main():
         print(f"Prepared student manifests in {RUN}", flush=True)
         return
     if not torch.cuda.is_available(): raise RuntimeError("CUDA unavailable")
-    kd.RUN = RUN
+    kd.RUN = Path(os.environ.get("BIOMASSTERS_KD_RUN", str(RUN)))
     cfg = kd.configurations()
     cfg._target_ = "biomassters_three_month.ThreeMonthBioMassters"
     cfg.root_path = str(DATA / "full")

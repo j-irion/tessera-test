@@ -1,6 +1,7 @@
 """Distil the full-data spring teachers into matched three-month students."""
 import argparse
 import json
+import os
 from pathlib import Path
 
 import torch
@@ -15,10 +16,10 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     cache = sub.add_parser("cache"); cache.add_argument("teacher", choices=kd.SPECS)
     student = sub.add_parser("train"); student.add_argument("teacher", choices=kd.SPECS)
-    student.add_argument("budget", choices=("full", "random10", "median90"))
+    student.add_argument("budget", choices=("full", "random10", "median90", "p75_145", "p95_268"))
     args = parser.parse_args()
     if not torch.cuda.is_available(): raise RuntimeError("CUDA unavailable")
-    kd.RUN = RUN
+    kd.RUN = Path(os.environ.get("BIOMASSTERS_KD_RUN", str(RUN)))
     kd.TEACHERS = Path.home() / "tessera-test/data/runs/biomassters_3month_01/teachers/full"
     kd.fix_seed(kd.SEED)
     cfg = kd.configurations()
