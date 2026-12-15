@@ -131,8 +131,22 @@ def prepare_manifests(cfg):
     print("Prepared manifests", {k: len(v) for k, v in result.items()}, flush=True)
 
 
-def cache_teacher(name, cfg, three_month=False):
+def hash_annual_observations(dataset):
+    chips = ids(dataset)
+    rows = (f"{chips[i]}:{month:02d}" for i, month in dataset.observations)
+    return hashlib.sha256("\n".join(rows).encode()).hexdigest()
+
+
+def cache_teacher(name, cfg, three_month=False, annual=False):
+    if three_month and annual: raise ValueError("Choose one cache protocol")
     raw = instantiate(cfg, split="train"); chips = ids(raw)
+    if annual:
+        from biomassters_year_seasons import AnnualBioMassters
+        if not isinstance(raw, AnnualBioMassters) or raw.months != tuple(range(12)):
+            raise ValueError("Invalid annual teacher cache dataset")
+        ready = json.loads((Path(cfg.root_path) / "ready.json").read_text())
+        if hash_annual_observations(raw) != ready["training_observation_sha256"]:
+            raise ValueError("Annual training observation order changed")
     if three_month:
         from biomassters_three_month import MONTHS, ThreeMonthBioMassters
         if not isinstance(raw, ThreeMonthBioMassters) or len(raw) != len(chips) * len(MONTHS):
@@ -171,6 +185,9 @@ def cache_teacher(name, cfg, three_month=False):
                 "train_ids_sha256": hash_ids(chips), "shape": [len(raw), 256, 256], "dtype": "float32"}
     if three_month:
         metadata.update({"training_months": list(MONTHS), "order": "chip-major, month-minor"})
+    if annual:
+        metadata.update({"training_months": list(raw.months), "order": "chip-major, available-month-minor",
+                         "train_observations_sha256": hash_annual_observations(raw)})
     marker.write_text(json.dumps(metadata, indent=2) + "\n")
     print(f"Completed {name} cache {path}", flush=True)
 
@@ -191,8 +208,9 @@ def expand_three_month_indices(indices):
     return [i * len(MONTHS) + m for i in indices for m in range(len(MONTHS))]
 
 
-def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False):
+def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=None):
     if name not in ("supervised", *SPECS): raise ValueError(name)
+    if three_month and season is not None: raise ValueError("Choose one student protocol")
     path = RUN / "students" / f"{name}_{budget}"
     if path.exists(): raise FileExistsError(f"Refusing to overwrite {path}")
     raw = instantiate(cfg, split="train"); all_ids = ids(raw)
@@ -205,6 +223,13 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False):
         if not isinstance(raw, ThreeMonthBioMassters) or len(raw) != len(all_ids) * len(MONTHS):
             raise ValueError("Three-month training requires the three-month dataset")
         indices = expand_three_month_indices(indices)
+    if season is not None:
+        from biomassters_year_seasons import AnnualBioMassters, SEASONS
+        if season not in SEASONS or not isinstance(raw, AnnualBioMassters) or raw.months != tuple(range(12)):
+            raise ValueError("Seasonal training requires the annual observation dataset")
+        selected = set(indices)
+        indices = [j for j, (chip, month) in enumerate(raw.observations) if chip in selected and month in SEASONS[season]]
+        if not indices: raise ValueError(f"No training observations for {season}")
     cache = None
     if name != "supervised":
         cache = RUN / "cache" / f"{name}.npy"; meta = json.loads(cache.with_suffix(".json").read_text())
@@ -214,10 +239,20 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False):
             if (meta.get("training_months") != list(MONTHS) or meta.get("order") != "chip-major, month-minor"
                     or len(paths) != 1 or meta.get("checkpoint") != str(paths[0])):
                 raise ValueError("Teacher cache month ordering or checkpoint mismatch")
+        if season is not None:
+            paths = list((TEACHERS / name).rglob("checkpoint__best.pth"))
+            if (len(paths) != 1 or meta.get("checkpoint") != str(paths[0]) or meta.get("training_months") != list(range(12))
+                    or meta.get("order") != "chip-major, available-month-minor"
+                    or meta.get("train_observations_sha256") != hash_annual_observations(raw)):
+                raise ValueError("Annual teacher cache observation order or checkpoint mismatch")
         probe = np.load(cache, mmap_mode="r", allow_pickle=False)
         if list(probe.shape) != meta["shape"] or probe.dtype != np.float32: raise ValueError("Teacher cache shape mismatch")
         del probe
-    val = instantiate(cfg, split="val"); test = instantiate(cfg, split="test")
+    eval_cfg = cfg
+    if season is not None:
+        eval_cfg = OmegaConf.create(OmegaConf.to_container(cfg, resolve=True))
+        eval_cfg.months = list(SEASONS[season])
+    val = instantiate(eval_cfg, split="val"); test = instantiate(eval_cfg, split="test")
     prep = preprocessor(cfg, student_bands(cfg))
     train_data = View(raw, prep, indices, cache)
     train_loader = loader(train_data, batch_size, True)
@@ -254,6 +289,11 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False):
         "best_val_mse": best, "test_mse": test_mse, "test_rmse": math.sqrt(test_mse)}
     if three_month:
         result.update({"train_observations": len(indices), "training_months": list(MONTHS), "evaluation_month": 6})
+    if season is not None:
+        result.update({"season": season, "training_months": list(SEASONS[season]),
+                       "train_chips": len({raw.observations[i][0] for i in indices}), "train_observations": len(indices),
+                       "validation_chips": len({v[0] for v in val.observations}), "validation_observations": len(val),
+                       "test_chips": len({v[0] for v in test.observations}), "test_observations": len(test)})
     (path / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result), flush=True)
 
