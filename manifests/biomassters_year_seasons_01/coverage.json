@@ -1,0 +1,105 @@
+{
+  "source_dataset": "/home/irion/tessera-test/data/biomassters_timeseries_01",
+  "months": [
+    "September",
+    "October",
+    "November",
+    "December",
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August"
+  ],
+  "splits": {
+    "train": {
+      "chips": 6951,
+      "observations": 67680,
+      "common_season_chips": 5457,
+      "seasons": {
+        "winter": {
+          "chips": 5457,
+          "observations": 10618,
+          "cloud_ge_95_percent": 1333
+        },
+        "spring": {
+          "chips": 6951,
+          "observations": 20433,
+          "cloud_ge_95_percent": 397
+        },
+        "summer": {
+          "chips": 6951,
+          "observations": 20853,
+          "cloud_ge_95_percent": 525
+        },
+        "autumn": {
+          "chips": 5457,
+          "observations": 15776,
+          "cloud_ge_95_percent": 838
+        }
+      },
+      "observation_sha256": "a5f042d0f67477dc8b1d458a483347fdbd40574b1e19b6197d5fc097089af36f"
+    },
+    "val": {
+      "chips": 1738,
+      "observations": 17130,
+      "common_season_chips": 1403,
+      "seasons": {
+        "winter": {
+          "chips": 1403,
+          "observations": 2735,
+          "cloud_ge_95_percent": 334
+        },
+        "spring": {
+          "chips": 1738,
+          "observations": 5116,
+          "cloud_ge_95_percent": 78
+        },
+        "summer": {
+          "chips": 1738,
+          "observations": 5214,
+          "cloud_ge_95_percent": 117
+        },
+        "autumn": {
+          "chips": 1403,
+          "observations": 4065,
+          "cloud_ge_95_percent": 227
+        }
+      },
+      "observation_sha256": "f105f2e6ac9f95ba53ac0c048fd5c910b2dcd425c6af180b75c2dc58ed7274f6"
+    },
+    "test": {
+      "chips": 2773,
+      "observations": 30072,
+      "common_season_chips": 2773,
+      "seasons": {
+        "winter": {
+          "chips": 2773,
+          "observations": 5428,
+          "cloud_ge_95_percent": 671
+        },
+        "spring": {
+          "chips": 2773,
+          "observations": 8319,
+          "cloud_ge_95_percent": 123
+        },
+        "summer": {
+          "chips": 2773,
+          "observations": 8319,
+          "cloud_ge_95_percent": 168
+        },
+        "autumn": {
+          "chips": 2773,
+          "observations": 8006,
+          "cloud_ge_95_percent": 356
+        }
+      },
+      "observation_sha256": "f354938421055ed726b1b961127a9ee4c4251b7fafc016049c5bfb226da82743"
+    }
+  },
+  "student_evaluation": "chips with at least one observation in each season; all available images per season",
+  "cloud_filter": "none; availability counts include cloudy images"
+}
