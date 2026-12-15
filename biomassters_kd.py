@@ -208,6 +208,11 @@ def expand_three_month_indices(indices):
     return [i * len(MONTHS) + m for i in indices for m in range(len(MONTHS))]
 
 
+def seasonal_observation_indices(observations, chip_indices, months):
+    selected = set(chip_indices)
+    return [j for j, (chip, month) in enumerate(observations) if chip in selected and month in months]
+
+
 def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=None):
     if name not in ("supervised", *SPECS): raise ValueError(name)
     if three_month and season is not None: raise ValueError("Choose one student protocol")
@@ -227,8 +232,7 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=
         from biomassters_year_seasons import AnnualBioMassters, SEASONS
         if season not in SEASONS or not isinstance(raw, AnnualBioMassters) or raw.months != tuple(range(12)):
             raise ValueError("Seasonal training requires the annual observation dataset")
-        selected = set(indices)
-        indices = [j for j, (chip, month) in enumerate(raw.observations) if chip in selected and month in SEASONS[season]]
+        indices = seasonal_observation_indices(raw.observations, indices, SEASONS[season])
         if not indices: raise ValueError(f"No training observations for {season}")
     cache = None
     if name != "supervised":
