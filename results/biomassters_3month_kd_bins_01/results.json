@@ -1,0 +1,389 @@
+{
+  "ssl4eo_full": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      29.826209170919114,
+      48.474072212221145,
+      106.45940420378597,
+      237.03509595426684
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        120985078647.03625,
+        84195930849.6425,
+        87775493326.0564,
+        63231798079.38088,
+        57878476911.94576
+      ],
+      "bin_rmse": [
+        29.826209170919114,
+        48.474072212221145,
+        106.45940420378597,
+        187.3645392781425,
+        404.1537549463334
+      ],
+      "overall_rmse": 47.73317176917187,
+      "saved_overall_rmse": 47.73317178634487
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/ssl4eo_full/student_best.pth",
+    "checkpoint_epoch": 44,
+    "training_chips": 6531,
+    "normalization": "full three-month training imagery"
+  },
+  "dofa_full": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      29.22905443157022,
+      49.309928868694946,
+      107.71290325341992,
+      238.74894001588177
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        116189056405.07616,
+        87124609361.34248,
+        89854675490.69487,
+        64399081924.94065,
+        58468861096.394165
+      ],
+      "bin_rmse": [
+        29.22905443157022,
+        49.309928868694946,
+        107.71290325341992,
+        189.08604222381706,
+        406.2097921096422
+      ],
+      "overall_rmse": 47.84655838941721,
+      "saved_overall_rmse": 47.84655839180655
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/dofa_full/student_best.pth",
+    "checkpoint_epoch": 33,
+    "training_chips": 6531,
+    "normalization": "full three-month training imagery"
+  },
+  "terramind_full": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      30.075236978279168,
+      48.49807525544341,
+      105.77833551955699,
+      236.58869535789214
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        123013792733.23404,
+        84279334567.8345,
+        86656007137.39467,
+        62805239504.15378,
+        57849298833.068275
+      ],
+      "bin_rmse": [
+        30.075236978279168,
+        48.49807525544341,
+        105.77833551955699,
+        186.7314939014934,
+        404.0518697779268
+      ],
+      "overall_rmse": 47.76410808030985,
+      "saved_overall_rmse": 47.76410818124691
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/terramind_full/student_best.pth",
+    "checkpoint_epoch": 38,
+    "training_chips": 6531,
+    "normalization": "full three-month training imagery"
+  },
+  "ssl4eo_random10": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      33.18030956429491,
+      53.37168499254,
+      114.95053663028108,
+      247.967492216592
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        149725771578.93845,
+        102069014120.60396,
+        102335713637.58449,
+        71559886513.00104,
+        60979569322.7105
+      ],
+      "bin_rmse": [
+        33.18030956429491,
+        53.37168499254,
+        114.95053663028108,
+        199.32164154456953,
+        414.839638856264
+      ],
+      "overall_rmse": 51.74904835979586,
+      "saved_overall_rmse": 51.749048419085064
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/ssl4eo_random10/student_best.pth",
+    "checkpoint_epoch": 40,
+    "training_chips": 653,
+    "normalization": "full three-month training imagery"
+  },
+  "dofa_random10": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      33.43041112179977,
+      53.11869783134992,
+      114.98422514861278,
+      247.89083638093263
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        151991439321.53284,
+        101103672654.03629,
+        102395705419.27562,
+        71589719916.48758,
+        60867802983.16073
+      ],
+      "bin_rmse": [
+        33.43041112179977,
+        53.11869783134992,
+        114.98422514861278,
+        199.36318593210888,
+        414.45929530020106
+      ],
+      "overall_rmse": 51.81697101004494,
+      "saved_overall_rmse": 51.81697102159386
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/dofa_random10/student_best.pth",
+    "checkpoint_epoch": 40,
+    "training_chips": 653,
+    "normalization": "full three-month training imagery"
+  },
+  "terramind_random10": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      33.26920297583232,
+      53.20921921296382,
+      116.3434238682052,
+      249.723928778874
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        150529107276.26398,
+        101448554688.56883,
+        104830799344.31564,
+        73062015282.54108,
+        61361732998.55376
+      ],
+      "bin_rmse": [
+        33.26920297583232,
+        53.20921921296382,
+        116.3434238682052,
+        201.40277831444754,
+        416.13752459067524
+      ],
+      "overall_rmse": 51.99104151397286,
+      "saved_overall_rmse": 51.99104150094191
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/terramind_random10/student_best.pth",
+    "checkpoint_epoch": 47,
+    "training_chips": 653,
+    "normalization": "full three-month training imagery"
+  },
+  "ssl4eo_median90": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      56.60081089365741,
+      45.32405684081548,
+      92.43799658285863,
+      224.8348744589898
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        435693417882.1048,
+        73608783911.98247,
+        66176876536.54793,
+        54688112023.649254,
+        54275887529.91942
+      ],
+      "bin_rmse": [
+        56.60081089365741,
+        45.32405684081548,
+        92.43799658285863,
+        174.24731670408372,
+        391.3736098743772
+      ],
+      "overall_rmse": 61.369667134965944,
+      "saved_overall_rmse": 61.36966716669773
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/ssl4eo_median90/student_best.pth",
+    "checkpoint_epoch": 27,
+    "training_chips": 668,
+    "normalization": "full three-month training imagery"
+  },
+  "dofa_median90": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      57.150486877750204,
+      42.79023459618816,
+      95.17565266440944,
+      228.03588662509605
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        444196939408.0927,
+        65608699129.34277,
+        70154727762.44133,
+        57276138784.39157,
+        54812625256.3611
+      ],
+      "bin_rmse": [
+        57.150486877750204,
+        42.79023459618816,
+        95.17565266440944,
+        178.32264612817158,
+        393.3040084978816
+      ],
+      "overall_rmse": 61.709718245282026,
+      "saved_overall_rmse": 61.709718160899556
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/dofa_median90/student_best.pth",
+    "checkpoint_epoch": 22,
+    "training_chips": 668,
+    "normalization": "full three-month training imagery"
+  },
+  "terramind_median90": {
+    "counts": [
+      135998993,
+      35832086,
+      7744711,
+      2155538
+    ],
+    "bin_rmse": [
+      54.579548105364566,
+      43.31142960562608,
+      97.26209647083955,
+      230.0387314993593
+    ],
+    "raw_five_bin_statistics": {
+      "counts": [
+        135998993,
+        35832086,
+        7744711,
+        1801195,
+        354343
+      ],
+      "squared_error_sums": [
+        405131081928.9085,
+        67216691138.07292,
+        73264310934.14449,
+        58735625583.18459,
+        55330741970.9869
+      ],
+      "bin_rmse": [
+        54.579548105364566,
+        43.31142960562608,
+        97.26209647083955,
+        180.58032611623005,
+        395.1584908419463
+      ],
+      "overall_rmse": 60.24919504487443,
+      "saved_overall_rmse": 60.24919487667453
+    },
+    "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/terramind_median90/student_best.pth",
+    "checkpoint_epoch": 22,
+    "training_chips": 668,
+    "normalization": "full three-month training imagery"
+  }
+}
