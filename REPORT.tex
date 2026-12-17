@@ -769,4 +769,90 @@ $p_{95}>268$ & SSL4EO & 54.89 & 49.88 & 91.95 & 222.89 \\
 \end{tabular}
 \end{table}
 
+\section*{9. BioMassters: annual teacher and seasonal students}
+\begin{itemize}
+\item The TerraMind teacher was fine-tuned on 67,680 available monthly images from 6,951 training chips, one image at a time; it does not combine the yearly sequence.
+It achieved 47.43 Mg/ha pooled test RMSE across all 30,072 available test images.
+\item One supervised and one teacher-only KD student were trained per season on the available images for that season, using full-year training normalization and seed 234.
+The teacher used the full 1,738-chip validation split; student checkpoints used the 1,403 validation chips with at least one observation in every season.
+All seasons were evaluated on the same 2,773 test chips.
+\item Images with high cloud coverage were not removed.
+The dataset tracker marks 671 of 5,428 winter test images (12.4\%) as at least 95\% cloudy, compared with 1.5\% in spring.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Seasonal training and test image availability}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Season & Training chips & Training images & Test images \\
+\midrule
+Winter (Dec--Feb) & 5,457 & 10,618 & 5,428 \\
+Spring (Mar--May) & 6,951 & 20,433 & 8,319 \\
+Summer (Jun--Aug) & 6,951 & 20,853 & 8,319 \\
+Autumn (Sep--Nov) & 5,457 & 15,776 & 8,006 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Annual teacher and seasonal student test pixel RMSE (Mg/ha), pooled across available images}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Season & TerraMind teacher & Supervised student & TerraMind KD student \\
+\midrule
+Winter & 53.28 & 58.58 & 58.36 \\
+Spring & 43.85 & 48.66 & 48.55 \\
+Summer & 44.78 & 49.18 & 49.25 \\
+Autumn & 49.42 & 56.62 & 56.29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Seasonal test RMSE (Mg/ha) with equal chip weighting: square root of the mean per-chip MSE}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Season & TerraMind teacher & Supervised student & TerraMind KD student \\
+\midrule
+Winter & 49.29 & 54.46 & 54.20 \\
+Spring & 43.85 & 48.66 & 48.55 \\
+Summer & 44.78 & 49.18 & 49.25 \\
+Autumn & 48.71 & 55.85 & 55.55 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Annual teacher and seasonal student test RMSE by reference biomass (Mg/ha), pooled across available images}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Season & Model & 0 to $<100$ & 100 to $<200$ & 200 to $<300$ & 300+ \\
+\midrule
+Winter & TerraMind teacher & 34.52 & 51.35 & 110.10 & 238.82 \\
+ & Supervised student & 38.10 & 54.77 & 124.32 & 261.44 \\
+ & TerraMind KD student & 38.59 & 54.19 & 122.42 & 259.35 \\
+\midrule
+Spring & TerraMind teacher & 28.13 & 46.17 & 93.08 & 213.59 \\
+ & Supervised student & 30.67 & 50.62 & 107.49 & 237.03 \\
+ & TerraMind KD student & 31.62 & 49.49 & 105.27 & 234.73 \\
+\midrule
+Summer & TerraMind teacher & 28.93 & 47.05 & 95.97 & 215.43 \\
+ & Supervised student & 32.20 & 50.24 & 107.75 & 234.16 \\
+ & TerraMind KD student & 32.75 & 49.04 & 107.56 & 235.11 \\
+\midrule
+Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
+ & Supervised student & 36.30 & 55.25 & 130.34 & 263.84 \\
+ & TerraMind KD student & 37.47 & 53.09 & 127.32 & 261.01 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \end{document}
