@@ -213,27 +213,32 @@ def seasonal_observation_indices(observations, chip_indices, months):
     return [j for j, (chip, month) in enumerate(observations) if chip in selected and month in months]
 
 
-def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=None):
+def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=None, annual=False):
     if name not in ("supervised", *SPECS): raise ValueError(name)
-    if three_month and season is not None: raise ValueError("Choose one student protocol")
+    if sum((three_month, season is not None, annual)) > 1: raise ValueError("Choose one student protocol")
     path = RUN / "students" / f"{name}_{budget}"
     if path.exists(): raise FileExistsError(f"Refusing to overwrite {path}")
     raw = instantiate(cfg, split="train"); all_ids = ids(raw)
     manifest = read_manifest(RUN, budget)
     lookup = {name: i for i, name in enumerate(all_ids)}
     if len(manifest) != len(set(manifest)) or not set(manifest) <= set(all_ids): raise ValueError("Invalid subset manifest")
+    if annual and manifest != all_ids: raise ValueError("Full-year manifest does not match all training chips")
     indices = [lookup[c] for c in manifest]
     if three_month:
         from biomassters_three_month import MONTHS, ThreeMonthBioMassters
         if not isinstance(raw, ThreeMonthBioMassters) or len(raw) != len(all_ids) * len(MONTHS):
             raise ValueError("Three-month training requires the three-month dataset")
         indices = expand_three_month_indices(indices)
-    if season is not None:
+    if season is not None or annual:
         from biomassters_year_seasons import AnnualBioMassters, SEASONS
-        if season not in SEASONS or not isinstance(raw, AnnualBioMassters) or raw.months != tuple(range(12)):
-            raise ValueError("Seasonal training requires the annual observation dataset")
-        indices = seasonal_observation_indices(raw.observations, indices, SEASONS[season])
-        if not indices: raise ValueError(f"No training observations for {season}")
+        if (season is not None and season not in SEASONS) or not isinstance(raw, AnnualBioMassters) or raw.months != tuple(range(12)):
+            raise ValueError("Seasonal or annual training requires the annual observation dataset")
+        ready = json.loads((Path(cfg.root_path) / "ready.json").read_text())
+        if hash_annual_observations(raw) != ready["training_observation_sha256"]:
+            raise ValueError("Annual training observation order changed")
+        months = SEASONS[season] if season is not None else tuple(range(12))
+        indices = seasonal_observation_indices(raw.observations, indices, months)
+        if not indices: raise ValueError("No selected training observations")
     cache = None
     if name != "supervised":
         cache = RUN / "cache" / f"{name}.npy"; meta = json.loads(cache.with_suffix(".json").read_text())
@@ -243,7 +248,7 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=
             if (meta.get("training_months") != list(MONTHS) or meta.get("order") != "chip-major, month-minor"
                     or len(paths) != 1 or meta.get("checkpoint") != str(paths[0])):
                 raise ValueError("Teacher cache month ordering or checkpoint mismatch")
-        if season is not None:
+        if season is not None or annual:
             paths = list((TEACHERS / name).rglob("checkpoint__best.pth"))
             if (len(paths) != 1 or meta.get("checkpoint") != str(paths[0]) or meta.get("training_months") != list(range(12))
                     or meta.get("order") != "chip-major, available-month-minor"
@@ -293,8 +298,8 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=
         "best_val_mse": best, "test_mse": test_mse, "test_rmse": math.sqrt(test_mse)}
     if three_month:
         result.update({"train_observations": len(indices), "training_months": list(MONTHS), "evaluation_month": 6})
-    if season is not None:
-        result.update({"season": season, "training_months": list(SEASONS[season]),
+    if season is not None or annual:
+        result.update({"season": season if season is not None else "year", "training_months": list(months),
                        "train_chips": len({raw.observations[i][0] for i in indices}), "train_observations": len(indices),
                        "validation_chips": len({v[0] for v in val.observations}), "validation_observations": len(val),
                        "test_chips": len({v[0] for v in test.observations}), "test_observations": len(test)})

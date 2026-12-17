@@ -54,6 +54,8 @@ class KdTest(unittest.TestCase):
             observations = [(0, 3), (0, 6), (0, 8), (1, 4), (2, 6), (2, 9)]
         dataset = Fake()
         self.assertEqual(seasonal_observation_indices(dataset.observations, [0, 2], (6, 7, 8)), [1, 2, 4])
+        self.assertEqual(seasonal_observation_indices(dataset.observations, [0, 1, 2], range(12)), list(range(6)))
+        self.assertEqual(seasonal_observation_indices(dataset.observations, [1], range(12)), [3])
         expected = hashlib.sha256(b"a:03\na:06\na:08\nb:04\nc:06\nc:09").hexdigest()
         self.assertEqual(hash_annual_observations(dataset), expected)
 

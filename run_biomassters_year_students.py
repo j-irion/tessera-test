@@ -18,7 +18,7 @@ def main():
     parser = argparse.ArgumentParser(); sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("prepare"); sub.add_parser("cache")
     train = sub.add_parser("train"); train.add_argument("method", choices=("supervised", "terramind"))
-    train.add_argument("season", choices=SEASONS)
+    train.add_argument("season", choices=(*SEASONS, "year"))
     args = parser.parse_args()
     if args.action == "prepare":
         if RUN.exists(): raise FileExistsError(f"Refusing to overwrite {RUN}")
@@ -47,6 +47,11 @@ def main():
     cfg.data_mean.optical = stats["mean"]; cfg.data_std.optical = stats["std"]
     if args.action == "cache":
         kd.cache_teacher("terramind", cfg, annual=True)
+    elif args.season == "year":
+        expected = json.loads((RUN / "replication_plan.json").read_text())["subsets"]["full"]["manifest_sha256"]
+        if hashlib.sha256((RUN / "full.json").read_bytes()).hexdigest() != expected:
+            raise ValueError("Full-year student manifest checksum mismatch")
+        kd.train(args.method, "full", cfg, annual=True)
     else:
         kd.train(args.method, args.season, cfg, season=args.season)
 
