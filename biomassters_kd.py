@@ -213,9 +213,12 @@ def seasonal_observation_indices(observations, chip_indices, months):
     return [j for j, (chip, month) in enumerate(observations) if chip in selected and month in months]
 
 
-def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=None, annual=False):
+def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=None, annual=False,
+          observation_indices=None, eval_season=None):
     if name not in ("supervised", *SPECS): raise ValueError(name)
     if sum((three_month, season is not None, annual)) > 1: raise ValueError("Choose one student protocol")
+    if (observation_indices is not None or eval_season is not None) and not annual:
+        raise ValueError("Observation sampling and separate evaluation season require annual training")
     path = RUN / "students" / f"{name}_{budget}"
     if path.exists(): raise FileExistsError(f"Refusing to overwrite {path}")
     raw = instantiate(cfg, split="train"); all_ids = ids(raw)
@@ -238,6 +241,12 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=
             raise ValueError("Annual training observation order changed")
         months = SEASONS[season] if season is not None else tuple(range(12))
         indices = seasonal_observation_indices(raw.observations, indices, months)
+        if observation_indices is not None:
+            if (not observation_indices or any(type(i) is not int for i in observation_indices)
+                    or len(set(observation_indices)) != len(observation_indices) or not set(observation_indices) <= set(indices)
+                    or len({raw.observations[i][0] for i in observation_indices}) != len(manifest)):
+                raise ValueError("Invalid annual observation selection")
+            indices = list(observation_indices)
         if not indices: raise ValueError("No selected training observations")
     cache = None
     if name != "supervised":
@@ -258,9 +267,11 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=
         if list(probe.shape) != meta["shape"] or probe.dtype != np.float32: raise ValueError("Teacher cache shape mismatch")
         del probe
     eval_cfg = cfg
-    if season is not None:
+    eval_choice = season if season is not None else eval_season
+    if eval_choice is not None:
+        if eval_choice not in SEASONS: raise ValueError("Invalid evaluation season")
         eval_cfg = OmegaConf.create(OmegaConf.to_container(cfg, resolve=True))
-        eval_cfg.months = list(SEASONS[season])
+        eval_cfg.months = list(SEASONS[eval_choice])
     val = instantiate(eval_cfg, split="val"); test = instantiate(eval_cfg, split="test")
     prep = preprocessor(cfg, student_bands(cfg))
     train_data = View(raw, prep, indices, cache)
@@ -303,6 +314,9 @@ def train(name, budget, cfg, epochs=50, batch_size=8, three_month=False, season=
                        "train_chips": len({raw.observations[i][0] for i in indices}), "train_observations": len(indices),
                        "validation_chips": len({v[0] for v in val.observations}), "validation_observations": len(val),
                        "test_chips": len({v[0] for v in test.observations}), "test_observations": len(test)})
+    if observation_indices is not None:
+        result.update({"sampled_observations_sha256": hashlib.sha256("\n".join(map(str, indices)).encode()).hexdigest(),
+                       "validation_season": eval_choice, "test_season": eval_choice})
     (path / "metrics.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result), flush=True)
 
