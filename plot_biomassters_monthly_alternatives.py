@@ -14,7 +14,7 @@ ROOT = Path.home() / "tessera-test"
 SOURCE = ROOT / "data/biomassters_monthly_pilot_01"
 DATA = ROOT / "data/biomassters_timeseries_01"
 AVAILABILITY = ROOT / "results/biomassters_setup_01/summary.json"
-OUTPUT = ROOT / "data/biomassters_monthly_alternatives_01"
+OUTPUT = ROOT / "data/biomassters_monthly_alternatives_02"
 MONTHS = ("Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug")
 SEASON_COLORS = ["#a96a9b"]*3 + ["#d55e00"]*3 + ["#0072b2"]*3 + ["#009e73"]*3
 INK = "#19334d"
@@ -73,7 +73,6 @@ def main():
     ax.scatter(x, overall, c=SEASON_COLORS, s=68, edgecolors="white", linewidths=1.2, zorder=4)
     for i, y in enumerate(overall): ax.annotate(f"{y:.1f}", (i, y), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=8, fontweight="bold")
     ax.set_xticks(x, MONTHS); ax.set_ylabel("RMSE (Mg/ha)"); ax.set_ylim(bottom=0); ax.grid(axis="y", alpha=.2)
-    ax.set_title("One teacher, twelve months", loc="left", fontsize=17, pad=14)
     ax.text(.01, 1.02, f"Annual TerraMind · same {n} held-out chips each month · winter shaded", transform=ax.transAxes, fontsize=9, color="#587087")
     ax.legend(frameon=False, loc="upper left", fontsize=9); style(ax)
     fig.text(.01, -.045, f"Exploratory paired pilot: {n} chips randomly chosen from {manifest['eligible_with_12_files']} test chips with all 12 files; cloudy and blank files retained.", fontsize=8, color="#587087")
@@ -89,7 +88,6 @@ def main():
     ax.set_xticks(x, MONTHS); ax.set_yticks(range(4), ["0–<100", "100–<200", "200–<300", "300+"])
     for boundary in (2.5, 5.5, 8.5): ax.axvline(boundary, color="white", lw=2)
     ax.set_xlabel("Monthly image"); ax.set_ylabel("Reference biomass bin (Mg/ha)")
-    ax.set_title("When do errors increase?", loc="left", fontsize=17, pad=12)
     ax.text(.01, 1.02, "Numbers = RMSE · color = deviation from the same-bin annual pilot RMSE", transform=ax.transAxes, fontsize=9, color="#587087")
     cb = fig.colorbar(im, ax=ax, pad=.02, shrink=.84); cb.set_label("Monthly minus annual RMSE (Mg/ha)")
     fig.text(.01, -.05, f"Annual TerraMind · same {n} held-out chips in every month · reference values include zero · exploratory pilot, not the full test set.", fontsize=8, color="#587087")
@@ -111,7 +109,6 @@ def main():
     im = ax.imshow(biomass, cmap="viridis", vmin=0, vmax=300); ax.set_title("Reference biomass", fontsize=10, fontweight="bold"); ax.set_xticks([]); ax.set_yticks([])
     for spine in ax.spines.values(): spine.set_visible(False)
     fig.colorbar(im, ax=ax, orientation="horizontal", fraction=.035, pad=.03, label="Mg/ha (capped at 300)")
-    fig.suptitle("The same forest, twelve views", x=.01, ha="left", fontsize=17, fontweight="bold", color=INK)
     fig.text(.01, -.03, f"One randomly chosen held-out chip ({example}); all 12 images share the same reference map. RGB uses a fixed display stretch; RMSE is per chip (Mg/ha).", fontsize=8, color="#587087")
     save(fig, "03_one_chip_monthly_story")
 
@@ -122,7 +119,6 @@ def main():
     ax.barh(y, missing, left=valid_file+flagged_pct, color="#e4e9ed", label="No file")
     for i in range(12): ax.text(101, i, f"{available[i]:,} files", va="center", fontsize=8, color="#587087")
     ax.set_yticks(y, MONTHS); ax.invert_yaxis(); ax.set_xlim(0, 119); ax.set_xlabel("Share of all 2,773 test chips (%)")
-    ax.set_title("The monthly data behind the models", loc="left", fontsize=17, pad=14)
     ax.text(.01, 1.02, "Availability and cloud/invalid flags · full held-out test split", transform=ax.transAxes, fontsize=9, color="#587087")
     ax.legend(frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(.5, -.18), fontsize=8); style(ax)
     fig.text(.01, -.045, "The tracker flag counts cloud-probability values >70 and also invalid value 255. A file can exist but contain little or no usable imagery.", fontsize=8, color="#587087")
