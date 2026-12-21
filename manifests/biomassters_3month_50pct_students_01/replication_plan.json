@@ -1,0 +1,22 @@
+{
+  "seed": 234,
+  "source_plan": "/home/irion/tessera-test/manifests/biomassters_random_seed234_01/replication_plan.json",
+  "training_order_sha256": "4c17d4742f3ce9009e114a516d1c10af9e344cbcd5a119667b2a6d508837f1e0",
+  "subsets": {
+    "random50": {
+      "manifest_sha256": "e3b7bdea18c4573d06d173c38403820daca4caecb94c97a8c3a22344417a605b",
+      "chips": 3265
+    },
+    "random50_02": {
+      "manifest_sha256": "38a3b5fed28456014fa836f7187d939eeb0b2afff74af194efafa5e6f7ecf13d",
+      "chips": 3266
+    }
+  },
+  "months": [
+    6,
+    7,
+    8
+  ],
+  "evaluation_month": 6,
+  "normalization": "full three-month training imagery"
+}
