@@ -1,0 +1,121 @@
+{
+  "months": [
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug"
+  ],
+  "notes": "Monthly observations include all cloud levels; p50 uses every reference pixel in each March chip.",
+  "splits": {
+    "train": {
+      "chips": 6951,
+      "monthly_images": [
+        5457,
+        5457,
+        4862,
+        994,
+        4167,
+        5457,
+        6531,
+        6951,
+        6951,
+        6951,
+        6951,
+        6951
+      ],
+      "monthly_cloud_ge_95": [
+        188,
+        230,
+        420,
+        147,
+        1079,
+        107,
+        105,
+        146,
+        146,
+        127,
+        133,
+        265
+      ],
+      "march_chips": 6531,
+      "median_of_chip_medians": 50.2599983215332,
+      "chips_median_gt_90": 668
+    },
+    "val": {
+      "chips": 1738,
+      "monthly_images": [
+        1403,
+        1403,
+        1259,
+        257,
+        1075,
+        1403,
+        1640,
+        1738,
+        1738,
+        1738,
+        1738,
+        1738
+      ],
+      "monthly_cloud_ge_95": [
+        43,
+        68,
+        116,
+        40,
+        264,
+        30,
+        20,
+        33,
+        25,
+        34,
+        31,
+        52
+      ],
+      "march_chips": 1640,
+      "median_of_chip_medians": 51.19999980926514,
+      "chips_median_gt_90": 166
+    },
+    "test": {
+      "chips": 2773,
+      "monthly_images": [
+        2773,
+        2773,
+        2460,
+        539,
+        2116,
+        2773,
+        2773,
+        2773,
+        2773,
+        2773,
+        2773,
+        2773
+      ],
+      "monthly_cloud_ge_95": [
+        72,
+        113,
+        171,
+        85,
+        535,
+        51,
+        38,
+        41,
+        44,
+        61,
+        43,
+        64
+      ],
+      "march_chips": 2773,
+      "median_of_chip_medians": 50.209999084472656,
+      "chips_median_gt_90": 264
+    }
+  }
+}
