@@ -947,45 +947,48 @@ Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
 
 \subsection*{Year-round and cross-season students}
 \begin{itemize}
-\item One supervised and one TerraMind KD student were trained on all 67,680 available training images from 6,951 chips, using the same full-year normalization and common-chip validation split as the seasonal students.
-On all 30,072 test images, pooled RMSE was 52.33 Mg/ha for the supervised student and 52.26 for the KD student; the annual teacher achieved 47.43.
-\item All students were trained for 50 epochs with seed 234.
-The year-round students saw more images and received more optimizer updates than each seasonal student.
-The tables pool test pixels across available images from the same 2,773 held-out chips; the number of images per chip can differ by season.
+	\item One supervised and one TerraMind KD student were trained on all 67,680 available training images from 6,951 chips, using the same full-year normalization and common-chip validation split as the seasonal students.
+	      On all 30,072 test images, pooled RMSE was 52.33 Mg/ha for the supervised student and 52.26 for the KD student; the annual teacher achieved 47.43.
+	\item All students were trained for 50 epochs with seed 234.
+	      The tables pool test pixels across available images from the same 2,773 held-out chips; the number of images per chip can differ by season.
+	\item The spring-matched year-round control uses 20,433 images and 2,555 updates per epoch, matching the spring-only student, with all 6,951 training chips represented. Sampling is label-free, without replacement, and nearly season-balanced.
+	\item Primary spring-test RMSE is 50.17 supervised and 50.37 TerraMind KD, versus 48.66 and 48.55 for spring-only training. Best checkpoints are epochs 34 and 43. Seasonal composition still differs between the matched control and spring-only training.
 \end{itemize}
 
 \begin{table}[H]
-\centering
-\caption{Supervised student test RMSE (Mg/ha) by training and test season}
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Training data & Winter test & Spring test & Summer test & Autumn test \\
-\midrule
-Winter & 58.58 & 59.41 & 65.61 & 63.18 \\
-Spring & 65.69 & 48.66 & 54.47 & 61.27 \\
-Summer & 77.03 & 63.96 & 49.18 & 63.16 \\
-Autumn & 62.42 & 56.10 & 55.58 & 56.62 \\
-Full year & 57.79 & 48.43 & 49.60 & 55.03 \\
-\bottomrule
-\end{tabular}
+	\centering
+	\caption{Supervised student test RMSE (Mg/ha) by training and test season}
+	\small
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		Training data & Winter test & Spring test & Summer test & Autumn test \\
+		\midrule
+		Winter        & 58.58       & 59.41       & 65.61       & 63.18       \\
+		Spring        & 65.69       & 48.66       & 54.47       & 61.27       \\
+		Summer        & 77.03       & 63.96       & 49.18       & 63.16       \\
+		Autumn        & 62.42       & 56.10       & 55.58       & 56.62       \\
+		Year, spring-matched & 59.32  & 50.17       & 51.96       & 57.50       \\
+		Full year     & 57.79       & 48.43       & 49.60       & 55.03       \\
+		\bottomrule
+	\end{tabular}
 \end{table}
 
 \begin{table}[H]
-\centering
-\caption{TerraMind KD student test RMSE (Mg/ha) by training and test season}
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Training data & Winter test & Spring test & Summer test & Autumn test \\
-\midrule
-Winter & 58.36 & 56.65 & 64.96 & 63.97 \\
-Spring & 64.69 & 48.55 & 55.04 & 61.46 \\
-Summer & 76.44 & 63.26 & 49.25 & 62.84 \\
-Autumn & 61.71 & 55.38 & 55.29 & 56.29 \\
-Full year & 57.70 & 48.34 & 49.59 & 54.95 \\
-\bottomrule
-\end{tabular}
+	\centering
+	\caption{TerraMind KD student test RMSE (Mg/ha) by training and test season}
+	\small
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		Training data & Winter test & Spring test & Summer test & Autumn test \\
+		\midrule
+		Winter        & 58.36       & 56.65       & 64.96       & 63.97       \\
+		Spring        & 64.69       & 48.55       & 55.04       & 61.46       \\
+		Summer        & 76.44       & 63.26       & 49.25       & 62.84       \\
+		Autumn        & 61.71       & 55.38       & 55.29       & 56.29       \\
+		Year, spring-matched & 59.36  & 50.37       & 52.03       & 57.44       \\
+		Full year     & 57.70       & 48.34       & 49.59       & 54.95       \\
+		\bottomrule
+	\end{tabular}
 \end{table}
 
 \end{document}
