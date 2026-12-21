@@ -1,0 +1,13 @@
+{
+  "subsets": {
+    "matched_year": {
+      "manifest_sha256": "53a023446be803fe5d82daddc2aa06aafc1f1ac75c2846ee336888cd3d448b5c"
+    }
+  },
+  "selection_sha256": "96ae53ed6a29afbf33b7a12aa35046fe585e111e16d1167f92e6dcfa8334033d",
+  "spring_reference": "/home/irion/tessera-test/data/runs/biomassters_year_seasons_01/students/students/supervised_spring/metrics.json",
+  "training_chips": 6951,
+  "training_observations": 20433,
+  "validation": "spring on common chips",
+  "normalization": "full-year training imagery"
+}
