@@ -1,0 +1,33 @@
+{
+  "method": "teacher_only_mse",
+  "teacher": "ssl4eo",
+  "budget": "random50",
+  "train_chips": 3265,
+  "seed": 234,
+  "epochs": 50,
+  "batch_size": 8,
+  "student": "mobilenetv3_large_075_fpn",
+  "student_bands": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "best_epoch": 35,
+  "best_val_mse": 2375.7584401200456,
+  "test_mse": 2391.9126554118398,
+  "test_rmse": 48.90718408794192,
+  "train_observations": 9795,
+  "training_months": [
+    6,
+    7,
+    8
+  ],
+  "evaluation_month": 6
+}

@@ -1,0 +1,33 @@
+{
+  "method": "supervised_mse",
+  "teacher": null,
+  "budget": "random50_02",
+  "train_chips": 3266,
+  "seed": 234,
+  "epochs": 50,
+  "batch_size": 8,
+  "student": "mobilenetv3_large_075_fpn",
+  "student_bands": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "best_epoch": 44,
+  "best_val_mse": 2455.089226848323,
+  "test_mse": 2409.4924049638817,
+  "test_rmse": 49.08658070148991,
+  "train_observations": 9798,
+  "training_months": [
+    6,
+    7,
+    8
+  ],
+  "evaluation_month": 6
+}

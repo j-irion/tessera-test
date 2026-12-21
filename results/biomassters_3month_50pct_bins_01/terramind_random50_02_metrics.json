@@ -1,0 +1,33 @@
+{
+  "method": "teacher_only_mse",
+  "teacher": "terramind",
+  "budget": "random50_02",
+  "train_chips": 3266,
+  "seed": 234,
+  "epochs": 50,
+  "batch_size": 8,
+  "student": "mobilenetv3_large_075_fpn",
+  "student_bands": [
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "B6",
+    "B7",
+    "B8",
+    "B8A",
+    "B11",
+    "B12"
+  ],
+  "best_epoch": 41,
+  "best_val_mse": 2384.837607779154,
+  "test_mse": 2378.8045832582043,
+  "test_rmse": 48.7729903046574,
+  "train_observations": 9798,
+  "training_months": [
+    6,
+    7,
+    8
+  ],
+  "evaluation_month": 6
+}
