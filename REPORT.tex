@@ -390,58 +390,72 @@ Total & 34,223 & 23,937 & 10,286 & 30.1 \\
 \section*{7. BioMassters: one-month teacher and distillation experiments}
 
 \subsection*{Dataset splits and temporal setup}
-BioMassters contains Finnish $256\times256$ chips with 10 m LiDAR-calibrated biomass maps. The original training chips are divided into training and validation; the original test chips are held out. The three sets have disjoint chip IDs, and test labels are not used in training or checkpoint selection. This is not a geographic-transfer split, and geographic separation has not been verified. Possible location overlap with the pretrained encoders' original training data has not been checked.
-
-The \href{https://proceedings.neurips.cc/paper_files/paper/2023/file/40daf2a00278c4bea1b26cd4c8a654f8-Paper-Datasets_and_Benchmarks.pdf}{dataset paper} reports reference years 2017--2021 and imagery from September 2016 to August 2021. Its original test split samples chips from 2018--2021; all 2017 chips were assigned to the original training set. Thus the split is not a temporal holdout: training and test chips can belong to the same year. The available chip metadata do not identify individual calendar years, so the year composition of our training and validation subsets cannot be verified.
-
-\begin{table}[H]
-\centering
-\caption{BioMassters split sizes and available monthly observations.}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Data & Train & Validation & Test \\
-\midrule
-Full-year chips & 6,951 & 1,738 & 2,773 \\
-Available monthly images & 67,680 & 17,130 & 30,072 \\
-Chips with a March image & 6,531 & 1,640 & 2,773 \\
-Chips with an image in every season & 5,457 & 1,403 & 2,773 \\
-\bottomrule
-\end{tabular}
-\end{table}
-Each monthly image is one observation; images from the same chip share one reference map and are not independent locations. The seasonal student training sets include every training chip with an image in the relevant season; their validation and test sets use the chips with an image in every season. Annual teacher validation uses all 1,738 validation chips.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.94\linewidth]{figures/biomassters_setup_monthly.pdf}
-\caption{Monthly Sentinel-2 availability and cloudiness by split, using the full-year chip lists. Top: percentage of chips with an image in each month. Bottom: percentage of available images marked at least 95\% cloudy in the dataset tracker. No cloud filtering was applied. Dashed lines separate seasons.}
-\end{figure}
-December images are available for 14.3\% of training chips and 19.4\% of test chips; among available January images, 25.9\% and 25.3\%, respectively, are marked at least 95\% cloudy. Seasonal results can therefore reflect different image availability and cloud conditions, not just seasonal differences.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.80\linewidth]{figures/biomassters_setup_biomass.pdf}
-\caption{Distribution of chip-level median reference biomass in the March-available splits. Each chip has equal weight; medians include zero-valued reference pixels. This is a chip-level summary, not the distribution of individual pixels.}
-\end{figure}
-The median of chip medians is 50.26, 51.20 and 50.21 Mg/ha for train, validation and test, respectively. Their distributions are similar on this summary, but this does not establish that the full pixel-level or geographic distributions are identical. The figure excludes the 420 training and 98 validation chips without March imagery that are available to annual experiments.
+\begin{itemize}
+	\item Finnish $256\times256$ chips with 10 m LiDAR-calibrated biomass maps. Train, validation and test chip IDs are disjoint; test labels are not used for training or checkpoint selection.
+	\item The \href{https://proceedings.neurips.cc/paper_files/paper/2023/file/40daf2a00278c4bea1b26cd4c8a654f8-Paper-Datasets_and_Benchmarks.pdf}{dataset} covers reference years 2017--2021 and imagery from September 2016 to August 2021. Test chips are from 2018--2021; 2017 chips are in the original training split. This is not a year-based holdout, and individual chip years are unavailable.
+	\item Monthly plots start in September because each chip's series runs from September of the previous year to August of its reference year (e.g. September 2019--August 2020 for a 2020 reference).
+	\item This is not a geographic holdout; geographic separation and possible overlap with encoder pretraining data have not been verified.
+\end{itemize}
 
 \begin{table}[H]
-\centering
-\caption{Which monthly images are used by each completed experimental setup.}
-\small
-\begin{tabular}{@{}llll@{}}
-\toprule
-Setup & Training & Validation & Test \\
-\midrule
-One-month teachers/students & March & March & March \\
-Three-month teachers/students & March--May & March & March \\
-Annual TerraMind teacher & All available months & All available months & All; also per season \\
-Seasonal students & One season & Same season & Same; also cross-season \\
-Year-round students & All available months & All available months & All; also per season \\
-\bottomrule
-\end{tabular}
+	\centering
+	\caption{BioMassters split sizes and available monthly observations.}
+	\small
+	\begin{tabular}{@{}lrrr@{}}
+		\toprule
+		Data                                & Train  & Validation & Test   \\
+		\midrule
+		Full-year chips                     & 6,951  & 1,738      & 2,773  \\
+		Available monthly images            & 67,680 & 17,130     & 30,072 \\
+		Chips with a March image            & 6,531  & 1,640      & 2,773  \\
+		Chips with an image in every season & 5,457  & 1,403      & 2,773  \\
+		\bottomrule
+	\end{tabular}
 \end{table}
-Seasonal and annual models process one monthly image at a time, not an ordered or jointly fused year-long sequence. Seasonal student checkpoints use the 1,403 common-season validation chips; all seasonal tests use the same 2,773 held-out chips. The one- and three-month experiments instead use the March-available split. The single training seed is 234.
+\begin{itemize}
+	\item Monthly images from the same chip share a reference map and are not independent locations.
+	\item Seasonal students train on available chips for each season; validation and test use chips available in every season. Annual teacher validation uses all 1,738 validation chips.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.94\linewidth]{figures/biomassters_setup_monthly.pdf}
+	\caption{Monthly Sentinel-2 availability (top) and share of available images marked $\geq95\%$ cloudy (bottom), by split. No cloud filtering was applied; dashed lines separate seasons.}
+\end{figure}
+\begin{itemize}
+	\item December coverage is 14.3\% of training chips and 19.4\% of test chips; 25.9\% and 25.3\% of available January images, respectively, are marked $\geq95\%$ cloudy. These differences can affect seasonal comparisons.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.80\linewidth]{figures/biomassters_setup_biomass.pdf}
+	\caption{Chip-level median reference biomass in the March-available splits. Chips have equal weight; medians include zero-valued reference pixels.}
+\end{figure}
+\begin{itemize}
+	\item Median chip biomass is similar across splits: 50.26, 51.20 and 50.21 Mg/ha for train, validation and test. This does not establish identical pixel-level or geographic distributions.
+	\item The plot excludes 420 training and 98 validation chips without March imagery that are available to annual experiments.
+\end{itemize}
+
+\begin{table}[H]
+	\centering
+	\caption{Which monthly images are used by each completed experimental setup.}
+	\small
+	\begin{tabular}{@{}llll@{}}
+		\toprule
+		Setup                         & Training             & Validation           & Test                    \\
+		\midrule
+		One-month teachers/students   & March                & March                & March                   \\
+		Three-month teachers/students & March--May           & March                & March                   \\
+		Annual TerraMind teacher      & All available months & All available months & All; also per season    \\
+		Seasonal students             & One season           & Same season          & Same; also cross-season \\
+		Year-round students           & All available months & All available months & All; also per season    \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\begin{itemize}
+	\item Seasonal and annual models process one image at a time, not a fused temporal sequence.
+	\item Seasonal students use 1,403 common-season validation chips and the same 2,773 test chips. One- and three-month runs use the March-available split. Seed: 234.
+\end{itemize}
 
 \subsection*{One-month teacher experiments}
 
