@@ -9,6 +9,7 @@ SSL_SOURCE=""
 REGULARIZED=0
 THREE_MONTH=0
 YEAR=0
+TERRAMIND_ONLY=0
 if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
   REGULARIZED=1
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_regularized_01"
@@ -25,6 +26,12 @@ elif [[ $# -eq 2 && "$1" == "--three-month" && ( "$2" == "full" || "$2" == "rand
   THREE_MONTH=1
   DATA="$HOME/tessera-test/data/biomassters_3month_01/$2"
   RUNS="$HOME/tessera-test/data/runs/biomassters_3month_01/teachers/$2"
+elif [[ $# -eq 3 && "$1" == "--terramind-fold" && ( "$2" == "one_month" || "$2" == "three_month" ) && "$3" =~ ^random10_(0[2-9]|10)$ ]]; then
+  REGULARIZED=1
+  TERRAMIND_ONLY=1
+  [[ "$2" == "three_month" ]] && THREE_MONTH=1
+  DATA="$HOME/tessera-test/data/biomassters_terramind_folds_01/$2/$3"
+  RUNS="$HOME/tessera-test/data/runs/biomassters_terramind_folds_01/teachers/$2/$3"
 elif [[ $# -eq 1 && "$1" == "--year" ]]; then
   REGULARIZED=1
   YEAR=1
@@ -34,7 +41,7 @@ elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --year | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --terramind-fold one_month|three_month random10_02..random10_10 | --year | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
@@ -46,7 +53,7 @@ if [[ -e "$RUNS" ]]; then
   exit 1
 fi
 weights=(pretrained_models/TerraMind_v1_large.pt)
-if [[ "$YEAR" != 1 ]]; then weights+=(pretrained_models/B13_vitl16_mae_ep99.pth pretrained_models/DOFA_ViT_large_e100.pth); fi
+if [[ "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ]]; then weights+=(pretrained_models/B13_vitl16_mae_ep99.pth pretrained_models/DOFA_ViT_large_e100.pth); fi
 for file in "${weights[@]}"; do
   [[ -f "$PANGAEA/$file" ]] || { echo "Missing pretrained weights: $PANGAEA/$file" >&2; exit 1; }
 done
@@ -72,7 +79,8 @@ export PANGAEA_DIST_BACKEND=gloo
 smoke_extra=()
 models=(ssl4eo dofa terramind)
 if [[ "$THREE_MONTH" == 1 ]]; then smoke_extra+=(--three-month); fi
-if [[ "$YEAR" == 1 ]]; then smoke_extra+=(--year); models=(terramind); fi
+if [[ "$YEAR" == 1 ]]; then smoke_extra+=(--year); fi
+if [[ "$YEAR" == 1 || "$TERRAMIND_ONLY" == 1 ]]; then models=(terramind); fi
 for model in "${models[@]}"; do
   echo "=== Real-data GPU smoke test: $model ==="
   python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real --data "$DATA" "${smoke_extra[@]}"
@@ -117,7 +125,7 @@ run_teacher() {
     "work_dir=$output" 2>&1 | tee "$output/launcher.log"
 }
 
-if [[ "$YEAR" != 1 ]]; then
+if [[ "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ]]; then
   run_teacher ssl4eo ssl4eo_mae_optical_vitl 4 1e-5 1 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B9,B10,B11,B12]}'
   run_teacher dofa dofa_large 4 1e-5 1 '{optical:[B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12]}'
 fi
