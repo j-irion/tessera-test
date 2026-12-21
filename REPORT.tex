@@ -457,23 +457,23 @@ Total & 34,223 & 23,937 & 10,286 & 30.1 \\
 	\item Seasonal students use 1,403 common-season validation chips and the same 2,773 test chips. One- and three-month runs use the March-available split. Seed: 234.
 \end{itemize}
 
-\subsection*{Seasonal feature space and reference distribution}
+\subsection*{Seasonal performance and feature differences}
 \begin{itemize}
-	\item Joint TerraMind UMAP: 150 training and 150 test chips available in every season, one random available image per chip and season (1,200 observations). Features are mean-pooled from the final encoder layer of the annual teacher (best epoch 33).
-	\item All panels share one projection; seed 234. UMAP shows feature similarity, not prediction accuracy. Cloudy and blank images remain.
-	\item CDFs compare reference pixels in available chip subsets, not seasonal biomass changes. Differences are at most 0.71 percentage points between full train/test and 0.86 points between seasonal training subsets and overall. Test seasonal CDFs coincide exactly; training winter/autumn and spring/summer also coincide because their chip sets match.
+	\item The same annual TerraMind teacher has the highest test RMSE in winter and lowest in spring, overall and in every reference-biomass bin. The 2,773 held-out chips are the same, but image counts and cloud conditions differ by season.
+	\item To examine features directly, we compare one randomly selected image per season from each of 150 held-out chips (seed 234). Features are spatially averaged from the fine-tuned annual encoder at its best checkpoint, epoch 33; cloudy and blank images remain.
+	\item Winter--spring feature distances have a higher upper tail than summer--spring, but the distributions overlap. This exploratory sample does not establish why winter RMSE is higher.
 \end{itemize}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.98\linewidth]{figures/biomassters_season_terramind_umap_redesigned.pdf}
-	\caption{Fine-tuned annual TerraMind features in one joint projection. Overall points use seasonal colors and shapes; seasonal panels show training chips as blue circles and test chips as orange triangles.}
+	\includegraphics[width=0.96\linewidth]{figures/biomassters_season_teacher_rmse.pdf}
+	\caption{Annual TerraMind teacher test RMSE overall and by reference biomass. Pixels are pooled across available images in each season; the number of images per chip can differ.}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.99\linewidth]{figures/biomassters_season_biomass_cdf_redesigned.pdf}
-	\caption{Reference-pixel biomass CDFs including zeros. Left: full train versus test. Middle: training CDFs by seasonal availability. Right: seasonal CDF minus overall, making small differences visible. Coincident curves indicate identical chip sets.}
+	\includegraphics[width=0.80\linewidth]{figures/biomassters_season_feature_distances.pdf}
+	\caption{Same-chip cosine distance between fine-tuned TerraMind features and spring, for 150 test chips. Larger values mean more different features. Dots are chips; white marks are medians, thick bars are interquartile ranges and thin bars are the 10th--90th percentiles.}
 \end{figure}
 
 \subsection*{One-month teacher experiments}
@@ -867,7 +867,7 @@ It achieved 47.43 Mg/ha pooled test RMSE across all 30,072 available test images
 The teacher used the full 1,738-chip validation split; student checkpoints used the 1,403 validation chips with at least one observation in every season.
 All seasons were evaluated on the same 2,773 test chips.
 \item Images with high cloud coverage were not removed.
-The dataset tracker marks 671 of 5,428 winter test images (12.4\%) as at least 95\% cloudy, compared with 1.5\% in spring.
+The dataset tracker flags 671 of 5,428 winter test images (12.4\%) at the 95\% cloud threshold, compared with 1.5\% in spring. The tracker also counts invalid pixels as cloudy; this does not establish the cause of the RMSE difference.
 \end{itemize}
 
 \begin{table}[H]

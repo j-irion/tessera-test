@@ -1,0 +1,58 @@
+{
+  "teacher_overall_rmse": {
+    "winter": 53.28280457850567,
+    "spring": 43.848475204159264,
+    "summer": 44.78364938238002,
+    "autumn": 49.42039737584403
+  },
+  "teacher_bin_rmse": {
+    "winter": [
+      34.51863556254668,
+      51.35074346345073,
+      110.1002841897989,
+      238.81989577087793
+    ],
+    "spring": [
+      28.12564248303418,
+      46.17264492617138,
+      93.08000958195882,
+      213.59348560592926
+    ],
+    "summer": [
+      28.92513243065076,
+      47.047390981111235,
+      95.97325556847876,
+      215.43378242019688
+    ],
+    "autumn": [
+      32.9245805399101,
+      49.2469047084683,
+      106.3460364000529,
+      229.05721711207414
+    ]
+  },
+  "paired_test_chips": 150,
+  "feature_layer": "Fine-tuned annual teacher final encoder layer, spatially averaged and L2-normalized",
+  "feature_distance_median": {
+    "winter": 0.0041569327016580115,
+    "summer": 0.0030563164045788738,
+    "autumn": 0.004153223392157734
+  },
+  "feature_distance_q10_q90": {
+    "winter": [
+      0.000937936843923659,
+      0.03491886130282104
+    ],
+    "summer": [
+      0.0007347559340780352,
+      0.012028144685482248
+    ],
+    "autumn": [
+      0.0012347286685856606,
+      0.019668434928408605
+    ]
+  },
+  "winter_distance_greater_than_summer_count": 90,
+  "winter_distance_greater_than_autumn_count": 80,
+  "source_features_sha256": "42c68652e154cc3c81fefec8057175967a52d03d87f13b339428a60ef3a670e7"
+}
