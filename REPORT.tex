@@ -461,19 +461,19 @@ Total & 34,223 & 23,937 & 10,286 & 30.1 \\
 \begin{itemize}
 	\item Joint TerraMind UMAP: 150 training and 150 test chips available in every season, one random available image per chip and season (1,200 observations). Features are mean-pooled from the final encoder layer of the annual teacher (best epoch 33).
 	\item All panels share one projection; seed 234. UMAP shows feature similarity, not prediction accuracy. Cloudy and blank images remain.
-	\item CDFs compare reference pixels in all chips with those in chips available in each season. The reference map is unchanged across months; these are not seasonal changes in biomass.
+	\item CDFs compare reference pixels in available chip subsets, not seasonal biomass changes. Differences are at most 0.71 percentage points between full train/test and 0.86 points between seasonal training subsets and overall. Test seasonal CDFs coincide exactly; training winter/autumn and spring/summer also coincide because their chip sets match.
 \end{itemize}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.96\linewidth]{figures/biomassters_season_terramind_umap.pdf}
-	\caption{Annual TerraMind feature space overall and by season. Each chip contributes one image per season; training and test chips remain disjoint.}
+	\includegraphics[width=0.98\linewidth]{figures/biomassters_season_terramind_umap_redesigned.pdf}
+	\caption{Fine-tuned annual TerraMind features in one joint projection. Overall points use seasonal colors and shapes; seasonal panels show training chips as blue circles and test chips as orange triangles.}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.88\linewidth]{figures/biomassters_season_biomass_cdf.pdf}
-	\caption{Reference-pixel biomass CDFs, including zero-valued pixels. Solid lines include chips with at least one image in the named season; dashed lines include all chips. All test chips are represented in every season, whereas training availability varies.}
+	\includegraphics[width=0.99\linewidth]{figures/biomassters_season_biomass_cdf_redesigned.pdf}
+	\caption{Reference-pixel biomass CDFs including zeros. Left: full train versus test. Middle: training CDFs by seasonal availability. Right: seasonal CDF minus overall, making small differences visible. Coincident curves indicate identical chip sets.}
 \end{figure}
 
 \subsection*{One-month teacher experiments}

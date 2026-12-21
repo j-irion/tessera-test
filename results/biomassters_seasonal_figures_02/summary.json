@@ -1,0 +1,15 @@
+{
+  "max_absolute_cdf_difference_percentage_points": {
+    "train_vs_test": 0.7084486853028586,
+    "train_winter_vs_overall": 0.8550573889674524,
+    "train_spring_vs_overall": 0.0,
+    "train_summer_vs_overall": 0.0,
+    "train_autumn_vs_overall": 0.8550573889674524,
+    "test_winter_vs_overall": 0.0,
+    "test_spring_vs_overall": 0.0,
+    "test_summer_vs_overall": 0.0,
+    "test_autumn_vs_overall": 0.0
+  },
+  "umap": "Saved joint projection unchanged; blue circles=train, orange triangles=test; seasonal colors and shapes in overall panel.",
+  "cdf": "Three panels: full train/test, train overall/seasonal CDFs, and seasonal-minus-overall differences including zero-valued test differences."
+}
