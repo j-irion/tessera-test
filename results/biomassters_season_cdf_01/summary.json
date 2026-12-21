@@ -1,0 +1,21 @@
+{
+  "threshold_step_mg_ha": 2,
+  "pixel_definition": "All reference pixels including zero; CDF is P(biomass < x).",
+  "sample": "Full train and test chips; one reference map per chip.",
+  "chip_counts": {
+    "train": {
+      "all": 6951,
+      "autumn": 5457,
+      "winter": 5457,
+      "spring": 6951,
+      "summer": 6951
+    },
+    "test": {
+      "all": 2773,
+      "autumn": 2773,
+      "winter": 2773,
+      "spring": 2773,
+      "summer": 2773
+    }
+  }
+}

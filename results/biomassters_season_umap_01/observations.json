@@ -1,0 +1,7202 @@
+[
+  {
+    "split": "train",
+    "chip_id": "02168744",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "02168744",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "02168744",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "02168744",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "0384b13c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "0384b13c",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "0384b13c",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "0384b13c",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "04dd4f3b",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "04dd4f3b",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "04dd4f3b",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "04dd4f3b",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "061637a0",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "061637a0",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "061637a0",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "061637a0",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "0625a02b",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "0625a02b",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "0625a02b",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "0625a02b",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "0693e0a4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "0693e0a4",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "0693e0a4",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "0693e0a4",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "09dde789",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "09dde789",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "09dde789",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "09dde789",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "0acc54b4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "0acc54b4",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "0acc54b4",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "0acc54b4",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "0c258ba6",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "0c258ba6",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "0c258ba6",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "0c258ba6",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "10d8338c",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "10d8338c",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "10d8338c",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "10d8338c",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "1567ab76",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "1567ab76",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "1567ab76",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "1567ab76",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "162bdc23",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "train",
+    "chip_id": "162bdc23",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "162bdc23",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "162bdc23",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "1925f7d8",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "1925f7d8",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "1925f7d8",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "1925f7d8",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "193364a3",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "193364a3",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "193364a3",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "193364a3",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "1b35b32d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "1b35b32d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "1b35b32d",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "1b35b32d",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "1dd63a3c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "1dd63a3c",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "1dd63a3c",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "1dd63a3c",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "1e7789ff",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "1e7789ff",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "1e7789ff",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "1e7789ff",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "210ff02e",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "210ff02e",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "210ff02e",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "210ff02e",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "234a757f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "234a757f",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "234a757f",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "234a757f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "28da9249",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "28da9249",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "28da9249",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "28da9249",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "2c815248",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "2c815248",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "2c815248",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "2c815248",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "2cf552d5",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "2cf552d5",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "2cf552d5",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "2cf552d5",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "2e92dac6",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "2e92dac6",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "2e92dac6",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "2e92dac6",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba4589",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba4589",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba4589",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba4589",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba7573",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba7573",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba7573",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "2eba7573",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "2f3be676",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "2f3be676",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "2f3be676",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "2f3be676",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "30fef85d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "30fef85d",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "30fef85d",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "30fef85d",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "3167921b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "3167921b",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "3167921b",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "3167921b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "32d17ff6",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "32d17ff6",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "32d17ff6",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "32d17ff6",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "32e0a3b7",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "32e0a3b7",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "32e0a3b7",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "32e0a3b7",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "348772e9",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "348772e9",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "348772e9",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "348772e9",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "3773ee87",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "3773ee87",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "3773ee87",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "3773ee87",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "383f34d3",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "383f34d3",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "383f34d3",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "383f34d3",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "3844979b",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "3844979b",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "3844979b",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "3844979b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "38720139",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "38720139",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "38720139",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "38720139",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "38c1ff72",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "38c1ff72",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "38c1ff72",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "38c1ff72",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "3c9fa27e",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "3c9fa27e",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "3c9fa27e",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "3c9fa27e",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "4086155d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "4086155d",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "4086155d",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "4086155d",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "40a6b281",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "40a6b281",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "40a6b281",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "40a6b281",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "42138c5e",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "train",
+    "chip_id": "42138c5e",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "42138c5e",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "42138c5e",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "445fe815",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "445fe815",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "445fe815",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "445fe815",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "45a1d72f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "45a1d72f",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "45a1d72f",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "45a1d72f",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "4638c127",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "4638c127",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "4638c127",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "4638c127",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "47ff4523",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "47ff4523",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "47ff4523",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "47ff4523",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "48232773",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "48232773",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "48232773",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "48232773",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "4c042d49",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "4c042d49",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "4c042d49",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "4c042d49",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "4e2f154d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "4e2f154d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "4e2f154d",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "4e2f154d",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "5014407d",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "5014407d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "5014407d",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "5014407d",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "533d3ca4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "533d3ca4",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "533d3ca4",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "533d3ca4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "560d3c21",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "train",
+    "chip_id": "560d3c21",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "560d3c21",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "560d3c21",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "5c0a85de",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "5c0a85de",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "5c0a85de",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "5c0a85de",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "5dfab4af",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "5dfab4af",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "5dfab4af",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "5dfab4af",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "5e5d9aff",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "5e5d9aff",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "5e5d9aff",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "5e5d9aff",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "66ed7c3a",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "66ed7c3a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "66ed7c3a",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "66ed7c3a",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "689d405a",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "689d405a",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "689d405a",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "689d405a",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "6d3e33bb",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "6d3e33bb",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "6d3e33bb",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "6d3e33bb",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "705f4524",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "705f4524",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "705f4524",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "705f4524",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "717b1c7f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "717b1c7f",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "717b1c7f",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "717b1c7f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "722d3ec4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "722d3ec4",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "722d3ec4",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "722d3ec4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "72360896",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "72360896",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "72360896",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "72360896",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "7277b1c0",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "7277b1c0",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "7277b1c0",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "7277b1c0",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "74c1f904",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "74c1f904",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "74c1f904",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "74c1f904",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "79962a5e",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "79962a5e",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "79962a5e",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "79962a5e",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "7ac5bd16",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "7ac5bd16",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "7ac5bd16",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "7ac5bd16",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "7dfca69c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "7dfca69c",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "7dfca69c",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "7dfca69c",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "7e64718b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "7e64718b",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "7e64718b",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "7e64718b",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "7ee3dae8",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "7ee3dae8",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "7ee3dae8",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "7ee3dae8",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "7f713ec6",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "7f713ec6",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "7f713ec6",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "7f713ec6",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "81436722",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "81436722",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "81436722",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "81436722",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "827181a9",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "827181a9",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "827181a9",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "827181a9",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "8281440c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "8281440c",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "8281440c",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "8281440c",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "846ea67d",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "846ea67d",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "846ea67d",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "846ea67d",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "856a5c94",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "856a5c94",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "856a5c94",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "856a5c94",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "85803178",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "85803178",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "85803178",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "85803178",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "859dee3a",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "859dee3a",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "859dee3a",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "859dee3a",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "86b1d7b4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "86b1d7b4",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "86b1d7b4",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "86b1d7b4",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "86e50586",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "86e50586",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "86e50586",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "86e50586",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "8b198572",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "8b198572",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "8b198572",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "8b198572",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "8cbc5dd8",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "8cbc5dd8",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "8cbc5dd8",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "8cbc5dd8",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "90135533",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "90135533",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "90135533",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "90135533",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "90696c6f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "90696c6f",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "90696c6f",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "90696c6f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "92020840",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "92020840",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "92020840",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "92020840",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "92221335",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "92221335",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "92221335",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "92221335",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "929803cc",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "929803cc",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "929803cc",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "929803cc",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "9353eb6d",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "9353eb6d",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "9353eb6d",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "9353eb6d",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "94457060",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "94457060",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "94457060",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "94457060",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "963bab7d",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "963bab7d",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "963bab7d",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "963bab7d",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "99278775",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "99278775",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "99278775",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "99278775",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "9ad3ee58",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "9ad3ee58",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "9ad3ee58",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "9ad3ee58",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "9b7fe3fe",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "9b7fe3fe",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "9b7fe3fe",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "9b7fe3fe",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "9ced6634",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "9ced6634",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "9ced6634",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "9ced6634",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "9cf414b4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "9cf414b4",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "9cf414b4",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "9cf414b4",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "9d0cc363",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "9d0cc363",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "9d0cc363",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "9d0cc363",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "9edb79b2",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "9edb79b2",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "9edb79b2",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "9edb79b2",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "a01f8b8d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "a01f8b8d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "a01f8b8d",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "a01f8b8d",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "a2b75ec0",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "a2b75ec0",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "a2b75ec0",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "a2b75ec0",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "a992c5f4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "a992c5f4",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "a992c5f4",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "a992c5f4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "a9f6710d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "a9f6710d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "a9f6710d",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "a9f6710d",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "aa2c23a4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "aa2c23a4",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "aa2c23a4",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "aa2c23a4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "aaf89a90",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "aaf89a90",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "aaf89a90",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "aaf89a90",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "addfdc9e",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "addfdc9e",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "addfdc9e",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "addfdc9e",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "b89d347c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "b89d347c",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "b89d347c",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "b89d347c",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "ba3af77d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "ba3af77d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "ba3af77d",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "ba3af77d",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "bd17fb79",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "bd17fb79",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "bd17fb79",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "bd17fb79",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "bd850bfb",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "bd850bfb",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "bd850bfb",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "bd850bfb",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "bedda32e",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "bedda32e",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "bedda32e",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "bedda32e",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "bf18e08b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "bf18e08b",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "bf18e08b",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "bf18e08b",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "bf2d7474",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "bf2d7474",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "bf2d7474",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "bf2d7474",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "bf7527de",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "bf7527de",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "bf7527de",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "bf7527de",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "c09f8164",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "c09f8164",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "c09f8164",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "c09f8164",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "c28f9d41",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "c28f9d41",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "c28f9d41",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "c28f9d41",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "c5877585",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "c5877585",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "c5877585",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "c5877585",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "c82a87a4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "c82a87a4",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "c82a87a4",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "c82a87a4",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "c877de97",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "c877de97",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "c877de97",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "c877de97",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "cb60c8fc",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "cb60c8fc",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "cb60c8fc",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "cb60c8fc",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "cd588d96",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "train",
+    "chip_id": "cd588d96",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "cd588d96",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "cd588d96",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "d10d20b5",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "d10d20b5",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "d10d20b5",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "d10d20b5",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "d1248eea",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "d1248eea",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "d1248eea",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "d1248eea",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "d294013a",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "d294013a",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "d294013a",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "d294013a",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "d7325f8a",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "d7325f8a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "d7325f8a",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "d7325f8a",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "d96589c4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "d96589c4",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "d96589c4",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "d96589c4",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "dac34233",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "dac34233",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "dac34233",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "dac34233",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "daf250ab",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "daf250ab",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "daf250ab",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "daf250ab",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "db77f794",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "db77f794",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "db77f794",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "db77f794",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "dc03843d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "dc03843d",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "dc03843d",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "dc03843d",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "dcce2a2a",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "dcce2a2a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "dcce2a2a",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "dcce2a2a",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "dcf40fbf",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "dcf40fbf",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "dcf40fbf",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "dcf40fbf",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "e1c64f62",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "e1c64f62",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "e1c64f62",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "e1c64f62",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "e4095681",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "e4095681",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "e4095681",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "e4095681",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "e82df6a3",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "e82df6a3",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "e82df6a3",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "e82df6a3",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "e84f6c93",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "e84f6c93",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "e84f6c93",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "e84f6c93",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "e8bd126c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "e8bd126c",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "e8bd126c",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "e8bd126c",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "e9188b1f",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "e9188b1f",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "e9188b1f",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "e9188b1f",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "eb049662",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "eb049662",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "eb049662",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "eb049662",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "ebac9596",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "ebac9596",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "ebac9596",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "ebac9596",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "ec31a809",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "ec31a809",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "ec31a809",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "ec31a809",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "ed90c19b",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "train",
+    "chip_id": "ed90c19b",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "ed90c19b",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "ed90c19b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "ee080356",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "ee080356",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "ee080356",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "ee080356",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "eee5583b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "eee5583b",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "eee5583b",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "eee5583b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "f0105dd8",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "f0105dd8",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "f0105dd8",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "f0105dd8",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "f2b8025c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "f2b8025c",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "f2b8025c",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "f2b8025c",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "train",
+    "chip_id": "f8b1eefd",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "train",
+    "chip_id": "f8b1eefd",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "f8b1eefd",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "f8b1eefd",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "f8e3a0f6",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "f8e3a0f6",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "f8e3a0f6",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "f8e3a0f6",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "f95425dd",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "f95425dd",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "f95425dd",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "train",
+    "chip_id": "f95425dd",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "fa260a65",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "fa260a65",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "fa260a65",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "fa260a65",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "fa9e3c87",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "fa9e3c87",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "fa9e3c87",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "fa9e3c87",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "fab8e39b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "fab8e39b",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "train",
+    "chip_id": "fab8e39b",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "fab8e39b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "fb6a1a8d",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "fb6a1a8d",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "fb6a1a8d",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "fb6a1a8d",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "train",
+    "chip_id": "fd744edc",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "train",
+    "chip_id": "fd744edc",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "train",
+    "chip_id": "fd744edc",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "train",
+    "chip_id": "fd744edc",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "train",
+    "chip_id": "ffbd8b95",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "train",
+    "chip_id": "ffbd8b95",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "train",
+    "chip_id": "ffbd8b95",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "train",
+    "chip_id": "ffbd8b95",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "01047f47",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "01047f47",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "01047f47",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "01047f47",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "0215f36c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "0215f36c",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "0215f36c",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "0215f36c",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "03b4500a",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "03b4500a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "03b4500a",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "03b4500a",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "041a7c10",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "041a7c10",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "041a7c10",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "041a7c10",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "04e83670",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "04e83670",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "04e83670",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "04e83670",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "05e4da75",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "05e4da75",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "05e4da75",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "05e4da75",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "08904b2f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "08904b2f",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "08904b2f",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "08904b2f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "08c2eb06",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "08c2eb06",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "08c2eb06",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "08c2eb06",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "08e42312",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "08e42312",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "08e42312",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "08e42312",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "0adce7bf",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "0adce7bf",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "0adce7bf",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "0adce7bf",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "0b16d788",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "0b16d788",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "0b16d788",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "0b16d788",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "0c8672ce",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "0c8672ce",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "0c8672ce",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "0c8672ce",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "0db7fd51",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "0db7fd51",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "0db7fd51",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "0db7fd51",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "1287daec",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "1287daec",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "1287daec",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "1287daec",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "164fbbf9",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "164fbbf9",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "164fbbf9",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "164fbbf9",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "16555faf",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "16555faf",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "16555faf",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "16555faf",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "169d2cc0",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "169d2cc0",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "169d2cc0",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "169d2cc0",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "182c57b8",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "182c57b8",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "182c57b8",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "182c57b8",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "1960bebc",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "1960bebc",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "1960bebc",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "1960bebc",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "1d2afe60",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "1d2afe60",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "1d2afe60",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "1d2afe60",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "1e4a8fc4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "1e4a8fc4",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "1e4a8fc4",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "1e4a8fc4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "1ea18204",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "1ea18204",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "1ea18204",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "1ea18204",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "21781e6e",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "21781e6e",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "21781e6e",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "21781e6e",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "248a2677",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "248a2677",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "248a2677",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "248a2677",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "260afcea",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "260afcea",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "260afcea",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "260afcea",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "285898da",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "285898da",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "285898da",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "285898da",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "2956dd97",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "2956dd97",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "2956dd97",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "2956dd97",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "2bdc90f1",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "2bdc90f1",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "2bdc90f1",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "2bdc90f1",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "2d05bae4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "2d05bae4",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "2d05bae4",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "2d05bae4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "2dee8ab6",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "2dee8ab6",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "2dee8ab6",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "2dee8ab6",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "2e25607c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "2e25607c",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "2e25607c",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "2e25607c",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "346bde33",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "346bde33",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "346bde33",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "346bde33",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "362b387e",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "362b387e",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "362b387e",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "362b387e",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "38595753",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "38595753",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "38595753",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "38595753",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "3b1444d1",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "3b1444d1",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "3b1444d1",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "3b1444d1",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "3bf79ac5",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "3bf79ac5",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "3bf79ac5",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "3bf79ac5",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "3c8affb4",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "3c8affb4",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "3c8affb4",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "3c8affb4",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "3cc13f09",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "3cc13f09",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "3cc13f09",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "3cc13f09",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "3ccc6ede",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "3ccc6ede",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "3ccc6ede",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "3ccc6ede",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "3deb35b6",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "3deb35b6",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "3deb35b6",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "3deb35b6",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "3ed591a4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "3ed591a4",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "3ed591a4",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "3ed591a4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "3ff0027d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "3ff0027d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "3ff0027d",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "3ff0027d",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "4103e3ac",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "4103e3ac",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "4103e3ac",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "4103e3ac",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "426d1e1d",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "426d1e1d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "426d1e1d",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "426d1e1d",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "43835ea6",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "43835ea6",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "43835ea6",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "43835ea6",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "439825b6",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "439825b6",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "439825b6",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "439825b6",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "4b83a488",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "4b83a488",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "4b83a488",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "4b83a488",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "4c6e3c94",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "4c6e3c94",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "4c6e3c94",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "4c6e3c94",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "4ddb0ca7",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "4ddb0ca7",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "4ddb0ca7",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "4ddb0ca7",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "50958343",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "50958343",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "50958343",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "50958343",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "53df4f17",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "53df4f17",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "53df4f17",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "53df4f17",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "576219fd",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "576219fd",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "576219fd",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "576219fd",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "59dc4d18",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "59dc4d18",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "59dc4d18",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "59dc4d18",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "5e286879",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "5e286879",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "5e286879",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "5e286879",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "5e310423",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "5e310423",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "5e310423",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "5e310423",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "607f5a68",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "607f5a68",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "607f5a68",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "607f5a68",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "61b88adf",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "61b88adf",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "61b88adf",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "61b88adf",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "65498117",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "65498117",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "65498117",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "65498117",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "6724c483",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "6724c483",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "6724c483",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "6724c483",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "69d61ebc",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "69d61ebc",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "69d61ebc",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "69d61ebc",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "6b5ff8ab",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "6b5ff8ab",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "6b5ff8ab",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "6b5ff8ab",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "7003889c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "7003889c",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "7003889c",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "7003889c",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "70368188",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "70368188",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "70368188",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "70368188",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "71e5c718",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "71e5c718",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "71e5c718",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "71e5c718",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "72bf8642",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "72bf8642",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "72bf8642",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "72bf8642",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "7318ea94",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "7318ea94",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "7318ea94",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "7318ea94",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "7358cfd5",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "7358cfd5",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "7358cfd5",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "7358cfd5",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "77549903",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "77549903",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "77549903",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "77549903",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "77694c0b",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "77694c0b",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "77694c0b",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "77694c0b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "78105572",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "78105572",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "78105572",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "78105572",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "789eeec2",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "789eeec2",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "789eeec2",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "789eeec2",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "7a2a21c0",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "7a2a21c0",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "7a2a21c0",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "7a2a21c0",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "7babdc7b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "7babdc7b",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "7babdc7b",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "7babdc7b",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "7bdccc95",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "7bdccc95",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "7bdccc95",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "7bdccc95",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "7dc5d63e",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "7dc5d63e",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "7dc5d63e",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "7dc5d63e",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "7e67da7c",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "7e67da7c",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "7e67da7c",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "7e67da7c",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "804da780",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "804da780",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "804da780",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "804da780",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "8099176f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "8099176f",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "8099176f",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "8099176f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "81f62c1f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "81f62c1f",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "81f62c1f",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "81f62c1f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "836f35b1",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "836f35b1",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "836f35b1",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "836f35b1",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "83bcd2af",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "83bcd2af",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "83bcd2af",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "83bcd2af",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "8c16ec24",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "8c16ec24",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "8c16ec24",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "8c16ec24",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "8d37d37b",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "8d37d37b",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "8d37d37b",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "8d37d37b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "8d9363cb",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "8d9363cb",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "8d9363cb",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "8d9363cb",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "90b6d19f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "90b6d19f",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "90b6d19f",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "90b6d19f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "93cc4a69",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "93cc4a69",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "93cc4a69",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "93cc4a69",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "942a3670",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "942a3670",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "942a3670",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "942a3670",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "94b59af5",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "94b59af5",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "94b59af5",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "94b59af5",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "9501693f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "9501693f",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "9501693f",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "9501693f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "97d84028",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "97d84028",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "97d84028",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "97d84028",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "9a4e7b4f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "9a4e7b4f",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "9a4e7b4f",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "9a4e7b4f",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "9b4c0095",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "9b4c0095",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "9b4c0095",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "9b4c0095",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "9ce418d6",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "9ce418d6",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "9ce418d6",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "9ce418d6",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "9d1fce1f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "9d1fce1f",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "9d1fce1f",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "9d1fce1f",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "9f24e664",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "9f24e664",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "9f24e664",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "9f24e664",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "9f377011",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "9f377011",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "9f377011",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "9f377011",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc115e1",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc115e1",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc115e1",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc115e1",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc8d8b0",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc8d8b0",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc8d8b0",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "9fc8d8b0",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "a0318ba1",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "a0318ba1",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "a0318ba1",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "a0318ba1",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "a375a9db",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "a375a9db",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "a375a9db",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "a375a9db",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "a4866b13",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "a4866b13",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "a4866b13",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "a4866b13",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "a561bc9a",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "a561bc9a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "a561bc9a",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "a561bc9a",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "a56ed54d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "a56ed54d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "a56ed54d",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "a56ed54d",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "a7a1f016",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "a7a1f016",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "a7a1f016",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "a7a1f016",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "a7cf52cc",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "a7cf52cc",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "a7cf52cc",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "a7cf52cc",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "a858e0ff",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "a858e0ff",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "a858e0ff",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "a858e0ff",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "afc996e5",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "afc996e5",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "afc996e5",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "afc996e5",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "b10a8b2a",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "b10a8b2a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "b10a8b2a",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "b10a8b2a",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "b59fa20b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "b59fa20b",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "b59fa20b",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "b59fa20b",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "b5d3f314",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "b5d3f314",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "b5d3f314",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "b5d3f314",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "b7357e53",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "b7357e53",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "b7357e53",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "b7357e53",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "bf69c283",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "bf69c283",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "bf69c283",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "bf69c283",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "c41b0134",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "c41b0134",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "c41b0134",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "c41b0134",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "c915befc",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "c915befc",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "c915befc",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "c915befc",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "ca51c9db",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "ca51c9db",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "ca51c9db",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "ca51c9db",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "cc3da4e9",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "cc3da4e9",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "cc3da4e9",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "cc3da4e9",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "cd30cb6b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "cd30cb6b",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "cd30cb6b",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "cd30cb6b",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "cf6a3fe6",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "cf6a3fe6",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "cf6a3fe6",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "cf6a3fe6",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "d19fb63c",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "d19fb63c",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "d19fb63c",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "d19fb63c",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "d34f2742",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "d34f2742",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "d34f2742",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "d34f2742",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "d4020df1",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "d4020df1",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "d4020df1",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "d4020df1",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "d456498b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "d456498b",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "d456498b",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "d456498b",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "d57564af",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "d57564af",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "d57564af",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "d57564af",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "d5a4e269",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "d5a4e269",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "d5a4e269",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "d5a4e269",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "d6be1c40",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "d6be1c40",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "d6be1c40",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "d6be1c40",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "d905bd5f",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "d905bd5f",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "d905bd5f",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "d905bd5f",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "d9fae54b",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "d9fae54b",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "d9fae54b",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "d9fae54b",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "da5a192e",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "da5a192e",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "da5a192e",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "da5a192e",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "dc98595f",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "dc98595f",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "dc98595f",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "dc98595f",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "ded93bac",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "ded93bac",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "ded93bac",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "ded93bac",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "e20e29d8",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "e20e29d8",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "e20e29d8",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "e20e29d8",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "e3da49d2",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "e3da49d2",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "e3da49d2",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "e3da49d2",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "e723f256",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "e723f256",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "e723f256",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "e723f256",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "e876f549",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "e876f549",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "e876f549",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "e876f549",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "e8e56eac",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "e8e56eac",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "e8e56eac",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "e8e56eac",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "ea03fcf4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "ea03fcf4",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "ea03fcf4",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "ea03fcf4",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "ed3173ec",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "ed3173ec",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "ed3173ec",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "ed3173ec",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "ee0b589a",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "ee0b589a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "ee0b589a",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "ee0b589a",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "ee1b9395",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "ee1b9395",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "ee1b9395",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "ee1b9395",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "f1f50428",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "f1f50428",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "f1f50428",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "f1f50428",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "f23571ba",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "f23571ba",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "f23571ba",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "f23571ba",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "f2e9a0d9",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "f2e9a0d9",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "f2e9a0d9",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "f2e9a0d9",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "f35dcfb6",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "f35dcfb6",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "f35dcfb6",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "f35dcfb6",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "f3835548",
+    "season": "winter",
+    "month": 3
+  },
+  {
+    "split": "test",
+    "chip_id": "f3835548",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "f3835548",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "f3835548",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "f529c0b1",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "f529c0b1",
+    "season": "spring",
+    "month": 7
+  },
+  {
+    "split": "test",
+    "chip_id": "f529c0b1",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "f529c0b1",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "f6a8049d",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "f6a8049d",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "f6a8049d",
+    "season": "summer",
+    "month": 11
+  },
+  {
+    "split": "test",
+    "chip_id": "f6a8049d",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "f71451bb",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "f71451bb",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "f71451bb",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "f71451bb",
+    "season": "autumn",
+    "month": 1
+  },
+  {
+    "split": "test",
+    "chip_id": "f8d5c6c4",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "f8d5c6c4",
+    "season": "spring",
+    "month": 6
+  },
+  {
+    "split": "test",
+    "chip_id": "f8d5c6c4",
+    "season": "summer",
+    "month": 9
+  },
+  {
+    "split": "test",
+    "chip_id": "f8d5c6c4",
+    "season": "autumn",
+    "month": 0
+  },
+  {
+    "split": "test",
+    "chip_id": "fa15065a",
+    "season": "winter",
+    "month": 4
+  },
+  {
+    "split": "test",
+    "chip_id": "fa15065a",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "fa15065a",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "fa15065a",
+    "season": "autumn",
+    "month": 2
+  },
+  {
+    "split": "test",
+    "chip_id": "fa9fdbe4",
+    "season": "winter",
+    "month": 5
+  },
+  {
+    "split": "test",
+    "chip_id": "fa9fdbe4",
+    "season": "spring",
+    "month": 8
+  },
+  {
+    "split": "test",
+    "chip_id": "fa9fdbe4",
+    "season": "summer",
+    "month": 10
+  },
+  {
+    "split": "test",
+    "chip_id": "fa9fdbe4",
+    "season": "autumn",
+    "month": 2
+  }
+]

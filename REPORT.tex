@@ -419,8 +419,8 @@ Total & 34,223 & 23,937 & 10,286 & 30.1 \\
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.94\linewidth]{figures/biomassters_setup_monthly.pdf}
-	\caption{Monthly Sentinel-2 availability (top) and share of available images marked $\geq95\%$ cloudy (bottom), by split. No cloud filtering was applied; dashed lines separate seasons.}
+	\includegraphics[width=0.94\linewidth]{figures/biomassters_setup_monthly_flags.pdf}
+	\caption{Monthly image-file availability (top) and tracker cloud/invalid-pixel flags (bottom). The tracker includes invalid pixels in its cloud count; no filtering was applied to the experiments. Dashed lines separate seasons.}
 \end{figure}
 \begin{itemize}
 	\item December coverage is 14.3\% of training chips and 19.4\% of test chips; 25.9\% and 25.3\% of available January images, respectively, are marked $\geq95\%$ cloudy. These differences can affect seasonal comparisons.
@@ -456,6 +456,25 @@ Total & 34,223 & 23,937 & 10,286 & 30.1 \\
 	\item Seasonal and annual models process one image at a time, not a fused temporal sequence.
 	\item Seasonal students use 1,403 common-season validation chips and the same 2,773 test chips. One- and three-month runs use the March-available split. Seed: 234.
 \end{itemize}
+
+\subsection*{Seasonal feature space and reference distribution}
+\begin{itemize}
+	\item Joint TerraMind UMAP: 150 training and 150 test chips available in every season, one random available image per chip and season (1,200 observations). Features are mean-pooled from the final encoder layer of the annual teacher (best epoch 33).
+	\item All panels share one projection; seed 234. UMAP shows feature similarity, not prediction accuracy. Cloudy and blank images remain.
+	\item CDFs compare reference pixels in all chips with those in chips available in each season. The reference map is unchanged across months; these are not seasonal changes in biomass.
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.96\linewidth]{figures/biomassters_season_terramind_umap.pdf}
+	\caption{Annual TerraMind feature space overall and by season. Each chip contributes one image per season; training and test chips remain disjoint.}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.88\linewidth]{figures/biomassters_season_biomass_cdf.pdf}
+	\caption{Reference-pixel biomass CDFs, including zero-valued pixels. Solid lines include chips with at least one image in the named season; dashed lines include all chips. All test chips are represented in every season, whereas training availability varies.}
+\end{figure}
 
 \subsection*{One-month teacher experiments}
 

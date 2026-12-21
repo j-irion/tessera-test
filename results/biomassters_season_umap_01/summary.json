@@ -1,0 +1,38 @@
+{
+  "seed": 234,
+  "chips_per_split": 150,
+  "observations": 1200,
+  "months_per_chip": "one random available image in each season",
+  "split": [
+    "train",
+    "test"
+  ],
+  "teacher_checkpoint": "/home/irion/tessera-test/data/runs/biomassters_year_seasons_01/teacher/terramind/20261215_133754_39718e_terramind_large_reg_upernet_biomassters/checkpoint__best.pth",
+  "teacher_epoch": 33,
+  "encoder_features": "spatial mean of final TerraMind encoder layer, L2 normalized",
+  "fit": "one joint UMAP; cosine metric, n_neighbors=15, min_dist=0.1",
+  "device": "CPU",
+  "cloud_filter": "none",
+  "month_counts": {
+    "winter": {
+      "3": 15,
+      "4": 120,
+      "5": 165
+    },
+    "spring": {
+      "6": 110,
+      "7": 85,
+      "8": 105
+    },
+    "summer": {
+      "9": 110,
+      "10": 90,
+      "11": 100
+    },
+    "autumn": {
+      "0": 107,
+      "1": 113,
+      "2": 80
+    }
+  }
+}
