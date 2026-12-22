@@ -1,9 +1,9 @@
 # Monthly figure alternatives
 
-Each figure is available as PNG and PDF. Options 1 and 2 are included in `REPORT.tex`; options 3 and 4 remain alternatives.
+Each figure is available as PNG and PDF. Options 1 and 2 are in the parent `figures/` directory and included in `REPORT.tex`; options 3 and 4 remain here.
 
-1. `01_monthly_error_trajectory`: overall pooled teacher RMSE by month, with the middle 50% of per-chip RMSEs.
-2. `02_monthly_biomass_error_matrix`: monthly teacher RMSE by reference-biomass bin; colors show deviation from the same-bin annual pilot RMSE.
+1. `../01_monthly_error_trajectory`: overall pooled teacher RMSE by month, with the middle 50% of per-chip RMSEs.
+2. `../02_monthly_biomass_error_matrix`: monthly teacher RMSE by reference-biomass bin; colors show deviation from the same-bin annual pilot RMSE.
 3. `03_one_chip_monthly_story`: twelve Sentinel-2 RGB images and their shared biomass map for one randomly selected test chip; labels show that chip's monthly RMSE.
 4. `04_monthly_test_data_quality`: file availability and tracker cloud/invalid flags for all 2,773 test chips.
 
