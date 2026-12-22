@@ -9,6 +9,7 @@ SSL_SOURCE=""
 REGULARIZED=0
 THREE_MONTH=0
 YEAR=0
+YEAR_MODEL=""
 TERRAMIND_ONLY=0
 if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
   REGULARIZED=1
@@ -37,11 +38,17 @@ elif [[ $# -eq 1 && "$1" == "--year" ]]; then
   YEAR=1
   DATA="$HOME/tessera-test/data/biomassters_year_seasons_01/teacher"
   RUNS="$HOME/tessera-test/data/runs/biomassters_year_seasons_01/teacher"
+elif [[ $# -eq 2 && "$1" == "--year-model" && ( "$2" == "ssl4eo" || "$2" == "dofa" ) ]]; then
+  REGULARIZED=1
+  YEAR=1
+  YEAR_MODEL=$2
+  DATA="$HOME/tessera-test/data/biomassters_year_seasons_01/teacher"
+  RUNS="$HOME/tessera-test/data/runs/biomassters_year_teachers_hpc_01/$2"
 elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --terramind-fold one_month|three_month random10_02..random10_10 | --year | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --terramind-fold one_month|three_month random10_02..random10_10 | --year | --year-model ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
@@ -52,8 +59,12 @@ if [[ -e "$RUNS" ]]; then
   echo "Refusing to overwrite existing teacher runs: $RUNS" >&2
   exit 1
 fi
-weights=(pretrained_models/TerraMind_v1_large.pt)
-if [[ "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ]]; then weights+=(pretrained_models/B13_vitl16_mae_ep99.pth pretrained_models/DOFA_ViT_large_e100.pth); fi
+case "$YEAR_MODEL" in
+  ssl4eo) weights=(pretrained_models/B13_vitl16_mae_ep99.pth) ;;
+  dofa) weights=(pretrained_models/DOFA_ViT_large_e100.pth) ;;
+  *) weights=(pretrained_models/TerraMind_v1_large.pt)
+     if [[ "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ]]; then weights+=(pretrained_models/B13_vitl16_mae_ep99.pth pretrained_models/DOFA_ViT_large_e100.pth); fi ;;
+esac
 for file in "${weights[@]}"; do
   [[ -f "$PANGAEA/$file" ]] || { echo "Missing pretrained weights: $PANGAEA/$file" >&2; exit 1; }
 done
@@ -81,6 +92,7 @@ models=(ssl4eo dofa terramind)
 if [[ "$THREE_MONTH" == 1 ]]; then smoke_extra+=(--three-month); fi
 if [[ "$YEAR" == 1 ]]; then smoke_extra+=(--year); fi
 if [[ "$YEAR" == 1 || "$TERRAMIND_ONLY" == 1 ]]; then models=(terramind); fi
+if [[ -n "$YEAR_MODEL" ]]; then models=("$YEAR_MODEL"); fi
 for model in "${models[@]}"; do
   echo "=== Real-data GPU smoke test: $model ==="
   python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real --data "$DATA" "${smoke_extra[@]}"
@@ -125,8 +137,12 @@ run_teacher() {
     "work_dir=$output" 2>&1 | tee "$output/launcher.log"
 }
 
-if [[ "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ]]; then
+if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ) || "$YEAR_MODEL" == "ssl4eo" ]]; then
   run_teacher ssl4eo ssl4eo_mae_optical_vitl 4 1e-5 1 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B9,B10,B11,B12]}'
+fi
+if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ) || "$YEAR_MODEL" == "dofa" ]]; then
   run_teacher dofa dofa_large 4 1e-5 1 '{optical:[B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12]}'
 fi
-run_teacher terramind terramind_large 8 1e-4 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
+if [[ -z "$YEAR_MODEL" ]]; then
+  run_teacher terramind terramind_large 8 1e-4 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
+fi

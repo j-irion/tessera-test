@@ -1,5 +1,11 @@
 # BioMassters paper-teacher fine-tuning
 
+## HPC annual SSL4EO and DOFA teachers
+
+The Slurm workflow in `hpc/` prepares the two missing annual teachers without heavy work on the HPC frontend. It clones the recorded PANGAEA commit, applies the saved siena09 source changes, installs the recorded Python/PyTorch dependencies, downloads the pinned BioMassters release and the two pretrained weights with progress and checksum verification, and verifies the annual chip IDs, observations and normalization against `manifests/biomassters_year_seasons_01/`. Data, environments and checkpoints live under shared `/scratch/$USER/tessera-biomass-annual-01`; the repository remains in `$HOME/tessera-test`. Existing paths are never overwritten.
+
+`hpc/submit_annual_teachers.sbatch` submits dependent environment, data, GPU-smoke and SSL4EO/DOFA training jobs from a Slurm compute node. The GPU jobs can use A100 or H200 nodes and do not request unsupported P100s. Each model retains its established batch size 4 and learning rate $10^{-5}$; both use the same annual chip splits, image observations, normalization, FP32 augmentation, validation, early stopping and seed 234 as the annual TerraMind protocol. Per-season and biomass-bin evaluations follow each teacher. GPUs and numerical implementations differ from siena09, so runs are not expected to be bitwise identical. Scratch is not archival storage; preserve checkpoints and results before any cleanup. No automatic resume or deletion of partial runs is performed.
+
 ## Annual teacher and seasonal students
 
 `prepare_biomassters_year_seasons.py` checks the existing full-year optical files against the official tracker and keeps the original chip splits. The annual teacher uses 6,951 train, 1,738 validation and 2,773 test chips, with all available monthly images treated as separate single-month examples. The seasonal students use the same training chips when images exist; validation and test are restricted to chips with at least one observation in every season so that the same held-out chips are used across seasons. All 2,773 test chips qualify; 1,403 validation chips qualify. Seasons follow Finland's meteorological months: winter December--February, spring March--May, summer June--August and autumn September--November. No cloud filtering is applied; coverage metadata records images with at least 95% cloud.
