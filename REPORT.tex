@@ -504,7 +504,7 @@ TerraMind & 44.56 & 43.59 & 10 & 50 \\
 \subsection*{Teacher fine-tuning on approximately 10\% of chips}
 \begin{itemize}
 \item Fine-tuned each pretrained teacher using either the student experiment's \texttt{random10} subset (653 chips) or the median $>90$ Mg/ha subset (668 chips), with the same regularization, seed and fixed validation/test splits.
-\item One random subset was tested; normalization was computed separately for each training subset.
+\item The table reports one random subset for each teacher; normalization was computed separately for each training subset. The TerraMind ten-fold results below extend this comparison.
 \end{itemize}
 
 \begin{table}[H]
@@ -521,6 +521,29 @@ TerraMind & 43.59 & 48.49 & 54.08 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection*{TerraMind teachers across ten random 10\% folds}
+\begin{itemize}
+	\item The same ten disjoint subsets of 653--654 training chips were used for one-month (March) and three-month (March--May) teachers. Each fold uses its own training-image normalization, seed 234, and the same fixed March validation and test chips.
+	\item The three-month runs use three images per chip and therefore more optimizer updates per epoch; this is not a matched-compute comparison. The first fold reuses the previously reported teacher; nine further folds were trained for each temporal setting.
+\end{itemize}
+
+\begin{table}[H]
+	\centering
+	\caption{TerraMind teacher test pixel RMSE (Mg/ha), overall and by reference-biomass bin. Values are mean $\pm$ sample standard deviation over ten chip subsets, not training seeds.}
+	\small
+	\begin{tabular}{@{}lrrrrr@{}}
+		\toprule
+		Training months & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		March & $47.87\pm0.51$ & $27.29\pm1.65$ & $53.26\pm1.58$ & $109.32\pm4.23$ & $236.37\pm4.48$ \\
+		March--May & $45.20\pm0.14$ & $29.04\pm0.19$ & $47.37\pm0.21$ & $96.17\pm0.56$ & $220.26\pm0.80$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\begin{itemize}
+	\item Three-month training reduced overall RMSE in all ten paired folds, but increased RMSE in the lowest biomass bin on average. The additional observations and updates prevent attributing the difference to season alone.
+\end{itemize}
 
 \subsection*{Student and random-subset results}
 \begin{itemize}
@@ -787,7 +810,7 @@ The median-based subset instead uses reference medians from the training split.
 	\end{tabular}
 \end{table}
 \begin{itemize}
-	\item Variation is across the two data halves, not training seeds. The earlier three-month random-10\% results use one subset, so their variability is not estimated here.
+	\item Variation is across the two data halves, not training seeds. The earlier three-month random-10\% student results use one subset, so their variability is not estimated here.
 \end{itemize}
 
 \begin{table}[H]
