@@ -1,7 +1,7 @@
 .venv/
 .venv-dlr/
 .venv-v11/
-data/
+/data
 __pycache__/
 .env
 *.aux
