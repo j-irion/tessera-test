@@ -83,7 +83,7 @@ PY
 )
 [[ ${#stats[@]} == 2 ]] || { echo "Invalid statistics" >&2; exit 1; }
 cd "$PANGAEA"
-source .venv/bin/activate
+if [[ -f .venv/bin/activate ]]; then source .venv/bin/activate; else export PATH="$PANGAEA/.venv/bin:$PATH"; fi
 source env.sh
 export PYTHONPATH="$PANGAEA:$HOME/tessera-test${PYTHONPATH:+:$PYTHONPATH}"
 export PANGAEA_DIST_BACKEND=gloo
