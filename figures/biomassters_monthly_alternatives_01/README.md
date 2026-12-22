@@ -1,6 +1,6 @@
 # Monthly figure alternatives
 
-These are alternatives for review, not yet included in `REPORT.tex`. Each is available as PNG and PDF.
+Each figure is available as PNG and PDF. Options 1 and 2 are included in `REPORT.tex`; options 3 and 4 remain alternatives.
 
 1. `01_monthly_error_trajectory`: overall pooled teacher RMSE by month, with the middle 50% of per-chip RMSEs.
 2. `02_monthly_biomass_error_matrix`: monthly teacher RMSE by reference-biomass bin; colors show deviation from the same-bin annual pilot RMSE.

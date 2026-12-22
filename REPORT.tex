@@ -457,23 +457,23 @@ Total & 34,223 & 23,937 & 10,286 & 30.1 \\
 	\item Seasonal students use 1,403 common-season validation chips and the same 2,773 test chips. One- and three-month runs use the March-available split. Seed: 234.
 \end{itemize}
 
-\subsection*{Seasonal performance and feature differences}
+\subsection*{Monthly teacher performance}
 \begin{itemize}
-	\item The same annual TerraMind teacher has the highest test RMSE in winter and lowest in spring, overall and in every reference-biomass bin. The 2,773 held-out chips are the same, but image counts and cloud conditions differ by season.
-	\item To examine features directly, we compare one randomly selected image per season from each of 150 held-out chips (seed 234). Features are spatially averaged from the fine-tuned annual encoder at its best checkpoint, epoch 33; cloudy and blank images remain.
-	\item Winter--spring feature distances have a higher upper tail than summer--spring, but the distributions overlap. This exploratory sample does not establish why winter RMSE is higher.
+	\item The same annual TerraMind teacher has the highest test RMSE in winter and lowest in spring, overall and in every reference-biomass bin, when evaluated on all 2,773 test chips.
+	\item The monthly figures use an exploratory paired sample: 80 test chips chosen with seed 234 from the 539 chips with files for all 12 months. The same chips are used each month; cloudy and blank files are retained.
+	\item This complete-file sample may not represent the full test set. Its monthly RMSE values should not be substituted for the full-set seasonal scores.
 \end{itemize}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.96\linewidth]{figures/biomassters_season_teacher_rmse.pdf}
-	\caption{Annual TerraMind teacher test RMSE overall and by reference biomass. Pixels are pooled across available images in each season; the number of images per chip can differ.}
+	\includegraphics[width=0.96\linewidth]{figures/biomassters_monthly_alternatives_01/01_monthly_error_trajectory.pdf}
+	\caption{Monthly annual-teacher RMSE for the 80-chip pilot. The line is pooled pixel RMSE; the shaded band is the 25th--75th percentile of per-chip RMSE, not a confidence interval.}
 \end{figure}
 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width=0.80\linewidth]{figures/biomassters_season_feature_distances.pdf}
-	\caption{Same-chip cosine distance between fine-tuned TerraMind features and spring, for 150 test chips. Larger values mean more different features. Dots are chips; white marks are medians, thick bars are interquartile ranges and thin bars are the 10th--90th percentiles.}
+	\includegraphics[width=0.99\linewidth]{figures/biomassters_monthly_alternatives_01/02_monthly_biomass_error_matrix.pdf}
+	\caption{Monthly annual-teacher RMSE by reference-biomass bin for the same 80 chips. Cell values are monthly RMSE; colors indicate the difference from the annual pilot RMSE in the same bin (Mg/ha).}
 \end{figure}
 
 \subsection*{One-month teacher experiments}
