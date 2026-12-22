@@ -40,5 +40,24 @@ class AnnualTeacherLauncherTest(unittest.TestCase):
     def test_original_annual_terramind_mode_is_preserved(self):
         self.run_model(["--year"], "TerraMind_v1_large.pt", "terramind")
 
+    def test_other_fold_trains_only_ssl4eo_and_dofa(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp); p = home / "pangaea-bench"
+            (p / ".venv/bin").mkdir(parents=True); (p / "pretrained_models").mkdir()
+            for name in ("B13_vitl16_mae_ep99.pth", "DOFA_ViT_large_e100.pth"): (p / "pretrained_models" / name).touch()
+            d = home / "tessera-test/data/biomassters_terramind_folds_01/three_month/random10_02"
+            d.mkdir(parents=True); (d / "ready.json").write_text("{}")
+            for split in ("train", "val", "test"): (d / f"{split}_Data_list.csv").write_text("chip_id\nexample\n")
+            (home / "tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month").mkdir(parents=True)
+            (p / "env.sh").write_text("# test environment\n")
+            py = p / ".venv/bin/python"; py.write_text('#!/usr/bin/env bash\nif [[ "$1" == "-" ]]; then echo "[1]"; echo "[1]"; else echo "SMOKE $*"; fi\n'); py.chmod(0o755)
+            runner = p / ".venv/bin/torchrun"; runner.write_text('#!/usr/bin/env bash\nprintf "ARG:%s\\n" "$@"\n'); runner.chmod(0o755)
+            result = subprocess.run(["bash", str(SCRIPT), "--other-fold", "three_month", "random10_02"], env=dict(os.environ, HOME=str(home)), text=True, capture_output=True, check=True)
+            self.assertEqual(result.stdout.count("=== Fine-tuning "), 2)
+            self.assertIn("=== Fine-tuning ssl4eo:", result.stdout); self.assertIn("=== Fine-tuning dofa:", result.stdout)
+            self.assertNotIn("=== Fine-tuning terramind:", result.stdout)
+            self.assertEqual(result.stdout.count("ARG:dataset._target_=biomassters_three_month.ThreeMonthBioMassters"), 2)
+            self.assertEqual(result.stdout.count("ARG:seed=234"), 2)
+
 
 if __name__ == "__main__": unittest.main()

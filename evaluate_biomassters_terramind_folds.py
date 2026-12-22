@@ -17,6 +17,7 @@ from prepare_biomassters_terramind_folds import FOLDS, MANIFESTS, OUTPUT as VIEW
 ROOT = Path.home() / "tessera-test"
 RUN = ROOT / "data/runs/biomassters_terramind_folds_01"
 OUTPUT = RUN / "evaluation"
+OTHER_RUN = ROOT / "data/runs/biomassters_other_teachers_folds_01"
 REFERENCE = ROOT / "results/biomassters_bin_rmse_01/results.json"
 BASELINES = {"one_month": ROOT / "results/biomassters_subset_bin_rmse_01/results.json",
              "three_month": ROOT / "results/biomassters_3month_bins_01/results.json"}
@@ -33,10 +34,12 @@ def summarize(items):
             "bin_mean": [statistics.mean(v) for v in bins], "bin_sample_sd": [statistics.stdev(v) for v in bins]}
 
 
-def evaluate_fold(mode, fold):
+def evaluate_fold(mode, fold, model_name="terramind"):
     if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < 10 * 1024**3:
         raise RuntimeError("CUDA unavailable or less than 10 GiB free")
-    output = OUTPUT / mode / f"{fold}.json"
+    run_root = RUN if model_name == "terramind" else OTHER_RUN
+    out_root = OUTPUT if model_name == "terramind" else OTHER_RUN / "evaluation" / model_name
+    output = out_root / mode / f"{fold}.json"
     if output.exists(): raise FileExistsError(f"Refusing to overwrite {output}")
     view = VIEWS / mode / fold; ready = json.loads((view / "ready.json").read_text())
     manifest_bytes = (MANIFESTS / f"{fold}.json").read_bytes(); chips = json.loads(manifest_bytes)["chip_ids"]
@@ -52,10 +55,10 @@ def evaluate_fold(mode, fold):
             raise ValueError(f"{split} split differs")
     cfg = configuration(view, ready["statistics"]); test = instantiate(cfg, split="test")
     if len(test) != 2773: raise ValueError("Unexpected test set size")
-    run = RUN / "teachers" / mode / fold / "terramind"
+    run = run_root / "teachers" / mode / fold / model_name
     checkpoints = list(run.rglob("checkpoint__best.pth"))
     if len(checkpoints) != 1: raise ValueError(f"Expected one best checkpoint: {run}")
-    enc_name, _, _, bands = SPECS["terramind"]
+    enc_name, _, _, bands = SPECS[model_name]
     enc = OmegaConf.load(PANGAEA / "configs/encoder" / (enc_name + ".yaml")); enc.input_bands = {"optical": bands}
     model = instantiate(OmegaConf.load(PANGAEA / "configs/decoder/reg_upernet.yaml"), encoder=instantiate(enc), finetune=True)
     checkpoint = torch.load(checkpoints[0], map_location="cpu", weights_only=False, mmap=True)
@@ -71,13 +74,14 @@ def evaluate_fold(mode, fold):
     print(f"Saved {output}", flush=True)
 
 
-def summarize_all():
-    output = OUTPUT / "results.json"
+def summarize_all(model_name="terramind"):
+    out_root = OUTPUT if model_name == "terramind" else OTHER_RUN / "evaluation" / model_name
+    output = out_root / "results.json"
     if output.exists(): raise FileExistsError(f"Refusing to overwrite {output}")
     results = {}; summaries = {}
     for mode in MODES:
-        first = json.loads(BASELINES[mode].read_text())["terramind_random10"]
-        items = [first] + [json.loads((OUTPUT / mode / f"{fold}.json").read_text()) for fold in FOLDS[1:]]
+        first = json.loads(BASELINES[mode].read_text())[f"{model_name}_random10"]
+        items = [first] + [json.loads((out_root / mode / f"{fold}.json").read_text()) for fold in FOLDS[1:]]
         expected_counts = first["counts"]
         if any(item["counts"] != expected_counts for item in items): raise ValueError(f"Different test pixels: {mode}")
         results[mode] = {fold: item for fold, item in zip(FOLDS, items)}
@@ -92,10 +96,11 @@ def summarize_all():
 def main():
     parser = argparse.ArgumentParser(); sub = parser.add_subparsers(dest="action", required=True)
     e = sub.add_parser("evaluate"); e.add_argument("mode", choices=MODES); e.add_argument("fold", choices=FOLDS[1:])
-    sub.add_parser("summarize")
+    e.add_argument("--model", choices=("terramind", "ssl4eo", "dofa"), default="terramind")
+    s = sub.add_parser("summarize"); s.add_argument("--model", choices=("terramind", "ssl4eo", "dofa"), default="terramind")
     args = parser.parse_args()
-    if args.action == "evaluate": evaluate_fold(args.mode, args.fold)
-    else: summarize_all()
+    if args.action == "evaluate": evaluate_fold(args.mode, args.fold, args.model)
+    else: summarize_all(args.model)
 
 
 if __name__ == "__main__": main()

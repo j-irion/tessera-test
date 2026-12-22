@@ -3,9 +3,11 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
+import evaluate_biomassters_terramind_folds as evaluator
 from evaluate_biomassters_terramind_folds import summarize
 from prepare_biomassters_terramind_folds import FOLDS, load_folds, statistics
 
@@ -35,6 +37,23 @@ class TerraMindFoldsTest(unittest.TestCase):
         self.assertEqual(summary["n"], 10); self.assertEqual(summary["overall_mean"], 4.5)
         self.assertEqual(summary["bin_mean"], [4.5]*4)
         with self.assertRaises(ValueError): summarize(items[:-1])
+
+    def test_other_teacher_summary_reuses_correct_first_fold(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); baselines = {}
+            for mode in evaluator.MODES:
+                baseline = root / f"{mode}.json"; baselines[mode] = baseline
+                item = {"counts": [1, 2, 3, 4], "bin_rmse": [1., 2., 3., 4.],
+                        "raw_five_bin_statistics": {"overall_rmse": 5.}}
+                baseline.write_text(json.dumps({"ssl4eo_random10": item}))
+                out = root / "other/evaluation/ssl4eo" / mode; out.mkdir(parents=True)
+                for fold in FOLDS[1:]: (out / f"{fold}.json").write_text(json.dumps(item))
+            with patch.object(evaluator, "OTHER_RUN", root / "other"), patch.object(evaluator, "BASELINES", baselines):
+                evaluator.summarize_all("ssl4eo")
+                result = json.loads((root / "other/evaluation/ssl4eo/results.json").read_text())
+                self.assertEqual(result["summary"]["one_month"]["n"], 10)
+                self.assertEqual(result["summary"]["three_month"]["overall_mean"], 5.)
+                with self.assertRaises(FileExistsError): evaluator.summarize_all("ssl4eo")
 
 
 if __name__ == "__main__": unittest.main()
