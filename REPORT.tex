@@ -589,6 +589,60 @@ TerraMind & 43.59 & 48.49 & 54.08 \\
 	\end{tabular}
 \end{table}
 
+\subsection*{SSL4EO and DOFA 10\% folds: preliminary results}
+\begin{itemize}
+	\item At the 23 December snapshot, the remaining SSL4EO and DOFA teachers were still running. The tables show only completed evaluations: six one-month and five three-month subsets per model, including the previously reported first fold. These are not final ten-fold results.
+	\item The folds, seed 234, subset-specific normalization and fixed March validation/test chips match the TerraMind comparison above. Three-month training uses three times as many images per chip and more updates per epoch.
+\end{itemize}
+
+\begin{table}[H]
+	\centering
+	\caption{Preliminary SSL4EO teacher test pixel RMSE (Mg/ha), overall and by reference-biomass bin, for completed 10\% folds.}
+	\small
+	\begin{tabular}{@{}llrrrrr@{}}
+		\toprule
+		Training & Subset & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		March & \texttt{random10}     & 85.65 & 38.67 & 120.35 & 212.98 & 347.07 \\
+		      & \texttt{random10\_02} & 82.47 & 36.94 & 114.99 & 205.80 & 339.54 \\
+		      & \texttt{random10\_03} & 83.04 & 37.16 & 116.21 & 207.04 & 340.19 \\
+		      & \texttt{random10\_04} & 84.20 & 37.56 & 117.82 & 210.57 & 344.43 \\
+		      & \texttt{random10\_05} & 83.60 & 37.85 & 117.05 & 207.74 & 340.56 \\
+		      & \texttt{random10\_06} & 82.77 & 37.02 & 115.57 & 206.63 & 340.09 \\
+		\midrule
+		March--May & \texttt{random10}     & 59.17 & 27.21 & 74.81 & 147.31 & 278.22 \\
+		           & \texttt{random10\_02} & 56.98 & 26.70 & 70.55 & 141.50 & 272.11 \\
+		           & \texttt{random10\_03} & 56.31 & 25.87 & 69.57 & 140.54 & 271.39 \\
+		           & \texttt{random10\_04} & 59.31 & 26.71 & 75.15 & 148.79 & 279.50 \\
+		           & \texttt{random10\_05} & 57.79 & 26.76 & 72.36 & 143.66 & 274.18 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Preliminary DOFA teacher test pixel RMSE (Mg/ha), overall and by reference-biomass bin, for the same completed 10\% folds.}
+	\small
+	\begin{tabular}{@{}llrrrrr@{}}
+		\toprule
+		Training & Subset & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		March & \texttt{random10}     & 82.73 & 37.37 & 115.61 & 205.77 & 338.52 \\
+		      & \texttt{random10\_02} & 83.69 & 38.11 & 117.19 & 207.47 & 340.42 \\
+		      & \texttt{random10\_03} & 82.39 & 37.19 & 115.16 & 204.80 & 337.49 \\
+		      & \texttt{random10\_04} & 83.24 & 37.63 & 116.52 & 206.89 & 339.61 \\
+		      & \texttt{random10\_05} & 83.02 & 37.73 & 116.11 & 206.00 & 338.67 \\
+		      & \texttt{random10\_06} & 83.60 & 37.56 & 117.10 & 208.25 & 341.15 \\
+		\midrule
+		March--May & \texttt{random10}     & 61.03 & 27.45 & 78.18 & 153.09 & 283.99 \\
+		           & \texttt{random10\_02} & 57.02 & 27.04 & 70.50 & 141.00 & 271.98 \\
+		           & \texttt{random10\_03} & 56.22 & 25.68 & 70.18 & 139.83 & 269.66 \\
+		           & \texttt{random10\_04} & 57.49 & 26.34 & 72.57 & 142.75 & 272.30 \\
+		           & \texttt{random10\_05} & 59.84 & 27.24 & 76.81 & 148.68 & 278.48 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
 \subsection*{Student and random-subset results}
 \begin{itemize}
 \item Randomly initialized MobileNet-v3-Large 0.75 with a spatial decoder; 50 epochs, batch size 8 and AdamW. Supervised training uses reference maps; teacher-only KD uses the full-data regularized teacher's biomass predictions. Both use pixel-wise MSE.

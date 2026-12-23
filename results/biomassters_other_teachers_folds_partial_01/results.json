@@ -1,0 +1,1089 @@
+{
+  "status": "preliminary; remaining fold evaluations were still running",
+  "snapshot_utc": "2026-12-23T16:21:24Z",
+  "seed": 234,
+  "results": {
+    "ssl4eo": {
+      "one_month": {
+        "random10": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            38.66668579422141,
+            120.3527139223153,
+            212.98042834292318,
+            347.06575435190547
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              203333806703.65152,
+              519019730309.772,
+              351305224596.9451,
+              171163286430.26736,
+              88481262718.40489
+            ],
+            "bin_rmse": [
+              38.66668579422141,
+              120.3527139223153,
+              212.98042834292318,
+              308.2655136369408,
+              499.7050368976352
+            ],
+            "overall_rmse": 85.65438055625884,
+            "saved_overall_rmse": 85.654
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_random10_teachers_01/ssl4eo/20261209_162651_2b6452_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 27,
+          "training_chips": 653,
+          "normalization": "subset training imagery"
+        },
+        "random10_02": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            36.94357907036578,
+            114.99473837300583,
+            205.80336997768066,
+            339.53625068962606
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              185615238314.02734,
+              473835975275.6816,
+              328027444241.5173,
+              162447527525.16885,
+              86053380954.74187
+            ],
+            "bin_rmse": [
+              36.94357907036578,
+              114.99473837300583,
+              205.80336997768066,
+              300.3144203882293,
+              492.80152162438515
+            ],
+            "overall_rmse": 82.46900320974042,
+            "saved_overall_rmse": 82.469
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_02/ssl4eo/20261222_195225_66bbe8_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 28,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "1ce333f9479c5eb1285de4cbff19fe2d853efc24e8da7033a9a671e5ecfe5d46"
+        },
+        "random10_03": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.16469079647714,
+            116.20501178064048,
+            207.03600393418537,
+            340.19183484253733
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              187843746028.95264,
+              483862327175.63245,
+              331968571465.3026,
+              163182358311.48813,
+              86279098772.7313
+            ],
+            "bin_rmse": [
+              37.16469079647714,
+              116.20501178064048,
+              207.03600393418537,
+              300.99288957234546,
+              493.4474069850185
+            ],
+            "overall_rmse": 83.03940349456579,
+            "saved_overall_rmse": 83.039
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_03/ssl4eo/20261222_235457_6e8619_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 39,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "023f92fcbd12ce30e82e11537a3a5924614a69a4cee035c3a2a6929bc375ba69"
+        },
+        "random10_04": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.559046110156046,
+            117.82008183556819,
+            210.5675878653489,
+            344.42576000351323
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              191851323923.1383,
+              497405670386.9359,
+              343390487778.3783,
+              168185419133.93622,
+              87524122775.96365
+            ],
+            "bin_rmse": [
+              37.559046110156046,
+              117.82008183556819,
+              210.5675878653489,
+              305.57217439964097,
+              496.9949255133763
+            ],
+            "overall_rmse": 84.19827899795513,
+            "saved_overall_rmse": 84.198
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_04/ssl4eo/20261223_042802_a78cfe_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 26,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "d302ffb74e3ef8ec36673a21462e6d0cec9413538b17ddaef4eb8a38269607ae"
+        },
+        "random10_05": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.852978380105256,
+            117.0482672768208,
+            207.73557495763444,
+            340.56040624694333
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              194865881347.37335,
+              490910215761.16876,
+              334215793676.60126,
+              163730857559.58936,
+              86271436531.53772
+            ],
+            "bin_rmse": [
+              37.852978380105256,
+              117.0482672768208,
+              207.73557495763444,
+              301.4983237273587,
+              493.42549555426854
+            ],
+            "overall_rmse": 83.59609023624911,
+            "saved_overall_rmse": 83.596
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_05/ssl4eo/20261223_084658_6274e1_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 44,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "e1bb83371c400b1f3b69fe3d1656ff595777964a497678d9b91e54cf855a56bc"
+        },
+        "random10_06": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.024068335410796,
+            115.5741204067426,
+            206.62978305113708,
+            340.09094191254746
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              186424922133.19534,
+              478622692427.2599,
+              330667152697.2876,
+              163086271057.61285,
+              86227239118.45277
+            ],
+            "bin_rmse": [
+              37.024068335410796,
+              115.5741204067426,
+              206.62978305113708,
+              300.9042591614122,
+              493.2990868310706
+            ],
+            "overall_rmse": 82.7703339782866,
+            "saved_overall_rmse": 82.77
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_06/ssl4eo/20261223_132118_b78685_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 29,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "963d076b94e5fbc5b2db814c2c647142325242fea185153afc820601810495c6"
+        }
+      },
+      "three_month": {
+        "random10": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            27.21396965606104,
+            74.80686481523186,
+            147.31432128546678,
+            278.2186174997321
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              100720873859.63205,
+              200518754847.25613,
+              168071917449.97845,
+              98039185979.6742,
+              68811524343.71535
+            ],
+            "bin_rmse": [
+              27.21396965606104,
+              74.80686481523186,
+              147.31432128546678,
+              233.30254801125426,
+              440.6752508937327
+            ],
+            "overall_rmse": 59.165569517721906,
+            "saved_overall_rmse": 59.166
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/teachers/random10/ssl4eo/20261210_144003_0b7296_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 49,
+          "training_chips": 653,
+          "normalization": "subset three-month training imagery"
+        },
+        "random10_02": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            26.703727061964752,
+            70.55414140135085,
+            141.49889580702066,
+            272.10975145600503
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              96979391223.3253,
+              178368070384.0437,
+              155064119710.6824,
+              92569230544.63902,
+              67034814759.72174
+            ],
+            "bin_rmse": [
+              26.703727061964752,
+              70.55414140135085,
+              141.49889580702066,
+              226.7007518902696,
+              434.94894115662396
+            ],
+            "overall_rmse": 56.979266859629334,
+            "saved_overall_rmse": 56.979
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_02/ssl4eo/20261222_211048_1f0677_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 40,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "1ce333f9479c5eb1285de4cbff19fe2d853efc24e8da7033a9a671e5ecfe5d46"
+        },
+        "random10_03": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            25.86978917916081,
+            69.571242427393,
+            140.54023845733013,
+            271.38578497883157
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              91016781004.9806,
+              173432949571.80197,
+              152970113355.16388,
+              91762869969.83691,
+              66993030303.47289
+            ],
+            "bin_rmse": [
+              25.86978917916081,
+              69.571242427393,
+              140.54023845733013,
+              225.71120933810036,
+              434.8133628154101
+            ],
+            "overall_rmse": 56.307025487745875,
+            "saved_overall_rmse": 56.307
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_03/ssl4eo/20261223_012420_85e34c_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 44,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "023f92fcbd12ce30e82e11537a3a5924614a69a4cee035c3a2a6929bc375ba69"
+        },
+        "random10_04": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            26.713262939318103,
+            75.1478432082734,
+            148.7878242544597,
+            279.5028746446352
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              97048666100.05406,
+              202350896536.9182,
+              171450992097.1712,
+              99418492560.3577,
+              68976138692.76772
+            ],
+            "bin_rmse": [
+              26.713262939318103,
+              75.1478432082734,
+              148.7878242544597,
+              234.93797469553607,
+              441.20203865021
+            ],
+            "overall_rmse": 59.30875847952892,
+            "saved_overall_rmse": 59.309
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_04/ssl4eo/20261223_054337_8d316e_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 50,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "d302ffb74e3ef8ec36673a21462e6d0cec9413538b17ddaef4eb8a38269607ae"
+        },
+        "random10_05": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            26.75939334145838,
+            72.36323576436254,
+            143.66313753429895,
+            274.18353069675106
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              97384136874.80472,
+              187632492818.48392,
+              159843842233.55252,
+              94326928451.08951,
+              67719107893.285934
+            ],
+            "bin_rmse": [
+              26.75939334145838,
+              72.36323576436254,
+              143.66313753429895,
+              228.84291968052557,
+              437.1632895286637
+            ],
+            "overall_rmse": 57.789108835704056,
+            "saved_overall_rmse": 57.789
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_05/ssl4eo/20261223_101716_e32255_ssl4eo_mae_optical_vitl_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 41,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "e1bb83371c400b1f3b69fe3d1656ff595777964a497678d9b91e54cf855a56bc"
+        }
+      }
+    },
+    "dofa": {
+      "one_month": {
+        "random10": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.37107646214198,
+            115.60694079122037,
+            205.76510425704217,
+            338.524171143133
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              189935834034.2022,
+              478894566635.21,
+              327905473064.78455,
+              161302145796.32956,
+              85719522393.99646
+            ],
+            "bin_rmse": [
+              37.37107646214198,
+              115.60694079122037,
+              205.76510425704217,
+              299.25382216113456,
+              491.8446394438303
+            ],
+            "overall_rmse": 82.72808351062795,
+            "saved_overall_rmse": 82.728
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_random10_teachers_01/dofa/20261209_165857_47b42b_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 30,
+          "training_chips": 653,
+          "normalization": "subset training imagery"
+        },
+        "random10_02": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            38.11226085577341,
+            117.18526263711313,
+            207.47130566171845,
+            340.42143386515505
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              197544579432.99988,
+              492060028230.1003,
+              333365994187.1837,
+              163414488991.80627,
+              86383810009.12274
+            ],
+            "bin_rmse": [
+              38.11226085577341,
+              117.18526263711313,
+              207.47130566171845,
+              301.2068981661575,
+              493.74674843248357
+            ],
+            "overall_rmse": 83.68736185483667,
+            "saved_overall_rmse": 83.687
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_02/dofa/20261222_202533_2714a7_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 38,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "1ce333f9479c5eb1285de4cbff19fe2d853efc24e8da7033a9a671e5ecfe5d46"
+        },
+        "random10_03": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.19276990373865,
+            115.15807195323457,
+            204.79689010413597,
+            337.4860838536296
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              188127697118.04486,
+              475182963676.27496,
+              324826858020.1106,
+              160018951869.9682,
+              85490051031.90881
+            ],
+            "bin_rmse": [
+              37.19276990373865,
+              115.15807195323457,
+              204.79689010413597,
+              298.0611305188589,
+              491.1858636367648
+            ],
+            "overall_rmse": 82.39113188040146,
+            "saved_overall_rmse": 82.391
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_03/dofa/20261223_003714_a283fe_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 39,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "023f92fcbd12ce30e82e11537a3a5924614a69a4cee035c3a2a6929bc375ba69"
+        },
+        "random10_04": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.62576918258457,
+            116.52480990765525,
+            206.89321124244495,
+            339.6072904492317
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              192533571286.63766,
+              486529186112.8062,
+              331510812059.39575,
+              162516766222.10474,
+              86088138762.11327
+            ],
+            "bin_rmse": [
+              37.62576918258457,
+              116.52480990765525,
+              206.89321124244495,
+              300.37841386439675,
+              492.9010352687504
+            ],
+            "overall_rmse": 83.23936247596251,
+            "saved_overall_rmse": 83.239
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_04/dofa/20261223_045905_772e9d_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 37,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "d302ffb74e3ef8ec36673a21462e6d0cec9413538b17ddaef4eb8a38269607ae"
+        },
+        "random10_05": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.73329978180391,
+            116.11349447082925,
+            206.00429924909898,
+            338.6690886609566
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              193635626321.06784,
+              483100495293.22986,
+              328668274273.1666,
+              161402710140.44247,
+              85830496441.05052
+            ],
+            "bin_rmse": [
+              37.73329978180391,
+              116.11349447082925,
+              206.00429924909898,
+              299.347093007193,
+              492.16291195839045
+            ],
+            "overall_rmse": 83.02288525652372,
+            "saved_overall_rmse": 83.023
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_05/dofa/20261223_092945_34923f_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 44,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "e1bb83371c400b1f3b69fe3d1656ff595777964a497678d9b91e54cf855a56bc"
+        },
+        "random10_06": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            37.563822278122615,
+            117.10194486196973,
+            208.24779329936422,
+            341.1481717107664
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              191900120285.3344,
+              491360575560.4443,
+              335865992637.4072,
+              164414980854.77148,
+              86451004459.35658
+            ],
+            "bin_rmse": [
+              37.563822278122615,
+              117.10194486196973,
+              208.24779329936422,
+              302.12754848222903,
+              493.9387438541527
+            ],
+            "overall_rmse": 83.59604050360787,
+            "saved_overall_rmse": 83.596
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/one_month/random10_06/dofa/20261223_135453_3ccafd_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 30,
+          "training_chips": 653,
+          "training_observations": 653,
+          "training_months": [
+            6
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "963d076b94e5fbc5b2db814c2c647142325242fea185153afc820601810495c6"
+        }
+      },
+      "three_month": {
+        "random10": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            27.449340646934647,
+            78.17824798000204,
+            153.0851830242906,
+            283.98919796774425
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              102470658324.8323,
+              218999921217.31088,
+              181497869674.76874,
+              103466243580.25029,
+              70377604178.77573
+            ],
+            "bin_rmse": [
+              27.449340646934647,
+              78.17824798000204,
+              153.0851830242906,
+              239.67292419171605,
+              445.661697646348
+            ],
+            "overall_rmse": 61.026606419782325,
+            "saved_overall_rmse": 61.027
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/teachers/random10/dofa/20261210_160821_332031_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 29,
+          "training_chips": 653,
+          "normalization": "subset three-month training imagery"
+        },
+        "random10_02": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            27.037266443771124,
+            70.49730736751833,
+            140.99528867721557,
+            271.9757663994326
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              99417137507.32701,
+              178080821649.2427,
+              153962309993.8891,
+              92227864528.41971,
+              67219043502.343925
+            ],
+            "bin_rmse": [
+              27.037266443771124,
+              70.49730736751833,
+              140.99528867721557,
+              226.2823655134266,
+              435.5462063080632
+            ],
+            "overall_rmse": 57.022300229379944,
+            "saved_overall_rmse": 57.022
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_02/dofa/20261222_223910_4ec8c1_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 29,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "1ce333f9479c5eb1285de4cbff19fe2d853efc24e8da7033a9a671e5ecfe5d46"
+        },
+        "random10_03": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            25.684711363201743,
+            70.18206156302278,
+            139.8272795657918,
+            269.6648765617029
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              89719133779.96532,
+              176491719486.8053,
+              151422019085.83038,
+              90081548700.62479,
+              66667333077.72337
+            ],
+            "bin_rmse": [
+              25.684711363201743,
+              70.18206156302278,
+              139.8272795657918,
+              223.63385780023836,
+              433.75511803227283
+            ],
+            "overall_rmse": 56.219297916426996,
+            "saved_overall_rmse": 56.219
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_03/dofa/20261223_025207_59c006_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 44,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "023f92fcbd12ce30e82e11537a3a5924614a69a4cee035c3a2a6929bc375ba69"
+        },
+        "random10_04": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            26.33844478331386,
+            72.57275894027238,
+            142.75175282625958,
+            272.3032126965634
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              94344361040.43024,
+              188720621895.40906,
+              157822208171.15067,
+              92496513606.22517,
+              67334559011.79829
+            ],
+            "bin_rmse": [
+              26.33844478331386,
+              72.57275894027238,
+              142.75175282625958,
+              226.61169301402566,
+              435.9202873904721
+            ],
+            "overall_rmse": 57.49373434298914,
+            "saved_overall_rmse": 57.494
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_04/dofa/20261223_071125_10308f_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 50,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "d302ffb74e3ef8ec36673a21462e6d0cec9413538b17ddaef4eb8a38269607ae"
+        },
+        "random10_05": {
+          "counts": [
+            135998993,
+            35832086,
+            7744711,
+            2155538
+          ],
+          "bin_rmse": [
+            27.238560816310482,
+            76.81010286550004,
+            148.67827270828278,
+            278.4804155965281
+          ],
+          "raw_five_bin_statistics": {
+            "counts": [
+              135998993,
+              35832086,
+              7744711,
+              1801195,
+              354343
+            ],
+            "squared_error_sums": [
+              100902983433.99318,
+              211401850822.04565,
+              171198608455.2747,
+              98125722003.4356,
+              69039142350.09723
+            ],
+            "bin_rmse": [
+              27.238560816310482,
+              76.81010286550004,
+              148.67827270828278,
+              233.4054896133319,
+              441.40349235486286
+            ],
+            "overall_rmse": 59.83632696731328,
+            "saved_overall_rmse": 59.836
+          },
+          "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_other_teachers_folds_01/teachers/three_month/random10_05/dofa/20261223_114524_772432_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+          "checkpoint_epoch": 41,
+          "training_chips": 653,
+          "training_observations": 1959,
+          "training_months": [
+            6,
+            7,
+            8
+          ],
+          "normalization": "subset training imagery",
+          "seed": 234,
+          "source_manifest_sha256": "e1bb83371c400b1f3b69fe3d1656ff595777964a497678d9b91e54cf855a56bc"
+        }
+      }
+    }
+  }
+}
