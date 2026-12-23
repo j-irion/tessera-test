@@ -545,6 +545,50 @@ TerraMind & 43.59 & 48.49 & 54.08 \\
 	\item Three-month training reduced overall RMSE in all ten paired folds, but increased RMSE in the lowest biomass bin on average. The additional observations and updates prevent attributing the difference to season alone.
 \end{itemize}
 
+\begin{table}[H]
+	\centering
+	\caption{Individual TerraMind 10\% folds: March training and March test pixel RMSE (Mg/ha), overall and by reference-biomass bin.}
+	\small
+	\begin{tabular}{@{}lrrrrr@{}}
+		\toprule
+		Training subset & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		\texttt{random10}     & 48.49 & 26.13 & 55.27 & 113.62 & 240.80 \\
+		\texttt{random10\_02} & 47.11 & 27.20 & 52.11 & 106.78 & 233.01 \\
+		\texttt{random10\_03} & 48.61 & 26.29 & 55.17 & 114.09 & 241.42 \\
+		\texttt{random10\_04} & 47.41 & 26.17 & 53.41 & 109.64 & 236.00 \\
+		\texttt{random10\_05} & 47.99 & 26.39 & 53.96 & 111.61 & 238.92 \\
+		\texttt{random10\_06} & 47.65 & 29.45 & 51.73 & 103.91 & 231.10 \\
+		\texttt{random10\_07} & 47.78 & 30.89 & 50.82 & 101.62 & 228.63 \\
+		\texttt{random10\_08} & 48.43 & 26.62 & 54.51 & 112.90 & 240.57 \\
+		\texttt{random10\_09} & 47.42 & 27.78 & 51.66 & 107.69 & 234.21 \\
+		\texttt{random10\_10} & 47.80 & 25.97 & 53.97 & 111.32 & 239.08 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Individual TerraMind 10\% folds: March--May training and the same March test chips. Values are test pixel RMSE (Mg/ha) by reference-biomass bin; subset names identify the same training chips as in the March-only table.}
+	\small
+	\begin{tabular}{@{}lrrrrr@{}}
+		\toprule
+		Training subset & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		\texttt{random10}     & 45.12 & 28.95 & 47.50 & 95.90 & 219.58 \\
+		\texttt{random10\_02} & 45.31 & 29.42 & 47.27 & 95.74 & 219.89 \\
+		\texttt{random10\_03} & 45.07 & 28.80 & 47.46 & 95.86 & 220.04 \\
+		\texttt{random10\_04} & 45.51 & 29.17 & 47.58 & 97.46 & 221.81 \\
+		\texttt{random10\_05} & 45.17 & 29.04 & 47.58 & 95.84 & 219.52 \\
+		\texttt{random10\_06} & 45.24 & 29.09 & 47.04 & 96.47 & 221.22 \\
+		\texttt{random10\_07} & 45.08 & 28.75 & 47.12 & 96.58 & 220.87 \\
+		\texttt{random10\_08} & 45.32 & 29.11 & 47.67 & 96.25 & 220.45 \\
+		\texttt{random10\_09} & 45.08 & 28.97 & 47.21 & 96.04 & 219.52 \\
+		\texttt{random10\_10} & 45.11 & 29.07 & 47.31 & 95.55 & 219.70 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
 \subsection*{Student and random-subset results}
 \begin{itemize}
 \item Randomly initialized MobileNet-v3-Large 0.75 with a spatial decoder; 50 epochs, batch size 8 and AdamW. Supervised training uses reference maps; teacher-only KD uses the full-data regularized teacher's biomass predictions. Both use pixel-wise MSE.
