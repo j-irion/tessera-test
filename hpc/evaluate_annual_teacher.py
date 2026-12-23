@@ -19,12 +19,13 @@ REFERENCE = ROOT / "results/biomassters_year_seasons_eval_01/results.json"
 
 
 def main():
-    parser = argparse.ArgumentParser(); parser.add_argument("model", choices=("ssl4eo", "dofa")); args = parser.parse_args()
-    output = RUN / "evaluation" / f"{args.model}.json"
+    parser = argparse.ArgumentParser(); parser.add_argument("model", choices=("ssl4eo", "dofa"))
+    parser.add_argument("--run-root", type=Path, default=RUN); args = parser.parse_args()
+    output = args.run_root / "evaluation" / f"{args.model}.json"
     if output.exists(): raise FileExistsError(f"Refusing to overwrite {output}")
     if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < 10 * 1024**3:
         raise RuntimeError("CUDA unavailable or insufficient free GPU memory")
-    run = RUN / args.model / args.model
+    run = args.run_root / args.model / args.model
     checkpoints = list(run.rglob("checkpoint__best.pth"))
     if len(checkpoints) != 1: raise ValueError(f"Expected one best checkpoint: {run}")
     enc_name, _, _, bands = SPECS[args.model]

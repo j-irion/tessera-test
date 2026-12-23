@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--year", action="store_true", help="Check available annual single-month observations")
     parser.add_argument("--data", type=Path, default=Path.home() / "tessera-test/data/biomassters_paper_01")
     parser.add_argument("--batch-size", type=int, help="Override the paper batch size for a smoke test")
+    parser.add_argument("--max-gpu-gib", type=float, help="Fail if peak allocated GPU memory exceeds this limit")
     args = parser.parse_args()
     encoder_name, batch, lr, bands = SPECS[args.model]
     if args.batch_size is not None:
@@ -76,8 +77,11 @@ def main():
     if not gradients or not all(torch.isfinite(grad).all() for grad in gradients):
         raise ValueError("Encoder has missing or non-finite gradients")
     optimizer.step()
+    peak = torch.cuda.max_memory_allocated() / 1024**3
+    if args.max_gpu_gib is not None and (args.max_gpu_gib <= 0 or peak > args.max_gpu_gib):
+        raise RuntimeError(f"GPU peak {peak:.2f} GiB exceeds limit {args.max_gpu_gib} GiB")
     print(f"{args.model}: {'real' if args.real else 'synthetic'} full FP32 fine-tuning step passed, batch={batch}, "
-          f"loss={loss.item():.4f}, peak={torch.cuda.max_memory_allocated() / 1024**3:.2f} GiB", flush=True)
+          f"loss={loss.item():.4f}, peak={peak:.2f} GiB", flush=True)
 
 
 if __name__ == "__main__":

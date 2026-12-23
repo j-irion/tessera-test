@@ -14,6 +14,7 @@ class AnnualTeacherLauncherTest(unittest.TestCase):
             home = Path(tmp); p = home / "pangaea-bench"; d = home / "tessera-test/data/biomassters_year_seasons_01/teacher"
             (p / ".venv/bin").mkdir(parents=True); (p / "pretrained_models").mkdir(); (p / "pretrained_models" / weight).touch()
             (home / "tessera-test/data/runs/biomassters_year_teachers_hpc_01").mkdir(parents=True)
+            (home / "tessera-test/data/runs/biomassters_year_teachers_hpc_batch8_01").mkdir(parents=True)
             (home / "tessera-test/data/runs/biomassters_year_seasons_01").mkdir(parents=True)
             d.mkdir(parents=True); (d / "ready.json").write_text("{}")
             for split in ("train", "val", "test"): (d / f"{split}_Data_list.csv").write_text("chip_id\nexample\n")
@@ -32,10 +33,18 @@ class AnnualTeacherLauncherTest(unittest.TestCase):
             self.assertEqual(result.stdout.count("=== Fine-tuning "), 1)
             self.assertIn(f"SMOKE -u {home}/tessera-test/smoke_biomassters_teachers.py {expected} --real", result.stdout)
             self.assertIn("--year", result.stdout)
+            if "--year-batch8" in argument:
+                self.assertIn("ARG:batch_size=8", result.stdout)
+                self.assertIn("--batch-size 8", result.stdout)
+                self.assertIn("ARG:optimizer.lr=1e-5", result.stdout)
 
     def test_selects_annual_ssl4eo_and_dofa_without_requiring_other_weights(self):
         self.run_model(["--year-model", "ssl4eo"], "B13_vitl16_mae_ep99.pth", "ssl4eo")
         self.run_model(["--year-model", "dofa"], "DOFA_ViT_large_e100.pth", "dofa", activate=False)
+
+    def test_annual_batch8_uses_requested_teacher_and_learning_rate(self):
+        self.run_model(["--year-batch8", "ssl4eo"], "B13_vitl16_mae_ep99.pth", "ssl4eo")
+        self.run_model(["--year-batch8", "dofa"], "DOFA_ViT_large_e100.pth", "dofa")
 
     def test_original_annual_terramind_mode_is_preserved(self):
         self.run_model(["--year"], "TerraMind_v1_large.pt", "terramind")

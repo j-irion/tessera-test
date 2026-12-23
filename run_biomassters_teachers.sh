@@ -10,6 +10,7 @@ REGULARIZED=0
 THREE_MONTH=0
 YEAR=0
 YEAR_MODEL=""
+YEAR_BATCH8=0
 TERRAMIND_ONLY=0
 OTHER_FOLDS=0
 if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
@@ -45,17 +46,22 @@ elif [[ $# -eq 1 && "$1" == "--year" ]]; then
   YEAR=1
   DATA="$HOME/tessera-test/data/biomassters_year_seasons_01/teacher"
   RUNS="$HOME/tessera-test/data/runs/biomassters_year_seasons_01/teacher"
-elif [[ $# -eq 2 && "$1" == "--year-model" && ( "$2" == "ssl4eo" || "$2" == "dofa" ) ]]; then
+elif [[ $# -eq 2 && ( "$1" == "--year-model" || "$1" == "--year-batch8" ) && ( "$2" == "ssl4eo" || "$2" == "dofa" ) ]]; then
   REGULARIZED=1
   YEAR=1
   YEAR_MODEL=$2
   DATA="$HOME/tessera-test/data/biomassters_year_seasons_01/teacher"
   RUNS="$HOME/tessera-test/data/runs/biomassters_year_teachers_hpc_01/$2"
+  if [[ "$1" == "--year-batch8" ]]; then
+    YEAR_BATCH8=1
+    DATA="${BIO_YEAR_DATA:-$DATA}"
+    RUNS="$HOME/tessera-test/data/runs/biomassters_year_teachers_hpc_batch8_01/$2"
+  fi
 elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-model ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-model|--year-batch8 ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
@@ -99,6 +105,7 @@ smoke_extra=()
 models=(ssl4eo dofa terramind)
 if [[ "$THREE_MONTH" == 1 ]]; then smoke_extra+=(--three-month); fi
 if [[ "$YEAR" == 1 ]]; then smoke_extra+=(--year); fi
+if [[ "$YEAR_BATCH8" == 1 ]]; then smoke_extra+=(--batch-size 8); fi
 if [[ "$YEAR" == 1 || "$TERRAMIND_ONLY" == 1 ]]; then models=(terramind); fi
 if [[ -n "$YEAR_MODEL" ]]; then models=("$YEAR_MODEL"); fi
 if [[ "$OTHER_FOLDS" == 1 ]]; then models=(ssl4eo dofa); fi
@@ -146,11 +153,13 @@ run_teacher() {
     "work_dir=$output" 2>&1 | tee "$output/launcher.log"
 }
 
+batch=4
+if [[ "$YEAR_BATCH8" == 1 ]]; then batch=8; fi
 if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ) || "$YEAR_MODEL" == "ssl4eo" ]]; then
-  run_teacher ssl4eo ssl4eo_mae_optical_vitl 4 1e-5 1 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B9,B10,B11,B12]}'
+  run_teacher ssl4eo ssl4eo_mae_optical_vitl "$batch" 1e-5 1 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B9,B10,B11,B12]}'
 fi
 if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ) || "$YEAR_MODEL" == "dofa" ]]; then
-  run_teacher dofa dofa_large 4 1e-5 1 '{optical:[B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12]}'
+  run_teacher dofa dofa_large "$batch" 1e-5 1 '{optical:[B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12]}'
 fi
 if [[ -z "$YEAR_MODEL" && "$OTHER_FOLDS" != 1 ]]; then
   run_teacher terramind terramind_large 8 1e-4 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
