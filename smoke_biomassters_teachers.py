@@ -24,8 +24,12 @@ def main():
     parser.add_argument("--three-month", action="store_true", help="Check three separate training observations per chip")
     parser.add_argument("--year", action="store_true", help="Check available annual single-month observations")
     parser.add_argument("--data", type=Path, default=Path.home() / "tessera-test/data/biomassters_paper_01")
+    parser.add_argument("--batch-size", type=int, help="Override the paper batch size for a smoke test")
     args = parser.parse_args()
     encoder_name, batch, lr, bands = SPECS[args.model]
+    if args.batch_size is not None:
+        if args.batch_size < 1: parser.error("--batch-size must be positive")
+        batch = args.batch_size
     root = Path.home() / "pangaea-bench"
     cfg = OmegaConf.load(root / "configs/encoder" / (encoder_name + ".yaml"))
     cfg.input_bands = {"optical": bands}
