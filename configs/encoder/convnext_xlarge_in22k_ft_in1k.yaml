@@ -1,0 +1,7 @@
+_target_: biomassters_cnn_encoder.TimmCNNEncoder
+model_name: convnext_xlarge.fb_in22k_ft_in1k
+input_size: 256
+input_bands:
+  optical: [B4, B3, B2]
+output_layers: [0, 1, 2, 3]
+encoder_weights: ${oc.env:HOME}/tessera-test/data/pretrained_cnn_01/convnext_xlarge.safetensors

@@ -23,12 +23,12 @@ def read_test_rmse(log):
     return float(matches[-1])
 
 
-def evaluate(model, test, cfg, bands, expected, teacher, reference_counts, name):
+def evaluate(model, test, cfg, bands, expected, teacher, reference_counts, name, input_size=224):
     model = model.cuda().eval()
     counts = torch.zeros(5, device="cuda", dtype=torch.int64)
     errors = torch.zeros(5, device="cuda", dtype=torch.float64)
     batch_size = 4 if teacher else 8
-    data = loader(View(test, preprocessor(cfg, bands), list(range(len(test)))), batch_size)
+    data = loader(View(test, preprocessor(cfg, bands, input_size), list(range(len(test)))), batch_size)
     with torch.inference_mode():
         for i, (image, target, _) in enumerate(data, 1):
             image = image.cuda(non_blocking=True); target = target.cuda(non_blocking=True)

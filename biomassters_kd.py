@@ -16,7 +16,7 @@ from hydra.utils import instantiate
 from omegaconf import OmegaConf
 from torch.utils.data import DataLoader, Dataset
 
-from smoke_biomassters_teachers import SPECS
+from smoke_biomassters_teachers import SPECS, encoder_config_path
 
 ROOT = Path.home() / "tessera-test/data"
 DATA = ROOT / "biomassters_paper_01"
@@ -49,9 +49,9 @@ def configurations():
     return cfg
 
 
-def preprocessor(cfg, bands):
+def preprocessor(cfg, bands, input_size=224):
     p = OmegaConf.load(PANGAEA / "configs/preprocessing/cls_resize.yaml")
-    encoder_cfg = OmegaConf.create({"input_size": 224, "input_bands": {"optical": list(bands)}})
+    encoder_cfg = OmegaConf.create({"input_size": input_size, "input_bands": {"optical": list(bands)}})
     return instantiate(p.val, dataset_cfg=cfg, encoder_cfg=encoder_cfg, _recursive_=False)
 
 
@@ -162,14 +162,14 @@ def cache_teacher(name, cfg, three_month=False, annual=False):
     if path.exists() or temporary.exists() or marker.exists():
         raise FileExistsError(f"Refusing to overwrite cache for {name}")
     encoder_name, _, _, bands = SPECS[name]
-    enc_cfg = OmegaConf.load(PANGAEA / "configs/encoder" / (encoder_name + ".yaml")); enc_cfg.input_bands = {"optical": bands}
+    enc_cfg = OmegaConf.load(encoder_config_path(encoder_name)); enc_cfg.input_bands = {"optical": bands}
     encoder = instantiate(enc_cfg)
     dec_cfg = OmegaConf.load(PANGAEA / "configs/decoder/reg_upernet.yaml")
     model = instantiate(dec_cfg, encoder=encoder, finetune=True)
     checkpoint = torch.load(paths[0], map_location="cpu", weights_only=False, mmap=True)
     model.load_state_dict(checkpoint["model"], strict=True); epoch = int(checkpoint["epoch"]); del checkpoint
     model = model.cuda().eval()
-    view = View(raw, preprocessor(cfg, bands), list(range(len(raw))))
+    view = View(raw, preprocessor(cfg, bands, int(enc_cfg.input_size)), list(range(len(raw))))
     data = loader(view, 4)
     cache = np.lib.format.open_memmap(temporary, mode="w+", dtype=np.float32, shape=(len(raw), 256, 256))
     with torch.inference_mode():

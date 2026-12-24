@@ -13,6 +13,7 @@ YEAR_MODEL=""
 YEAR_BATCH8=0
 TERRAMIND_ONLY=0
 OTHER_FOLDS=0
+CNN_MODEL=""
 if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
   REGULARIZED=1
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_regularized_01"
@@ -29,6 +30,12 @@ elif [[ $# -eq 2 && "$1" == "--three-month" && ( "$2" == "full" || "$2" == "rand
   THREE_MONTH=1
   DATA="$HOME/tessera-test/data/biomassters_3month_01/$2"
   RUNS="$HOME/tessera-test/data/runs/biomassters_3month_01/teachers/$2"
+elif [[ $# -eq 3 && "$1" == "--spring-cnn" && ( "$2" == "convnext_xl" || "$2" == "resnet50" ) && ( "$3" == "full" || "$3" == "random10" ) ]]; then
+  REGULARIZED=1
+  THREE_MONTH=1
+  CNN_MODEL=$2
+  DATA="$HOME/tessera-test/data/biomassters_3month_01/$3"
+  RUNS="$HOME/tessera-test/data/runs/biomassters_spring_cnn_01/teachers/$3/$2"
 elif [[ $# -eq 3 && "$1" == "--terramind-fold" && ( "$2" == "one_month" || "$2" == "three_month" ) && "$3" =~ ^random10_(0[2-9]|10)$ ]]; then
   REGULARIZED=1
   TERRAMIND_ONLY=1
@@ -61,7 +68,7 @@ elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-model|--year-batch8 ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --spring-cnn convnext_xl|resnet50 full|random10 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-model|--year-batch8 ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
@@ -79,8 +86,13 @@ case "$YEAR_MODEL" in
      if [[ "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ]]; then weights+=(pretrained_models/B13_vitl16_mae_ep99.pth pretrained_models/DOFA_ViT_large_e100.pth); fi ;;
 esac
 if [[ "$OTHER_FOLDS" == 1 ]]; then weights=(pretrained_models/B13_vitl16_mae_ep99.pth pretrained_models/DOFA_ViT_large_e100.pth); fi
+case "$CNN_MODEL" in
+  convnext_xl) weights=("$HOME/tessera-test/data/pretrained_cnn_01/convnext_xlarge.safetensors") ;;
+  resnet50) weights=("$HOME/tessera-test/data/pretrained_cnn_01/resnet50_a1.safetensors") ;;
+esac
 for file in "${weights[@]}"; do
-  [[ -f "$PANGAEA/$file" ]] || { echo "Missing pretrained weights: $PANGAEA/$file" >&2; exit 1; }
+  [[ "$file" == /* ]] || file="$PANGAEA/$file"
+  [[ -f "$file" ]] || { echo "Missing pretrained weights: $file" >&2; exit 1; }
 done
 for split in train val test; do
   [[ -s "$DATA/${split}_Data_list.csv" ]] || { echo "Missing $split split" >&2; exit 1; }
@@ -109,6 +121,7 @@ if [[ "$YEAR_BATCH8" == 1 ]]; then smoke_extra+=(--batch-size 8); fi
 if [[ "$YEAR" == 1 || "$TERRAMIND_ONLY" == 1 ]]; then models=(terramind); fi
 if [[ -n "$YEAR_MODEL" ]]; then models=("$YEAR_MODEL"); fi
 if [[ "$OTHER_FOLDS" == 1 ]]; then models=(ssl4eo dofa); fi
+if [[ -n "$CNN_MODEL" ]]; then models=("$CNN_MODEL"); fi
 for model in "${models[@]}"; do
   echo "=== Real-data GPU smoke test: $model ==="
   python -u "$HOME/tessera-test/smoke_biomassters_teachers.py" "$model" --real --data "$DATA" "${smoke_extra[@]}"
@@ -123,6 +136,7 @@ run_teacher() {
   local name=$1 encoder=$2 batch=$3 lr=$4 eval_interval=$5 bands=$6
   local output="$RUNS/$name"
   local -a extra=()
+  if [[ -n "$CNN_MODEL" ]]; then extra+=("hydra.searchpath=[file://$HOME/tessera-test/configs]"); fi
   if [[ "$THREE_MONTH" == 1 ]]; then
     extra+=(dataset._target_=biomassters_three_month.ThreeMonthBioMassters)
   elif [[ "$YEAR" == 1 ]]; then
@@ -155,12 +169,16 @@ run_teacher() {
 
 batch=4
 if [[ "$YEAR_BATCH8" == 1 ]]; then batch=8; fi
-if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ) || "$YEAR_MODEL" == "ssl4eo" ]]; then
+if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 && -z "$CNN_MODEL" ) || "$YEAR_MODEL" == "ssl4eo" ]]; then
   run_teacher ssl4eo ssl4eo_mae_optical_vitl "$batch" 1e-5 1 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B9,B10,B11,B12]}'
 fi
-if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 ) || "$YEAR_MODEL" == "dofa" ]]; then
+if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 && -z "$CNN_MODEL" ) || "$YEAR_MODEL" == "dofa" ]]; then
   run_teacher dofa dofa_large "$batch" 1e-5 1 '{optical:[B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12]}'
 fi
-if [[ -z "$YEAR_MODEL" && "$OTHER_FOLDS" != 1 ]]; then
+if [[ -z "$YEAR_MODEL" && "$OTHER_FOLDS" != 1 && -z "$CNN_MODEL" ]]; then
   run_teacher terramind terramind_large 8 1e-4 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
 fi
+case "$CNN_MODEL" in
+  convnext_xl) run_teacher convnext_xl convnext_xlarge_in22k_ft_in1k 4 1e-5 1 '{optical:[B4,B3,B2]}' ;;
+  resnet50) run_teacher resnet50 resnet50_a1_in1k 4 1e-5 1 '{optical:[B4,B3,B2]}' ;;
+esac

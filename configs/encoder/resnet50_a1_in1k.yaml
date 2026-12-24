@@ -1,0 +1,7 @@
+_target_: biomassters_cnn_encoder.TimmCNNEncoder
+model_name: resnet50.a1_in1k
+input_size: 224
+input_bands:
+  optical: [B4, B3, B2]
+output_layers: [1, 2, 3, 4]
+encoder_weights: ${oc.env:HOME}/tessera-test/data/pretrained_cnn_01/resnet50_a1.safetensors

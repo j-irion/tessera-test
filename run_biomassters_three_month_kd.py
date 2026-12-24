@@ -20,7 +20,7 @@ def main():
     args = parser.parse_args()
     if not torch.cuda.is_available(): raise RuntimeError("CUDA unavailable")
     kd.RUN = Path(os.environ.get("BIOMASSTERS_KD_RUN", str(RUN)))
-    kd.TEACHERS = Path.home() / "tessera-test/data/runs/biomassters_3month_01/teachers/full"
+    kd.TEACHERS = Path(os.environ.get("BIOMASSTERS_KD_TEACHERS", str(Path.home() / "tessera-test/data/runs/biomassters_3month_01/teachers/full")))
     kd.fix_seed(kd.SEED)
     cfg = kd.configurations()
     cfg._target_ = "biomassters_three_month.ThreeMonthBioMassters"

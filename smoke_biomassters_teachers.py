@@ -14,7 +14,15 @@ SPECS = {
     "dofa": ("dofa_large", 4, 1e-5, ["B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12"]),
     "terramind": ("terramind_large", 8, 1e-4,
                   ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B10", "B11", "B12"]),
+    "convnext_xl": ("convnext_xlarge_in22k_ft_in1k", 4, 1e-5, ["B4", "B3", "B2"]),
+    "resnet50": ("resnet50_a1_in1k", 4, 1e-5, ["B4", "B3", "B2"]),
 }
+
+
+def encoder_config_path(name):
+    local = Path(__file__).resolve().parent / "configs/encoder" / (name + ".yaml")
+    if local.is_file(): return local
+    return Path.home() / "pangaea-bench/configs/encoder" / (name + ".yaml")
 
 
 def main():
@@ -32,7 +40,7 @@ def main():
         if args.batch_size < 1: parser.error("--batch-size must be positive")
         batch = args.batch_size
     root = Path.home() / "pangaea-bench"
-    cfg = OmegaConf.load(root / "configs/encoder" / (encoder_name + ".yaml"))
+    cfg = OmegaConf.load(encoder_config_path(encoder_name))
     cfg.input_bands = {"optical": bands}
     torch.manual_seed(234)
     encoder = instantiate(cfg)
@@ -64,7 +72,7 @@ def main():
         if set(images) != {"optical"} or not torch.isfinite(images["optical"]).all() or not torch.isfinite(labels).all():
             raise ValueError("Invalid real BioMassters preprocessing")
     else:
-        images = {"optical": torch.randn((batch, len(bands), 1, 224, 224), device="cuda")}
+        images = {"optical": torch.randn((batch, len(bands), 1, int(cfg.input_size), int(cfg.input_size)), device="cuda")}
         labels = torch.ones((batch, 256, 256), device="cuda")
     prediction = model(images, output_shape=(256, 256)).squeeze(1)
     if prediction.shape != labels.shape:
