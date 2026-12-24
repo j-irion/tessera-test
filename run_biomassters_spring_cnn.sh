@@ -36,6 +36,11 @@ for budget,expected in (('full',6531),('random10',653)):
 print('Matched the existing spring full/random10 manifests, seed and observation counts.',flush=True)
 PY
 bash "$ROOT/download_biomassters_cnn_weights.sh"
+for model in resnet50 convnext_xl; do
+  check_resources
+  echo "=== Real spring GPU smoke: $model ==="
+  python -u "$ROOT/smoke_biomassters_teachers.py" "$model" --real --three-month --data "$ROOT/data/biomassters_3month_01/full"
+done
 mkdir -p "$RUN/teachers/full" "$RUN/teachers/random10" "$RUN/students"
 cp -n "$OLD/full.json" "$OLD/random10.json" "$OLD/replication_plan.json" "$RUN/students/"
 for model in resnet50 convnext_xl; do
