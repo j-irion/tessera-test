@@ -62,7 +62,7 @@ elif [[ $# -eq 2 && ( "$1" == "--year-model" || "$1" == "--year-batch8" ) && ( "
   if [[ "$1" == "--year-batch8" ]]; then
     YEAR_BATCH8=1
     DATA="${BIO_YEAR_DATA:-$DATA}"
-    RUNS="$HOME/tessera-test/data/runs/biomassters_year_teachers_hpc_batch8_01/$2"
+    RUNS="${BIO_YEAR_BATCH8_ROOT:-$HOME/tessera-test/data/runs/biomassters_year_teachers_hpc_batch8_01}/$2"
   fi
 elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2

@@ -9,7 +9,7 @@ SCRIPT = Path(__file__).resolve().parent / "run_biomassters_teachers.sh"
 
 
 class AnnualTeacherLauncherTest(unittest.TestCase):
-    def run_model(self, argument, weight, expected, activate=True):
+    def run_model(self, argument, weight, expected, activate=True, custom_run_root=False):
         with tempfile.TemporaryDirectory() as tmp:
             home = Path(tmp); p = home / "pangaea-bench"; d = home / "tessera-test/data/biomassters_year_seasons_01/teacher"
             (p / ".venv/bin").mkdir(parents=True); (p / "pretrained_models").mkdir(); (p / "pretrained_models" / weight).touch()
@@ -27,6 +27,9 @@ class AnnualTeacherLauncherTest(unittest.TestCase):
             fake_torchrun.write_text('#!/usr/bin/env bash\nprintf "ARG:%s\\n" "$@"\n')
             fake_torchrun.chmod(0o755)
             env = dict(os.environ, HOME=str(home), PANGAEA_DIST_BACKEND="gloo")
+            if custom_run_root:
+                target = home / "tessera-test/data/runs/custom-annual"; target.mkdir()
+                env["BIO_YEAR_BATCH8_ROOT"] = str(target)
             result = subprocess.run(["bash", str(SCRIPT), *argument], env=env, text=True, capture_output=True, check=True)
             self.assertIn(f"=== Fine-tuning {expected}:", result.stdout)
             self.assertIn("ARG:dataset._target_=biomassters_year_seasons.AnnualBioMassters", result.stdout)
@@ -37,6 +40,7 @@ class AnnualTeacherLauncherTest(unittest.TestCase):
                 self.assertIn("ARG:batch_size=8", result.stdout)
                 self.assertIn("--batch-size 8", result.stdout)
                 self.assertIn("ARG:optimizer.lr=1e-5", result.stdout)
+                if custom_run_root: self.assertIn(f"ARG:work_dir={target}/{expected}/{expected}", result.stdout)
 
     def test_selects_annual_ssl4eo_and_dofa_without_requiring_other_weights(self):
         self.run_model(["--year-model", "ssl4eo"], "B13_vitl16_mae_ep99.pth", "ssl4eo")
@@ -44,7 +48,7 @@ class AnnualTeacherLauncherTest(unittest.TestCase):
 
     def test_annual_batch8_uses_requested_teacher_and_learning_rate(self):
         self.run_model(["--year-batch8", "ssl4eo"], "B13_vitl16_mae_ep99.pth", "ssl4eo")
-        self.run_model(["--year-batch8", "dofa"], "DOFA_ViT_large_e100.pth", "dofa")
+        self.run_model(["--year-batch8", "dofa"], "DOFA_ViT_large_e100.pth", "dofa", custom_run_root=True)
 
     def test_original_annual_terramind_mode_is_preserved(self):
         self.run_model(["--year"], "TerraMind_v1_large.pt", "terramind")
