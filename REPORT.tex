@@ -926,6 +926,49 @@ The median-based subset instead uses reference medians from the training split.
 	\end{tabular}
 \end{table}
 
+\subsection*{ImageNet-pretrained CNN teachers and student distillation}
+\begin{itemize}
+	\item ResNet-50 and ConvNeXt-XL were fine-tuned as dense biomass teachers on the full spring training set and the same single \texttt{random10} subset used above. Both use ImageNet-pretrained weights, an RGB encoder (B4, B3, B2), a UPerNet regression head, batch size 4, learning rate $10^{-5}$ and seed 234.
+	\item For each model, the full-data teacher supervises both a full-data and a \texttt{random10} student using teacher-only pixel MSE. All supervised and KD MobileNet students are randomly initialized, with no ImageNet weights, and use ten optical bands. Teacher normalization is subset-specific; students use full-training spring statistics.
+	\item The CNN teachers use RGB rather than the multispectral inputs of the other teachers; ConvNeXt-XL uses 256-pixel inputs, versus 224 for ResNet-50. Differences therefore cannot be attributed to architecture alone. Results use one seed and one 10\% subset.
+\end{itemize}
+
+\begin{table}[H]
+	\centering
+	\caption{Spring CNN teacher and student March test pixel RMSE (Mg/ha). Each KD student uses its model's full-data teacher, including for 10\% student training. The supervised baseline is the existing randomly initialized student.}
+	\small
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		Model & Teacher full & Teacher 10\% & KD student full & KD student 10\% \\
+		\midrule
+		ResNet-50   & 48.75 & 62.01 & 50.23 & 53.25 \\
+		ConvNeXt-XL & 43.55 & 58.02 & 48.18 & 52.00 \\
+		Supervised student, no KD & -- & -- & 47.71 & 52.14 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Spring CNN teachers and KD students: March test pixel RMSE (Mg/ha) by reference biomass. Student training budgets refer to student data; each student uses its full-data teacher.}
+	\small
+	\begin{tabular}{@{}lllrrrr@{}}
+		\toprule
+		Model & Method & Training & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		ResNet-50 & Teacher & Full & 31.61 & 48.52 & 107.12 & 238.67 \\
+		          & Teacher & 10\% & 28.47 & 77.56 & 156.42 & 291.76 \\
+		          & KD student & Full & 31.30 & 49.84 & 114.54 & 249.87 \\
+		          & KD student & 10\% & 33.48 & 53.49 & 122.57 & 258.48 \\
+		\midrule
+		ConvNeXt-XL & Teacher & Full & 28.13 & 45.47 & 91.37 & 213.54 \\
+		            & Teacher & 10\% & 27.01 & 72.41 & 144.26 & 275.39 \\
+		            & KD student & Full & 30.19 & 48.53 & 107.65 & 239.65 \\
+		            & KD student & 10\% & 33.43 & 53.22 & 115.93 & 249.11 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
 \begin{table}[H]
 	\centering
 	\caption{Three-month 50\% students: March test pixel RMSE (Mg/ha), mean $\pm$ sample standard deviation over two disjoint halves. The KD teachers use full training data.}
