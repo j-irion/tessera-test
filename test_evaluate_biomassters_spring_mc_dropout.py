@@ -16,7 +16,7 @@ class MCDropoutTest(unittest.TestCase):
         torch.manual_seed(234); samples = torch.stack([head(model, features, (8, 8)) for _ in range(30)])
         torch.testing.assert_close(mean, samples.mean(dim=0), rtol=1e-5, atol=1e-6)
         torch.testing.assert_close(std, samples.std(dim=0, unbiased=True), rtol=1e-5, atol=1e-6)
-        self.assertGreater(float(std.max()), 0.)
+        self.assertGreater(float(std.detach().max()), 0.)
         with self.assertRaises(ValueError): mc_head(model, features, (8, 8), passes=1)
 
     def test_all_pixel_error_correlation(self):
