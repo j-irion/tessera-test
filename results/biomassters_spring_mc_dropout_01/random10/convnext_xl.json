@@ -1,0 +1,60 @@
+{
+  "teacher": "convnext_xl",
+  "training_budget": "random10",
+  "seed": 234,
+  "test_observations": 2773,
+  "mc_passes": 30,
+  "dropout": "regression head Dropout2d(p=0.1) only",
+  "std_ddof": 1,
+  "batch_size": 4,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_spring_cnn_01/teachers/random10/convnext_xl/convnext_xl/20261225_084054_8d0e63_convnext_xlarge_in22k_ft_in1k_reg_upernet_biomassters/checkpoint__best.pth",
+  "checkpoint_epoch": 49,
+  "saved_deterministic_rmse": 58.01975857405692,
+  "overall": {
+    "pixels": 181731328,
+    "deterministic_rmse": 58.01975857405692,
+    "mc_mean_rmse": 58.02139130600907,
+    "mc_mean_mae": 34.452106791752804,
+    "mean_dropout_std": 0.6023259020793067,
+    "std_abs_error_pearson_r": 0.40483065216575526
+  },
+  "bins": [
+    {
+      "bin": "0--<100",
+      "pixels": 135998993,
+      "deterministic_rmse": 27.011586321132956,
+      "mc_mean_rmse": 27.011155622162292,
+      "mc_mean_mae": 17.589467245574877,
+      "mean_dropout_std": 0.34455045856884875,
+      "std_abs_error_pearson_r": 0.27658254386390024
+    },
+    {
+      "bin": "100--<200",
+      "pixels": 35832086,
+      "deterministic_rmse": 72.41046429447655,
+      "mc_mean_rmse": 72.41304875596622,
+      "mc_mean_mae": 63.40035518585495,
+      "mean_dropout_std": 1.2639848510946283,
+      "std_abs_error_pearson_r": -0.6497841352297586
+    },
+    {
+      "bin": "200--<300",
+      "pixels": 7744711,
+      "deterministic_rmse": 144.2608920474725,
+      "mc_mean_rmse": 144.26956205767416,
+      "mc_mean_mae": 136.99704669743448,
+      "mean_dropout_std": 1.7142824721463086,
+      "std_abs_error_pearson_r": -0.7453926427060327
+    },
+    {
+      "bin": "300+",
+      "pixels": 2155538,
+      "deterministic_rmse": 275.39244191207706,
+      "mc_mean_rmse": 275.39649366444183,
+      "mc_mean_mae": 248.71181713481946,
+      "mean_dropout_std": 1.8719848429302084,
+      "std_abs_error_pearson_r": -0.448294714410762
+    }
+  ],
+  "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."
+}

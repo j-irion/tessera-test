@@ -1,0 +1,60 @@
+{
+  "teacher": "terramind",
+  "training_budget": "random10",
+  "seed": 234,
+  "test_observations": 2773,
+  "mc_passes": 30,
+  "dropout": "regression head Dropout2d(p=0.1) only",
+  "std_ddof": 1,
+  "batch_size": 4,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/teachers/random10/terramind/20261210_172137_82dcb5_terramind_large_reg_upernet_biomassters/checkpoint__best.pth",
+  "checkpoint_epoch": 41,
+  "saved_deterministic_rmse": 45.11856448531729,
+  "overall": {
+    "pixels": 181731328,
+    "deterministic_rmse": 45.1185644853173,
+    "mc_mean_rmse": 45.118923707068724,
+    "mc_mean_mae": 26.40171348534448,
+    "mean_dropout_std": 1.1180847019862499,
+    "std_abs_error_pearson_r": 0.4247542187373388
+  },
+  "bins": [
+    {
+      "bin": "0--<100",
+      "pixels": 135998993,
+      "deterministic_rmse": 28.946189169902972,
+      "mc_mean_rmse": 28.946262517738596,
+      "mc_mean_mae": 18.147055680695658,
+      "mean_dropout_std": 0.7617599687558861,
+      "std_abs_error_pearson_r": 0.6456138501123062
+    },
+    {
+      "bin": "100--<200",
+      "pixels": 35832086,
+      "deterministic_rmse": 47.49578093806736,
+      "mc_mean_rmse": 47.49846965811022,
+      "mc_mean_mae": 37.105545162283875,
+      "mean_dropout_std": 1.9995572881364565,
+      "std_abs_error_pearson_r": -0.19878096406929335
+    },
+    {
+      "bin": "200--<300",
+      "pixels": 7744711,
+      "deterministic_rmse": 95.9023949498293,
+      "mc_mean_rmse": 95.90587315382986,
+      "mc_mean_mae": 79.95846079804815,
+      "mean_dropout_std": 2.7496917148740545,
+      "std_abs_error_pearson_r": -0.7636960969305435
+    },
+    {
+      "bin": "300+",
+      "pixels": 2155538,
+      "deterministic_rmse": 219.58482870782407,
+      "mc_mean_rmse": 219.57531548241832,
+      "mc_mean_mae": 176.85278499384808,
+      "mean_dropout_std": 3.0844052244530973,
+      "std_abs_error_pearson_r": -0.5541860712486636
+    }
+  ],
+  "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."
+}

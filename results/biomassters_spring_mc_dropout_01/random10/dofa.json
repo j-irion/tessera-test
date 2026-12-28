@@ -1,0 +1,60 @@
+{
+  "teacher": "dofa",
+  "training_budget": "random10",
+  "seed": 234,
+  "test_observations": 2773,
+  "mc_passes": 30,
+  "dropout": "regression head Dropout2d(p=0.1) only",
+  "std_ddof": 1,
+  "batch_size": 4,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/teachers/random10/dofa/20261210_160821_332031_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+  "checkpoint_epoch": 29,
+  "saved_deterministic_rmse": 61.026606419782325,
+  "overall": {
+    "pixels": 181731328,
+    "deterministic_rmse": 61.026606419782325,
+    "mc_mean_rmse": 61.02866874246751,
+    "mc_mean_mae": 36.88367709139553,
+    "mean_dropout_std": 0.6033284052557598,
+    "std_abs_error_pearson_r": 0.4480008893078427
+  },
+  "bins": [
+    {
+      "bin": "0--<100",
+      "pixels": 135998993,
+      "deterministic_rmse": 27.449340646934647,
+      "mc_mean_rmse": 27.44897658360791,
+      "mc_mean_mae": 18.138084827786155,
+      "mean_dropout_std": 0.3519860189427927,
+      "std_abs_error_pearson_r": 0.2900211002572056
+    },
+    {
+      "bin": "100--<200",
+      "pixels": 35832086,
+      "deterministic_rmse": 78.17824798000204,
+      "mc_mean_rmse": 78.18253427483877,
+      "mc_mean_mae": 70.8551296175819,
+      "mean_dropout_std": 1.2404550431703543,
+      "std_abs_error_pearson_r": -0.596767674305839
+    },
+    {
+      "bin": "200--<300",
+      "pixels": 7744711,
+      "deterministic_rmse": 153.0851830242906,
+      "mc_mean_rmse": 153.09520012379804,
+      "mc_mean_mae": 147.11083571795226,
+      "mean_dropout_std": 1.7109967573115767,
+      "std_abs_error_pearson_r": -0.714732473951635
+    },
+    {
+      "bin": "300+",
+      "pixels": 2155538,
+      "deterministic_rmse": 283.9891979677442,
+      "mc_mean_rmse": 283.9897654515655,
+      "mc_mean_mae": 258.84041117003443,
+      "mean_dropout_std": 1.8903220391491689,
+      "std_abs_error_pearson_r": -0.42851021221582586
+    }
+  ],
+  "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."
+}

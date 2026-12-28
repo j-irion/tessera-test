@@ -1,0 +1,60 @@
+{
+  "teacher": "dofa",
+  "training_budget": "full",
+  "seed": 234,
+  "test_observations": 2773,
+  "mc_passes": 30,
+  "dropout": "regression head Dropout2d(p=0.1) only",
+  "std_ddof": 1,
+  "batch_size": 4,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/teachers/full/dofa/20261211_073406_ffff30_dofa_large_reg_upernet_biomassters/checkpoint__best.pth",
+  "checkpoint_epoch": 32,
+  "saved_deterministic_rmse": 44.02799101399076,
+  "overall": {
+    "pixels": 181731328,
+    "deterministic_rmse": 44.027991013990764,
+    "mc_mean_rmse": 44.02813017088841,
+    "mc_mean_mae": 25.604223256784824,
+    "mean_dropout_std": 1.0909694445605524,
+    "std_abs_error_pearson_r": 0.42658169624261844
+  },
+  "bins": [
+    {
+      "bin": "0--<100",
+      "pixels": 135998993,
+      "deterministic_rmse": 28.383575753984964,
+      "mc_mean_rmse": 28.3812018926471,
+      "mc_mean_mae": 17.575671999982912,
+      "mean_dropout_std": 0.774077181272862,
+      "std_abs_error_pearson_r": 0.6151054754861849
+    },
+    {
+      "bin": "100--<200",
+      "pixels": 35832086,
+      "deterministic_rmse": 46.40199206936568,
+      "mc_mean_rmse": 46.40463401267128,
+      "mc_mean_mae": 36.235403573199456,
+      "mean_dropout_std": 1.871194350441949,
+      "std_abs_error_pearson_r": -0.18238070137818954
+    },
+    {
+      "bin": "200--<300",
+      "pixels": 7744711,
+      "deterministic_rmse": 92.92479849137278,
+      "mc_mean_rmse": 92.93511337795336,
+      "mc_mean_mae": 77.2788051486765,
+      "mean_dropout_std": 2.5457259518921034,
+      "std_abs_error_pearson_r": -0.737537698274079
+    },
+    {
+      "bin": "300+",
+      "pixels": 2155538,
+      "deterministic_rmse": 213.97042156677747,
+      "mc_mean_rmse": 213.9670822861055,
+      "mc_mean_mae": 169.75979648079428,
+      "mean_dropout_std": 2.8878637906961426,
+      "std_abs_error_pearson_r": -0.548270570228177
+    }
+  ],
+  "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."
+}

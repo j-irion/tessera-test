@@ -1,0 +1,60 @@
+{
+  "teacher": "convnext_xl",
+  "training_budget": "full",
+  "seed": 234,
+  "test_observations": 2773,
+  "mc_passes": 30,
+  "dropout": "regression head Dropout2d(p=0.1) only",
+  "std_ddof": 1,
+  "batch_size": 4,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_spring_cnn_01/teachers/full/convnext_xl/convnext_xl/20261224_194408_6ba9a2_convnext_xlarge_in22k_ft_in1k_reg_upernet_biomassters/checkpoint__best.pth",
+  "checkpoint_epoch": 36,
+  "saved_deterministic_rmse": 43.54992770309391,
+  "overall": {
+    "pixels": 181731328,
+    "deterministic_rmse": 43.54992770309389,
+    "mc_mean_rmse": 43.55003505048057,
+    "mc_mean_mae": 25.218684705677255,
+    "mean_dropout_std": 1.1359021625335932,
+    "std_abs_error_pearson_r": 0.4323022603650856
+  },
+  "bins": [
+    {
+      "bin": "0--<100",
+      "pixels": 135998993,
+      "deterministic_rmse": 28.13251156837488,
+      "mc_mean_rmse": 28.13010981431735,
+      "mc_mean_mae": 17.29369430713685,
+      "mean_dropout_std": 0.7948384535194157,
+      "std_abs_error_pearson_r": 0.6097040628814884
+    },
+    {
+      "bin": "100--<200",
+      "pixels": 35832086,
+      "deterministic_rmse": 45.471558198367966,
+      "mc_mean_rmse": 45.47527314294886,
+      "mc_mean_mae": 35.56411463967207,
+      "mean_dropout_std": 1.9947035953413514,
+      "std_abs_error_pearson_r": -0.17400738514585357
+    },
+    {
+      "bin": "200--<300",
+      "pixels": 7744711,
+      "deterministic_rmse": 91.3700898313208,
+      "mc_mean_rmse": 91.37855724902384,
+      "mc_mean_mae": 76.04783664123178,
+      "mean_dropout_std": 2.6442302511370923,
+      "std_abs_error_pearson_r": -0.7338195991578206
+    },
+    {
+      "bin": "300+",
+      "pixels": 2155538,
+      "deterministic_rmse": 213.53969922654616,
+      "mc_mean_rmse": 213.53533895010537,
+      "mc_mean_mae": 170.62799157863785,
+      "mean_dropout_std": 2.959163472733565,
+      "std_abs_error_pearson_r": -0.5319268770838745
+    }
+  ],
+  "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."
+}
