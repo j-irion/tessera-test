@@ -1,3 +1,4 @@
+import csv
 import json
 import sys
 import tempfile
@@ -27,6 +28,11 @@ class TeacherResidualPlotTest(unittest.TestCase):
                 plots.main()
                 for name in ("spring_residual_scatter.png", "spring_residual_scatter.pdf", "spring_residual_boxplots.png", "spring_residual_boxplots.pdf", "spring_bias_summary.csv"):
                     self.assertTrue((root / "figures" / name).is_file())
+                with (root / "figures" / "spring_bias_summary.csv").open() as f:
+                    rows = list(csv.DictReader(f))
+                self.assertEqual(len(rows), 8)
+                self.assertEqual(float(rows[0]["mean_residual_mg_ha"]), .5)
+                self.assertEqual(float(rows[0]["sample_median_mg_ha"]), .5)
                 with self.assertRaises(FileExistsError): plots.main()
 
 

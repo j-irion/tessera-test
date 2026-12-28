@@ -9,10 +9,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from evaluate_biomassters_teacher_residuals import LABELS, MODELS, OUTPUT
+from biomassters_teacher_residuals_common import LABELS, MODELS, OUTPUT
 
 DISPLAY = {"ssl4eo": "SSL4EO", "dofa": "DOFA", "terramind": "TerraMind", "resnet50": "ResNet-50", "convnext_xl": "ConvNeXt-XL"}
 COLORS = ("#3b6fb6", "#208a87", "#d08b37", "#ad5061")
+INK = "#19334d"
 
 
 def load(scope):
@@ -66,21 +67,30 @@ def main():
     plt.close(fig)
     whiskers = np.array([b["sample_residual_quantiles_05_25_50_75_95"] for _, _, info, _ in all_entries for b in info["bins"]])
     bound = max(100., float(np.abs(whiskers[:, [0, 4]]).max()) * 1.05)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.titleweight": "bold", "text.color": INK,
+                         "axes.labelcolor": INK, "pdf.fonttype": 42, "ps.fonttype": 42})
     fig, axes = plt.subplots(rows, cols, figsize=(3.55 * cols, 3.35 * rows), squeeze=False, sharey=True)
     for i, group in enumerate(groups):
         for j, (budget, model, _, samples) in enumerate(group):
             ax = axes[i, j]
-            boxes = ax.boxplot([residual for _, residual in samples], whis=(5, 95), showfliers=False, patch_artist=True)
-            for box, color in zip(boxes["boxes"], COLORS): box.set_facecolor(color); box.set_alpha(.65)
+            ax.boxplot([residual for _, residual in samples], whis=(5, 95), showfliers=False, patch_artist=True,
+                       boxprops={"facecolor": "#abc2d1", "edgecolor": INK, "alpha": .6},
+                       medianprops={"color": INK, "linewidth": 1.8},
+                       whiskerprops={"color": INK}, capprops={"color": INK})
             ax.set_xticks(range(1, 5), ("0–<100", "100–<200", "200–<300", "300+"), rotation=30, ha="right", fontsize=8)
-            ax.axhline(0, color="black", linewidth=.8); ax.set_ylim(-bound, bound); ax.grid(axis="y", alpha=.15)
-            ax.set_title(f"{DISPLAY[model]} · {'full' if budget == 'full' else '10%'}", fontsize=10)
+            ax.axhline(0, color=INK, linewidth=.9); ax.set_ylim(-bound, bound); ax.grid(axis="y", alpha=.2)
+            ax.set_title(f"{DISPLAY[model]} · {'full' if budget == 'full' else '10%'}", fontsize=10, color=INK)
             if j == 0: ax.set_ylabel("Prediction − reference (Mg/ha)")
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.spines[["left", "bottom"]].set_color("#c8d0d8")
+            ax.tick_params(colors=INK, length=0, pad=6); ax.set_axisbelow(True)
         for ax in axes[i, len(group):]: ax.set_visible(False)
-    fig.suptitle("Teacher residuals by reference biomass bin", fontsize=13)
-    fig.text(.5, .012, "Boxes: sampled 25th–75th percentiles and median; whiskers: 5th–95th percentiles; outliers not shown.", ha="center", fontsize=8)
-    fig.tight_layout(rect=(0, .04, 1, .95))
-    for ext in ("png", "pdf"): fig.savefig(root / f"{args.scope}_residual_boxplots.{ext}", dpi=180)
+    context = "Spring-trained teachers · March test images · 2,773 held-out chips" if args.scope == "spring" else "Annual teachers · all available test images · 2,773 held-out chips"
+    fig.text(.01, .98, context, fontsize=9, color="#587087", va="top")
+    fig.text(.01, .01, "Reference biomass bins in Mg/ha · boxes: 25th–75th percentiles and median · whiskers: 5th–95th percentiles; outliers not shown.\n"
+             "Up to 12,000 pixels sampled uniformly per bin; sampled quantiles are approximate.", fontsize=8, color="#587087", va="bottom")
+    fig.tight_layout(rect=(0, .08, 1, .94))
+    for ext in ("png", "pdf"): fig.savefig(root / f"{args.scope}_residual_boxplots.{ext}", dpi=220, facecolor="white", bbox_inches="tight")
     plt.close(fig)
     with table.open("x", newline="") as f:
         writer = csv.writer(f); writer.writerow(("scope", "teacher", "training_budget", "reference_bin_mg_ha", "pixels", "mean_residual_mg_ha", "over_percent", "under_percent", "equal_percent", "sample_median_mg_ha", "sample_size"))

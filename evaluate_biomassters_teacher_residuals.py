@@ -2,8 +2,6 @@
 import argparse
 import json
 import math
-from pathlib import Path
-
 import numpy as np
 import torch
 from hydra.utils import instantiate
@@ -11,15 +9,12 @@ from omegaconf import OmegaConf
 from torch.utils.data import DataLoader
 
 from biomassters_kd import DATA, PANGAEA, SEED, SPECS, View, encoder_config_path, fix_seed, loader, preprocessor
+from biomassters_teacher_residuals_common import LABELS, MODELS, OUTPUT, ROOT
 from evaluate_biomassters_subset_bins import read_test_rmse
 from evaluate_biomassters_three_month_bins import configuration, validate_ready
 from evaluate_biomassters_year_seasons import SEASONS, config as seasonal_config
 
-ROOT = Path.home() / "tessera-test"
-OUTPUT = ROOT / "data/runs/biomassters_teacher_residuals_02"
 SPRING = ROOT / "data/biomassters_3month_01"
-MODELS = ("ssl4eo", "dofa", "terramind", "resnet50", "convnext_xl")
-LABELS = ("0--<100", "100--<200", "200--<300", "300+")
 SAMPLE_SIZE = 12000
 
 
