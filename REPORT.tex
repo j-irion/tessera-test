@@ -1138,6 +1138,26 @@ Autumn (Sep--Nov) & 5,457 & 15,776 & 8,006 \\
 \end{tabular}
 \end{table}
 
+\subsection*{Full-year teacher comparison}
+All three teachers were fine-tuned with seed 234 on the same 67,680 available monthly images from 6,951 training chips, using batch size 8 and the same annual validation and test splits. Each image is processed separately. SSL4EO and DOFA used learning rate $10^{-5}$; TerraMind used $10^{-4}$. All used early stopping, with at most 50 epochs and patience 10. The differing model-specific settings mean this is not an architecture-only comparison.
+
+\begin{table}[H]
+	\centering
+	\caption{Full-year teachers: pooled test pixel RMSE (Mg/ha) across all available images and by season. Best and stopped epochs are reported for the single training seed.}
+	\label{tab:annual-teacher-comparison}
+	\small
+	\begin{tabular}{@{}lrrrrrrr@{}}
+		\toprule
+		Teacher & Best epoch & Stopped & Overall & Winter & Spring & Summer & Autumn \\
+		\midrule
+		SSL4EO    & 31 & 41 & 48.40 & 54.11 & 44.72 & 45.85 & 50.51 \\
+		DOFA      & 18 & 28 & 48.52 & 54.16 & 44.87 & 45.91 & 50.70 \\
+		TerraMind & 33 & 43 & 47.43 & 53.28 & 43.85 & 44.78 & 49.42 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+Overall RMSE pools all 30,072 test images from 2,773 chips. Seasonal results use the same test chips, but the available image counts differ by season; images from the same chip share a reference map and are not independent locations.
+
 \begin{table}[H]
 \centering
 \caption{Annual teacher and seasonal student test pixel RMSE (Mg/ha), pooled across available images}
