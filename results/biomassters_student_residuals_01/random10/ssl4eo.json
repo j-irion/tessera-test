@@ -1,0 +1,82 @@
+{
+  "scope": "spring",
+  "student": "ssl4eo",
+  "training_budget": "random10",
+  "seed": 234,
+  "residual_definition": "prediction minus reference, Mg/ha",
+  "test_observations": 2773,
+  "test_chips": 2773,
+  "overall_rmse": 51.749048359795864,
+  "saved_overall_rmse": 51.74904835979586,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_3month_01/students/students/ssl4eo_random10/student_best.pth",
+  "checkpoint_epoch": 40,
+  "inference_batch_size": 8,
+  "sample": "uniform pixel ranks independently sampled within reference bins; same seed and test ordering",
+  "sample_per_bin_max": 12000,
+  "bins": [
+    {
+      "bin": "0--<100",
+      "count": 135998993,
+      "mean_residual": 14.431801477926388,
+      "over_count": 101172712,
+      "under_count": 34826277,
+      "equal_count": 4,
+      "sample_size": 12000,
+      "sample_residual_quantiles_05_25_50_75_95": [
+        -28.647178363800048,
+        -0.5307018458843231,
+        7.419853448867798,
+        28.596067905426025,
+        68.18358993530269
+      ]
+    },
+    {
+      "bin": "100--<200",
+      "count": 35832086,
+      "mean_residual": -26.475953477144845,
+      "over_count": 10045234,
+      "under_count": 25786846,
+      "equal_count": 6,
+      "sample_size": 12000,
+      "sample_residual_quantiles_05_25_50_75_95": [
+        -105.95251121520995,
+        -56.76588439941406,
+        -25.177467346191406,
+        4.688043594360352,
+        50.975112152099605
+      ]
+    },
+    {
+      "bin": "200--<300",
+      "count": 7744711,
+      "mean_residual": -99.68498114966876,
+      "over_count": 229083,
+      "under_count": 7515628,
+      "equal_count": 0,
+      "sample_size": 12000,
+      "sample_residual_quantiles_05_25_50_75_95": [
+        -199.40425720214844,
+        -137.60049438476562,
+        -95.71700286865234,
+        -57.75837707519531,
+        -10.136170959472716
+      ]
+    },
+    {
+      "bin": "300+",
+      "count": 2155538,
+      "mean_residual": -214.20130090986962,
+      "over_count": 41,
+      "under_count": 2155497,
+      "equal_count": 0,
+      "sample_size": 12000,
+      "sample_residual_quantiles_05_25_50_75_95": [
+        -352.2503402709961,
+        -256.49012756347656,
+        -198.87982177734375,
+        -153.43488311767578,
+        -100.56087265014656
+      ]
+    }
+  ]
+}
