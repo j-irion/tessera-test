@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
+from torch.utils.data import DataLoader
 
 from biomassters_kd import DATA, PANGAEA, SEED, SPECS, View, encoder_config_path, fix_seed, loader, preprocessor
 from evaluate_biomassters_subset_bins import read_test_rmse
@@ -86,9 +87,19 @@ def load_spec(scope, model, budget):
     return cfg, dataset, run, counts, rmse
 
 
-def evaluate_teacher(scope, model_name, budget):
-    if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < 40 * 1024**3:
-        raise RuntimeError("CUDA unavailable or less than 40 GiB free; refusing to share a busy GPU")
+def make_loader(view, concurrent):
+    if concurrent:
+        return DataLoader(view, batch_size=2, shuffle=False, num_workers=1, pin_memory=True,
+                          generator=torch.Generator().manual_seed(SEED))
+    return loader(view, 4)
+
+
+def evaluate_teacher(scope, model_name, budget, concurrent=False):
+    min_free = 28 if concurrent else 40
+    if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < min_free * 1024**3:
+        raise RuntimeError(f"CUDA unavailable or less than {min_free} GiB free")
+    if concurrent:
+        torch.cuda.set_per_process_memory_fraction(.20)
     dest = OUTPUT / scope / budget; sample_path = dest / f"{model_name}.npz"; stats_path = dest / f"{model_name}.json"
     if sample_path.exists() or stats_path.exists(): raise FileExistsError(f"Refusing to overwrite {dest / model_name}")
     cfg, dataset, run, expected_counts, expected_rmse = load_spec(scope, model_name, budget)
@@ -101,7 +112,7 @@ def evaluate_teacher(scope, model_name, budget):
     state = torch.load(checkpoints[0], map_location="cpu", weights_only=False, mmap=True)
     network.load_state_dict(state["model"], strict=True); epoch = int(state["epoch"]); del state
     fix_seed(SEED); network = network.cuda().eval()
-    data = loader(View(dataset, preprocessor(cfg, bands, int(enc.input_size)), list(range(len(dataset)))), 4)
+    data = make_loader(View(dataset, preprocessor(cfg, bands, int(enc.input_size)), list(range(len(dataset)))), concurrent)
     totals = torch.zeros((5, 4), dtype=torch.float64, device="cuda")
     seen = np.zeros(4, dtype=np.int64); truths = [[] for _ in LABELS]; residuals = [[] for _ in LABELS]
     with torch.inference_mode():
@@ -118,7 +129,7 @@ def evaluate_teacher(scope, model_name, budget):
                     truths[i].append(ref[chosen].cpu().numpy()); residuals[i].append(err[chosen].float().cpu().numpy())
                 seen[i] += batch_count
             if step % 200 == 0 or step == len(data):
-                print(f"{scope}/{budget}/{model_name}: {min(step*4, len(dataset))}/{len(dataset)} observations", flush=True)
+                print(f"{scope}/{budget}/{model_name}: {min(step*data.batch_size, len(dataset))}/{len(dataset)} observations", flush=True)
     counts, signed, squared, over, under = totals.cpu().numpy()
     if [int(v) for v in counts] != expected_counts or seen.tolist() != expected_counts:
         raise ValueError("Evaluated reference pixels differ from the saved test bins")
@@ -138,6 +149,7 @@ def evaluate_teacher(scope, model_name, budget):
               "residual_definition": "prediction minus reference, Mg/ha", "test_observations": len(dataset),
               "test_chips": len(dataset.id_list), "overall_rmse": overall, "saved_overall_rmse": expected_rmse,
               "checkpoint": str(checkpoints[0]), "checkpoint_epoch": epoch,
+              "concurrent_gpu_sharing": concurrent, "inference_batch_size": data.batch_size,
               "sample": "uniform pixel ranks independently sampled within reference bins; same seed and test ordering",
               "sample_per_bin_max": SAMPLE_SIZE, "bins": bins_out}
     dest.mkdir(parents=True, exist_ok=True)
@@ -148,8 +160,8 @@ def evaluate_teacher(scope, model_name, budget):
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument("scope", choices=("spring", "annual")); parser.add_argument("model", choices=MODELS)
-    parser.add_argument("budget", choices=("full", "random10")); args = parser.parse_args()
-    evaluate_teacher(args.scope, args.model, args.budget)
+    parser.add_argument("budget", choices=("full", "random10")); parser.add_argument("--concurrent", action="store_true")
+    args = parser.parse_args(); evaluate_teacher(args.scope, args.model, args.budget, args.concurrent)
 
 
 if __name__ == "__main__": main()

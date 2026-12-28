@@ -3,7 +3,7 @@ import unittest
 import numpy as np
 import torch
 
-from evaluate_biomassters_teacher_residuals import batch_statistics, sample_offsets, sample_ranks
+from evaluate_biomassters_teacher_residuals import batch_statistics, make_loader, sample_offsets, sample_ranks
 
 
 class TeacherResidualTest(unittest.TestCase):
@@ -18,6 +18,11 @@ class TeacherResidualTest(unittest.TestCase):
         with self.assertRaises(ValueError): batch_statistics(prediction, target - 1)
         with self.assertRaises(ValueError): batch_statistics(prediction[:-1], target)
         with self.assertRaises(ValueError): batch_statistics(prediction * float("nan"), target)
+
+    def test_concurrent_loader_limits_batch_and_workers(self):
+        data = make_loader(torch.utils.data.TensorDataset(torch.arange(5)), True)
+        self.assertEqual(data.batch_size, 2); self.assertEqual(data.num_workers, 1)
+        self.assertEqual(data.sampler.__class__.__name__, "SequentialSampler")
 
     def test_uniform_rank_sampling_is_reproducible_across_batches(self):
         a = sample_ranks([17, 11, 5, 3], n=4, seed=234)
