@@ -1278,6 +1278,22 @@ Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
 
 \begin{table}[H]
 	\centering
+	\caption{Full-year supervised student: pooled test pixel RMSE (Mg/ha), overall and by reference biomass. The student was randomly initialized and trained directly on reference maps, without a teacher.}
+	\label{tab:annual-supervised-student-bins}
+	\small
+	\begin{tabular}{@{}lrrrrr@{}}
+		\toprule
+		Training & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		Full year & 52.33 & 33.00 & 51.70 & 117.89 & 249.94 \\
+		\bottomrule
+	\end{tabular}
+	\par\smallskip
+	\parbox{\textwidth}{\footnotesize Results pool all available 30,072 test images from 2,773 chips. The four bin denominators are 1,462,586,397, 396,583,800, 87,078,147 and 24,550,248 pixels, respectively. Images from the same chip share a reference map and are not independent locations.}
+\end{table}
+
+\begin{table}[H]
+	\centering
 	\caption{TerraMind KD student test RMSE (Mg/ha) by training and test season}
 	\small
 	\begin{tabular}{@{}lrrrr@{}}

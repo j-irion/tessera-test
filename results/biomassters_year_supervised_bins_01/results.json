@@ -1,0 +1,43 @@
+{
+  "student": "supervised",
+  "training": "full year",
+  "test_observations": 30072,
+  "test_chips": 2773,
+  "test_pixels": 1970798592,
+  "overall_pixel_rmse": 52.331237512799596,
+  "bins": [
+    "0_to_below_100",
+    "100_to_below_200",
+    "200_to_below_300",
+    "300_plus"
+  ],
+  "counts": [
+    1462586397,
+    396583800,
+    87078147,
+    24550248
+  ],
+  "bin_rmse": [
+    33.00387921368344,
+    51.70249370884783,
+    117.89194936970215,
+    249.93821899273607
+  ],
+  "raw_five_bin_counts": [
+    1462586397,
+    396583800,
+    87078147,
+    20452805,
+    4097443
+  ],
+  "raw_five_bin_squared_errors": [
+    1593131071563.2915,
+    1060127134580.6915,
+    1210256647174.2585,
+    832791555785.5321,
+    700840668395.1244
+  ],
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_year_seasons_01/students/students/supervised_full/student_best.pth",
+  "checkpoint_epoch": 35,
+  "note": "Pooled over available test chip-month pixels; images from the same chip share the reference map."
+}
