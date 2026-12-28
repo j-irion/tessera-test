@@ -82,16 +82,17 @@ def main():
             ax.set_xticks(range(1, 5), ("0–<100", "100–<200", "200–<300", "300+"), rotation=30, ha="right", fontsize=8)
             ax.axhline(0, color=INK, linewidth=.9); ax.set_ylim(-bound, bound); ax.grid(axis="y", alpha=.2)
             ax.set_title(f"{DISPLAY[model]} · {'full' if budget == 'full' else '10%'}", fontsize=10, color=INK)
-            if j == 0: ax.set_ylabel("Prediction − reference (Mg/ha)")
+            if j == 0: ax.set_ylabel("Residual (Mg/ha)")
             ax.spines[["top", "right"]].set_visible(False)
             ax.spines[["left", "bottom"]].set_color("#c8d0d8")
             ax.tick_params(colors=INK, length=0, pad=6); ax.set_axisbelow(True)
         for ax in axes[i, len(group):]: ax.set_visible(False)
     context = "Spring-trained teachers · March test images · 2,773 held-out chips" if args.scope == "spring" else "Annual teachers · all available test images · 2,773 held-out chips"
     fig.text(.01, .98, context, fontsize=9, color="#587087", va="top")
-    fig.text(.01, .01, "Reference biomass bins in Mg/ha · boxes: 25th–75th percentiles and median · whiskers: 5th–95th percentiles; outliers not shown.\n"
+    fig.text(.5, .085, "GT biomass range (Mg/ha)", ha="center", color=INK)
+    fig.text(.01, .01, "Residual = prediction − GT · boxes: 25th–75th percentiles and median · whiskers: 5th–95th percentiles; outliers not shown.\n"
              "Up to 12,000 pixels sampled uniformly per bin; sampled quantiles are approximate.", fontsize=8, color="#587087", va="bottom")
-    fig.tight_layout(rect=(0, .08, 1, .94))
+    fig.tight_layout(rect=(0, .14, 1, .94))
     for ext in ("png", "pdf"): fig.savefig(root / f"{args.scope}_residual_boxplots.{ext}", dpi=220, facecolor="white", bbox_inches="tight")
     plt.close(fig)
     with table.open("x", newline="") as f:
