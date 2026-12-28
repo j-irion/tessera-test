@@ -969,6 +969,42 @@ The median-based subset instead uses reference medians from the training split.
 	\end{tabular}
 \end{table}
 
+\subsection*{Spring teacher residuals and estimation rates}
+The residual is prediction minus reference biomass; negative values indicate underestimation and positive values indicate overestimation. The full and 10\% models below are spring-trained teachers, evaluated on the same 2,773 March test chips. The 10\% results use one random subset of 653 training chips, not an average across folds.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{figures/spring_teacher_residual_boxplots.pdf}
+	\caption{Signed spring-teacher residuals by reference biomass. Boxes show the median and interquartile range; whiskers show the 5th--95th percentile range and outliers are omitted. Each bin uses a reproducible uniform sample of up to 12,000 test pixels, so the plotted quantiles are approximate.}
+	\label{fig:spring-teacher-residuals}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\caption{Spring-teacher underestimation / overestimation rates (\%) on March test pixels, overall and by reference biomass (Mg/ha). Each rate uses all pixels in the relevant column, including exact matches in the denominator; values are rounded to one decimal place.}
+	\label{tab:spring-teacher-estimation-rates}
+	\small
+	\begin{tabular}{@{}llrrrrr@{}}
+		\toprule
+		Teacher & Training & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		\midrule
+		SSL4EO     & Full           & 34.7 / 65.3 & 21.7 / 78.3 & 68.0 / 32.0 & 89.8 / 10.2 & 99.6 / 0.4 \\
+		DOFA       & Full           & 34.8 / 65.2 & 21.8 / 78.2 & 68.3 / 31.7 & 89.3 / 10.7 & 99.3 / 0.7 \\
+		TerraMind  & Full           & 34.2 / 60.6 & 21.4 / 71.6 & 67.0 / 33.0 & 88.1 / 11.9 & 99.1 / 0.9 \\
+		ResNet-50  & Full           & 32.7 / 67.3 & 18.5 / 81.5 & 68.8 / 31.2 & 96.7 / 3.3  & 100.0 / 0.0 \\
+		ConvNeXt-XL & Full          & 34.4 / 65.6 & 21.7 / 78.3 & 66.6 / 33.4 & 89.5 / 10.5 & 99.5 / 0.5 \\
+		\midrule
+		SSL4EO     & Random 10\%    & 61.3 / 38.7 & 49.1 / 50.9 & 96.7 / 3.3  & 100.0 / 0.0 & 100.0 / 0.0 \\
+		DOFA       & Random 10\%    & 63.5 / 23.6 & 51.6 / 31.1 & 98.5 / 1.5  & 100.0 / 0.0 & 100.0 / 0.0 \\
+		TerraMind  & Random 10\%    & 34.6 / 65.4 & 21.6 / 78.4 & 68.0 / 32.0 & 90.1 / 9.9  & 99.6 / 0.4 \\
+		ResNet-50  & Random 10\%    & 60.1 / 31.6 & 47.6 / 41.4 & 96.6 / 3.4  & 100.0 / 0.0 & 100.0 / 0.0 \\
+		ConvNeXt-XL & Random 10\%   & 62.0 / 38.0 & 50.2 / 49.8 & 96.4 / 3.6  & 100.0 / 0.0 & 100.0 / 0.0 \\
+		\bottomrule
+	\end{tabular}
+	\par\smallskip
+	\parbox{\textwidth}{\footnotesize The overall denominator is 181,731,328 pixels; the four bin denominators are 135,998,993, 35,832,086, 7,744,711 and 2,155,538 pixels, respectively. Exact matches are neither under- nor overestimates, so the rates need not sum to 100\%. In the lowest bin, exact matches account for 7.0\% of pixels for full-data TerraMind, 17.3\% for random-10\% DOFA and 11.0\% for random-10\% ResNet-50; for all other model--bin combinations, the exact-match share rounds to 0.0\%.}
+\end{table}
+
 \begin{table}[H]
 	\centering
 	\caption{Three-month 50\% students: March test pixel RMSE (Mg/ha), mean $\pm$ sample standard deviation over two disjoint halves. The KD teachers use full training data.}
