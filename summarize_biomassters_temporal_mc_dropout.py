@@ -1,4 +1,5 @@
 """Compare dropout uncertainty across one-month, spring and annual teachers."""
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -17,10 +18,11 @@ OUTPUT = SOURCE / "summary"
 MODELS = ("ssl4eo", "dofa", "terramind")
 
 
-def load_results():
+def load_results(matched_only=False):
     groups = {"full": [], "random10": []}
     for budget in groups:
-        scopes = ("one_month", "spring", "annual_march", "annual_year") if budget == "full" else ("one_month", "spring")
+        scopes = ("one_month", "spring", "annual_march") if budget == "full" else ("one_month", "spring")
+        if budget == "full" and not matched_only: scopes += ("annual_year",)
         for scope in scopes:
             entries = []
             for model in MODELS:
@@ -39,10 +41,11 @@ def load_results():
     return groups
 
 
-def main():
-    if OUTPUT.exists(): raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
-    groups = load_results(); OUTPUT.mkdir(parents=True, exist_ok=False)
-    with (OUTPUT / "temporal_mc_dropout_summary.csv").open("x", newline="") as f:
+def main(matched_only=False):
+    output = SOURCE / "summary_march" if matched_only else OUTPUT
+    if output.exists(): raise FileExistsError(f"Refusing to overwrite {output}")
+    groups = load_results(matched_only); output.mkdir(parents=True, exist_ok=False)
+    with (output / "temporal_mc_dropout_summary.csv").open("x", newline="") as f:
         w=csv.writer(f); w.writerow(("training_period_test_scope", "training_budget", "teacher", "reference_biomass_bin", "pixels",
                                     "deterministic_rmse", "mc_mean_rmse", "mc_mean_mae", "mean_dropout_std", "std_abs_error_pearson_r"))
         for budget, regimes in groups.items():
@@ -66,6 +69,7 @@ def main():
             upper=max(float(np.nanmax(m)) for m in matrices if np.isfinite(m).any()) if vmax is None else vmax
             if upper <= vmin: upper = vmin + 1.
             fig, axes=plt.subplots(1,3,figsize=(13.5, 5.2 if budget == "full" else 3.8),sharey=True,layout="constrained")
+            fig.suptitle("Full training" if budget == "full" else "Random 10% training", fontsize=10, color="#587087")
             for ax, model, matrix in zip(axes, MODELS, matrices):
                 im=ax.imshow(matrix,cmap=cmap,vmin=vmin,vmax=upper,aspect="auto")
                 for i in range(matrix.shape[0]):
@@ -79,11 +83,13 @@ def main():
                 ax.tick_params(length=0,colors=INK)
                 for spine in ax.spines.values(): spine.set_visible(False)
             cb=fig.colorbar(im,ax=axes,pad=.02,shrink=.8); cb.set_label(bar)
-            fig.text(.01,-.05,"30 dropout passes · regression head only · GT biomass bins in Mg/ha. Annual/all-year pools repeated chip-months.\n"
+            note = "All rows use the same March test chips." if matched_only or budget == "random10" else "Annual/all-year pools repeated chip-months."
+            fig.text(.01,-.05,f"30 dropout passes · regression head only · GT biomass bins in Mg/ha. {note}\n"
                      "Head-only spread is uncalibrated; Pearson correlation with absolute error is descriptive and pixels are spatially dependent.",fontsize=8,color="#587087")
-            for ext in ("png","pdf"): fig.savefig(OUTPUT/f"{stem}_{budget}.{ext}",dpi=220,facecolor="white",bbox_inches="tight")
+            for ext in ("png","pdf"): fig.savefig(output/f"{stem}_{budget}.{ext}",dpi=220,facecolor="white",bbox_inches="tight")
             plt.close(fig)
-    print(f"Saved temporal MC-dropout comparisons to {OUTPUT}",flush=True)
+    print(f"Saved temporal MC-dropout comparisons to {output}",flush=True)
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    p=argparse.ArgumentParser(); p.add_argument("--matched-only",action="store_true"); main(p.parse_args().matched_only)

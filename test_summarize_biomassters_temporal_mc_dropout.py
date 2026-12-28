@@ -34,6 +34,9 @@ class TemporalMCSummaryTest(unittest.TestCase):
                 path=source/'annual_year/full/dofa.json'; obj=json.loads(path.read_text()); obj['test_observations']=2773
                 path.write_text(json.dumps(obj))
                 with self.assertRaises(ValueError): summary.load_results()
+                summary.main(matched_only=True)
+                with (source/'summary_march/temporal_mc_dropout_summary.csv').open() as f:
+                    self.assertEqual(len(list(csv.DictReader(f))),75)
 
 
 if __name__ == '__main__': unittest.main()

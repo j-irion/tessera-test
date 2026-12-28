@@ -1,0 +1,64 @@
+{
+  "teacher": "terramind",
+  "training_budget": "random10",
+  "scope": "one_month",
+  "seed": 234,
+  "test_observations": 2773,
+  "test_chips": 2773,
+  "mc_passes": 30,
+  "dropout": "regression head Dropout2d(p=0.1) only",
+  "std_ddof": 1,
+  "batch_size": 4,
+  "checkpoint": "/home/irion/tessera-test/data/runs/biomassters_random10_teachers_01/terramind/20261209_173530_771b3d_terramind_large_reg_upernet_biomassters/checkpoint__best.pth",
+  "checkpoint_epoch": 46,
+  "saved_deterministic_rmse": 48.489458345924355,
+  "test_data": "matched March test images",
+  "normalization": "training-subset statistics",
+  "overall": {
+    "pixels": 181731328,
+    "deterministic_rmse": 48.48945834592436,
+    "mc_mean_rmse": 48.48987402644613,
+    "mc_mean_mae": 27.66475694455584,
+    "mean_dropout_std": 0.9597282405684787,
+    "std_abs_error_pearson_r": 0.38251533367897955
+  },
+  "bins": [
+    {
+      "bin": "0--<100",
+      "pixels": 135998993,
+      "deterministic_rmse": 26.131100975563893,
+      "mc_mean_rmse": 26.130249028810653,
+      "mc_mean_mae": 16.311614810124887,
+      "mean_dropout_std": 0.5950575815949144,
+      "std_abs_error_pearson_r": 0.5161959057047388
+    },
+    {
+      "bin": "100--<200",
+      "pixels": 35832086,
+      "deterministic_rmse": 55.26930391339341,
+      "mc_mean_rmse": 55.272964877191136,
+      "mc_mean_mae": 44.493814827981126,
+      "mean_dropout_std": 1.874989176579888,
+      "std_abs_error_pearson_r": -0.5197593746731047
+    },
+    {
+      "bin": "200--<300",
+      "pixels": 7744711,
+      "deterministic_rmse": 113.62412949300727,
+      "mc_mean_rmse": 113.62890911183374,
+      "mc_mean_mae": 99.92298376665688,
+      "mean_dropout_std": 2.5937610319881657,
+      "std_abs_error_pearson_r": -0.8075001854841477
+    },
+    {
+      "bin": "300+",
+      "pixels": 2155538,
+      "deterministic_rmse": 240.79522335102126,
+      "mc_mean_rmse": 240.78604102140469,
+      "mc_mean_mae": 204.59346995308826,
+      "mean_dropout_std": 2.882228373426777,
+      "std_abs_error_pearson_r": -0.5383743447439047
+    }
+  ],
+  "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."
+}
