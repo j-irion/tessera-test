@@ -46,9 +46,9 @@ def config(season):
     return cfg
 
 
-def evaluate(model, dataset, cfg, bands, teacher, name):
-    batch = 4 if teacher else 8
-    data = loader(View(dataset, preprocessor(cfg, bands), list(range(len(dataset)))), batch)
+def evaluate(model, dataset, cfg, bands, teacher, name, input_size=224, batch_size=None):
+    batch = batch_size if batch_size is not None else (4 if teacher else 8)
+    data = loader(View(dataset, preprocessor(cfg, bands, input_size), list(range(len(dataset)))), batch)
     model = model.cuda().eval()
     counts = torch.zeros(5, device="cuda", dtype=torch.int64); errors = torch.zeros(5, device="cuda", dtype=torch.float64)
     chip_error = torch.zeros(len(dataset.id_list), device="cuda", dtype=torch.float64)

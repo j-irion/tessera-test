@@ -53,6 +53,28 @@ class AnnualTeacherLauncherTest(unittest.TestCase):
     def test_original_annual_terramind_mode_is_preserved(self):
         self.run_model(["--year"], "TerraMind_v1_large.pt", "terramind")
 
+    def test_annual_cnn_trains_one_requested_rgb_model_at_batch8(self):
+        for model, weight in (("resnet50", "resnet50_a1.safetensors"), ("convnext_xl", "convnext_xlarge.safetensors")):
+            with self.subTest(model=model), tempfile.TemporaryDirectory() as tmp:
+                home = Path(tmp); p = home / "pangaea-bench"
+                (p / ".venv/bin").mkdir(parents=True); (p / "env.sh").write_text("# test environment\n")
+                d = home / "tessera-test/data/biomassters_year_seasons_01/teacher"
+                d.mkdir(parents=True); (d / "ready.json").write_text("{}")
+                for split in ("train", "val", "test"): (d / f"{split}_Data_list.csv").write_text("chip_id\nexample\n")
+                w = home / "tessera-test/data/pretrained_cnn_01"; w.mkdir(); (w / weight).touch()
+                target = home / "tessera-test/data/runs/custom-year-cnn"; target.mkdir(parents=True)
+                py = p / ".venv/bin/python"; py.write_text('#!/usr/bin/env bash\nif [[ "$1" == "-" ]]; then echo "[1]"; echo "[1]"; else echo "SMOKE $*"; fi\n'); py.chmod(0o755)
+                runner = p / ".venv/bin/torchrun"; runner.write_text('#!/usr/bin/env bash\nprintf "ARG:%s\\n" "$@"\n'); runner.chmod(0o755)
+                result = subprocess.run(["bash", str(SCRIPT), "--year-cnn", model], env=dict(os.environ, HOME=str(home), BIO_YEAR_CNN_ROOT=str(target)), text=True, capture_output=True, check=True)
+                self.assertEqual(result.stdout.count("=== Fine-tuning "), 1)
+                self.assertIn(f"=== Fine-tuning {model}: batch=8 learning_rate=1e-5", result.stdout)
+                self.assertIn("ARG:dataset._target_=biomassters_year_seasons.AnnualBioMassters", result.stdout)
+                self.assertIn("ARG:encoder.input_bands={optical:[B4,B3,B2]}", result.stdout)
+                self.assertIn("ARG:batch_size=8", result.stdout); self.assertIn("--year --batch-size 8", result.stdout)
+                self.assertIn("ARG:seed=234", result.stdout)
+                self.assertIn(f"ARG:work_dir={target}/{model}/{model}", result.stdout)
+                self.assertIn(f"ARG:hydra.searchpath=[file://{home}/tessera-test/configs]", result.stdout)
+
     def test_spring_cnn_trains_one_requested_rgb_model(self):
         for model, weight in (("resnet50", "resnet50_a1.safetensors"), ("convnext_xl", "convnext_xlarge.safetensors")):
             with self.subTest(model=model), tempfile.TemporaryDirectory() as tmp:

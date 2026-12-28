@@ -8,7 +8,7 @@ import torch
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
-from biomassters_kd import PANGAEA, SEED, SPECS, fix_seed
+from biomassters_kd import PANGAEA, SEED, SPECS, encoder_config_path, fix_seed
 from biomassters_year_seasons import SEASONS
 from evaluate_biomassters_subset_bins import read_test_rmse
 from evaluate_biomassters_year_seasons import config, evaluate
@@ -19,7 +19,7 @@ REFERENCE = ROOT / "results/biomassters_year_seasons_eval_01/results.json"
 
 
 def main():
-    parser = argparse.ArgumentParser(); parser.add_argument("model", choices=("ssl4eo", "dofa"))
+    parser = argparse.ArgumentParser(); parser.add_argument("model", choices=("ssl4eo", "dofa", "resnet50", "convnext_xl"))
     parser.add_argument("--run-root", type=Path, default=RUN); args = parser.parse_args()
     output = args.run_root / "evaluation" / f"{args.model}.json"
     if output.exists(): raise FileExistsError(f"Refusing to overwrite {output}")
@@ -29,7 +29,7 @@ def main():
     checkpoints = list(run.rglob("checkpoint__best.pth"))
     if len(checkpoints) != 1: raise ValueError(f"Expected one best checkpoint: {run}")
     enc_name, _, _, bands = SPECS[args.model]
-    enc = OmegaConf.load(PANGAEA / "configs/encoder" / (enc_name + ".yaml")); enc.input_bands = {"optical": bands}
+    enc = OmegaConf.load(encoder_config_path(enc_name)); enc.input_bands = {"optical": bands}
     model = instantiate(OmegaConf.load(PANGAEA / "configs/decoder/reg_upernet.yaml"), encoder=instantiate(enc), finetune=True)
     checkpoint = torch.load(checkpoints[0], map_location="cpu", weights_only=False, mmap=True)
     model.load_state_dict(checkpoint["model"], strict=True); epoch = int(checkpoint["epoch"]); del checkpoint
@@ -39,7 +39,9 @@ def main():
         cfg = config(season); test = instantiate(cfg, split="test"); expected = previous[f"teacher_{season}"]
         if len(test.id_list) != 2773 or len(test) != expected["observations"]:
             raise ValueError(f"Seasonal test data differ: {season}")
-        result = evaluate(model, test, cfg, bands, True, f"{args.model}_{season}")
+        cnn = args.model in ("resnet50", "convnext_xl")
+        result = evaluate(model, test, cfg, bands, True, f"{args.model}_{season}",
+                          input_size=int(enc.input_size), batch_size=1 if cnn else None)
         if result["counts"] != expected["counts"] or result["chip_count"] != 2773:
             raise ValueError(f"Seasonal test pixels differ: {season}")
         results[season] = result

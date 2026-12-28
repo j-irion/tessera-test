@@ -53,6 +53,13 @@ elif [[ $# -eq 1 && "$1" == "--year" ]]; then
   YEAR=1
   DATA="$HOME/tessera-test/data/biomassters_year_seasons_01/teacher"
   RUNS="$HOME/tessera-test/data/runs/biomassters_year_seasons_01/teacher"
+elif [[ $# -eq 2 && "$1" == "--year-cnn" && ( "$2" == "resnet50" || "$2" == "convnext_xl" ) ]]; then
+  REGULARIZED=1
+  YEAR=1
+  YEAR_BATCH8=1
+  CNN_MODEL=$2
+  DATA="$HOME/tessera-test/data/biomassters_year_seasons_01/teacher"
+  RUNS="${BIO_YEAR_CNN_ROOT:-$HOME/tessera-test/data/runs/biomassters_year_cnn_01}/$2"
 elif [[ $# -eq 2 && ( "$1" == "--year-model" || "$1" == "--year-batch8" ) && ( "$2" == "ssl4eo" || "$2" == "dofa" ) ]]; then
   REGULARIZED=1
   YEAR=1
@@ -68,7 +75,7 @@ elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --spring-cnn convnext_xl|resnet50 full|random10 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-model|--year-batch8 ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --spring-cnn convnext_xl|resnet50 full|random10 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-cnn resnet50|convnext_xl | --year-model|--year-batch8 ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
@@ -179,6 +186,6 @@ if [[ -z "$YEAR_MODEL" && "$OTHER_FOLDS" != 1 && -z "$CNN_MODEL" ]]; then
   run_teacher terramind terramind_large 8 1e-4 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
 fi
 case "$CNN_MODEL" in
-  convnext_xl) run_teacher convnext_xl convnext_xlarge_in22k_ft_in1k 4 1e-5 1 '{optical:[B4,B3,B2]}' ;;
-  resnet50) run_teacher resnet50 resnet50_a1_in1k 4 1e-5 1 '{optical:[B4,B3,B2]}' ;;
+  convnext_xl) run_teacher convnext_xl convnext_xlarge_in22k_ft_in1k "$batch" 1e-5 1 '{optical:[B4,B3,B2]}' ;;
+  resnet50) run_teacher resnet50 resnet50_a1_in1k "$batch" 1e-5 1 '{optical:[B4,B3,B2]}' ;;
 esac

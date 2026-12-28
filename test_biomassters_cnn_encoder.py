@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import torch
 from torch import nn
+from omegaconf import OmegaConf
 
 from biomassters_cnn_encoder import TimmCNNEncoder
 from smoke_biomassters_teachers import SPECS, encoder_config_path
@@ -41,6 +42,7 @@ class CNNEncoderTest(unittest.TestCase):
         for model in ("convnext_xl", "resnet50"):
             encoder, batch, lr, bands = SPECS[model]
             self.assertTrue(encoder_config_path(encoder).is_file())
+            self.assertEqual(OmegaConf.load(encoder_config_path(encoder)).input_size, 256 if model == "convnext_xl" else 224)
             self.assertEqual((batch, lr, bands), (4, 1e-5, ["B4", "B3", "B2"]))
 
 
