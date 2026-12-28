@@ -21,7 +21,7 @@ class TeacherResidualTest(unittest.TestCase):
 
     def test_concurrent_loader_limits_batch_and_workers(self):
         data = make_loader(torch.utils.data.TensorDataset(torch.arange(5)), True)
-        self.assertEqual(data.batch_size, 2); self.assertEqual(data.num_workers, 1)
+        self.assertEqual(data.batch_size, 4); self.assertEqual(data.num_workers, 1)
         self.assertEqual(data.sampler.__class__.__name__, "SequentialSampler")
 
     def test_uniform_rank_sampling_is_reproducible_across_batches(self):

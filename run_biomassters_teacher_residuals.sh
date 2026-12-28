@@ -6,7 +6,7 @@ if [[ $# -eq 1 && "$1" == "--concurrent" ]]; then concurrent=1
 elif [[ $# -ne 0 ]]; then echo "Usage: $0 [--concurrent]" >&2; exit 2
 fi
 ROOT="$HOME/tessera-test"
-RUN="$ROOT/data/runs/biomassters_teacher_residuals_01"
+RUN="$ROOT/data/runs/biomassters_teacher_residuals_02"
 if [[ -e "$RUN" || -L "$RUN" ]]; then echo "Refusing to overwrite $RUN" >&2; exit 1; fi
 cd "$HOME/pangaea-bench"
 export PATH="$PWD/.venv/bin:$PATH" PYTHONPATH="$PWD:$ROOT${PYTHONPATH:+:$PYTHONPATH}"
@@ -20,7 +20,7 @@ fi
 extra=(); min_free=40
 if [[ "$concurrent" == 1 ]]; then
   extra=(--concurrent); min_free=28
-  echo 'Concurrent mode: batch 2, one loader worker and 20% per-process GPU-memory cap; training can slow down.'
+  echo 'Concurrent mode: batch 4, one loader worker and 20% per-process GPU-memory cap; training can slow down.'
 fi
 wait_for_gpu() {
   while ! python - "$min_free" <<'PY'
@@ -36,7 +36,7 @@ PY
 wait_for_gpu
 mkdir "$RUN"
 for budget in full random10; do
-  for model in ssl4eo dofa terramind resnet50 convnext_xl; do
+  for model in resnet50 ssl4eo dofa terramind convnext_xl; do
     wait_for_gpu
     echo "=== Residuals: spring $budget $model ==="
     nice -n 19 ionice -c 3 python -u "$ROOT/evaluate_biomassters_teacher_residuals.py" spring "$model" "$budget" "${extra[@]}"

@@ -16,7 +16,7 @@ from evaluate_biomassters_three_month_bins import configuration, validate_ready
 from evaluate_biomassters_year_seasons import SEASONS, config as seasonal_config
 
 ROOT = Path.home() / "tessera-test"
-OUTPUT = ROOT / "data/runs/biomassters_teacher_residuals_01"
+OUTPUT = ROOT / "data/runs/biomassters_teacher_residuals_02"
 SPRING = ROOT / "data/biomassters_3month_01"
 MODELS = ("ssl4eo", "dofa", "terramind", "resnet50", "convnext_xl")
 LABELS = ("0--<100", "100--<200", "200--<300", "300+")
@@ -89,7 +89,7 @@ def load_spec(scope, model, budget):
 
 def make_loader(view, concurrent):
     if concurrent:
-        return DataLoader(view, batch_size=2, shuffle=False, num_workers=1, pin_memory=True,
+        return DataLoader(view, batch_size=4, shuffle=False, num_workers=1, pin_memory=True,
                           generator=torch.Generator().manual_seed(SEED))
     return loader(view, 4)
 
