@@ -10,12 +10,15 @@ import torch.nn.functional as F
 from hydra.utils import instantiate
 from omegaconf import OmegaConf
 
-from biomassters_kd import PANGAEA, SEED, SPECS, View, encoder_config_path, fix_seed, loader, preprocessor
+from biomassters_kd import DATA, PANGAEA, SEED, SPECS, TEACHERS, View, configurations, encoder_config_path, fix_seed, loader, preprocessor
 from biomassters_teacher_residuals_common import LABELS, MODELS, ROOT
 from evaluate_biomassters_teacher_residuals import batch_statistics, load_spec, sample_offsets, sample_ranks
+from evaluate_biomassters_year_seasons import config as annual_config
 
 OUTPUT = ROOT / "data/runs/biomassters_spring_mc_dropout_01"
+TEMPORAL_OUTPUT = ROOT / "data/runs/biomassters_temporal_mc_dropout_01"
 PASSES = 30
+TEMPORAL_MODELS = ("ssl4eo", "dofa", "terramind")
 
 
 def head(network, features, size):
@@ -48,14 +51,55 @@ def summarize(values):
             "mean_dropout_std": std_sum / count, "std_abs_error_pearson_r": correlation}
 
 
-def run(model_name, budget, pilot=False):
+def temporal_spec(scope, model, budget):
+    if scope not in ("one_month", "annual_march", "annual_year") or model not in TEMPORAL_MODELS:
+        raise ValueError("Invalid temporal teacher scope or model")
+    if budget not in ("full", "random10") or (scope != "one_month" and budget != "full"):
+        raise ValueError("Annual teachers use the full training budget only")
+    if scope == "annual_year":
+        return load_spec("annual", model, budget)
+    if scope == "annual_march":
+        _, _, run_dir, _, _ = load_spec("annual", model, "full")
+        annual = annual_config("spring"); cfg = configurations()
+        cfg.data_mean.optical = annual.data_mean.optical; cfg.data_std.optical = annual.data_std.optical
+        annual_test = ROOT / "data/biomassters_year_seasons_01/students/test_Data_list.csv"
+        if annual_test.read_bytes() != (DATA / "test_Data_list.csv").read_bytes():
+            raise ValueError("Annual and March test chip lists differ")
+        reference = json.loads((ROOT / "results/biomassters_bin_rmse_01/results.json").read_text())["bin_counts"]
+        expected_counts = reference[:3] + [reference[3] + reference[4]]
+        expected_rmse = None
+    elif budget == "full":
+        cfg = configurations(); run_dir = TEACHERS / model
+        reference = json.loads((ROOT / "results/biomassters_bin_rmse_01/results.json").read_text())["teachers_regularized"][model]
+        expected_counts = reference["counts"][:3] + [sum(reference["counts"][3:])]
+        expected_rmse = reference["overall_rmse"]
+    else:
+        view = ROOT / "data/biomassters_random10_teacher_train_01"
+        ready = json.loads((view / "ready.json").read_text())
+        if ready["splits"] != {"train": 653, "val": 1640, "test": 2773}:
+            raise ValueError("Unexpected one-month 10% training split")
+        if (view / "test_Data_list.csv").read_bytes() != (DATA / "test_Data_list.csv").read_bytes():
+            raise ValueError("One-month test chip lists differ")
+        cfg = configurations(); cfg.root_path = str(view)
+        cfg.data_mean.optical = ready["statistics"]["mean"]; cfg.data_std.optical = ready["statistics"]["std"]
+        run_dir = ROOT / "data/runs/biomassters_random10_teachers_01" / model
+        reference = json.loads((ROOT / "results/biomassters_subset_bin_rmse_01/results.json").read_text())[f"{model}_random10"]
+        expected_counts = reference["counts"]; expected_rmse = reference["raw_five_bin_statistics"]["overall_rmse"]
+    dataset = instantiate(cfg, split="test")
+    if len(dataset) != 2773: raise ValueError("Unexpected matched March test size")
+    return cfg, dataset, run_dir, expected_counts, expected_rmse
+
+
+def run(model_name, budget, pilot=False, scope="spring"):
     if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < 35 * 1024**3:
         raise RuntimeError("CUDA unavailable or less than 35 GiB free")
-    dest = OUTPUT / ("pilot" if pilot else budget)
+    output_root = OUTPUT if scope == "spring" else TEMPORAL_OUTPUT / scope
+    dest = output_root / ("pilot" if pilot else budget)
     stem = f"{budget}_{model_name}" if pilot else model_name
     npz, js = dest / f"{stem}.npz", dest / f"{stem}.json"
     if npz.exists() or js.exists(): raise FileExistsError(f"Refusing to overwrite {dest / stem}")
-    cfg, dataset, run_dir, expected_counts, expected_rmse = load_spec("spring", model_name, budget)
+    cfg, dataset, run_dir, expected_counts, expected_rmse = (load_spec("spring", model_name, budget) if scope == "spring"
+                                                              else temporal_spec(scope, model_name, budget))
     checkpoints = list(run_dir.rglob("checkpoint__best.pth"))
     if len(checkpoints) != 1: raise ValueError(f"Expected one best checkpoint: {run_dir}")
     enc_name, _, _, bands = SPECS[model_name]
@@ -82,7 +126,7 @@ def run(model_name, budget, pilot=False):
             inputs = {"optical": image.unsqueeze(2)}
             features = network._forward_feature(network.neck(network.encoder(inputs)))
             deterministic = head(network, features, (256, 256))
-            if step == 1:
+            if step == 1 or (scope == "annual_march" and not pilot):
                 expected = network(inputs, output_shape=(256, 256))[:, 0]
                 torch.testing.assert_close(deterministic, expected, rtol=1e-5, atol=1e-5)
             network.dropout.train()
@@ -114,13 +158,17 @@ def run(model_name, budget, pilot=False):
         raise ValueError("Reference-pixel counts differ from earlier evaluation")
     overall = summarize(values.sum(axis=1))
     by_bin = [summarize(values[:, i]) if values[0, i] else {"pixels": 0} for i in range(4)]
-    if not pilot and abs(overall["deterministic_rmse"] - expected_rmse) > .0011:
+    if not pilot and expected_rmse is not None and abs(overall["deterministic_rmse"] - expected_rmse) > .0011:
         raise ValueError(f"Deterministic RMSE differs: {overall['deterministic_rmse']} versus {expected_rmse}")
-    output = {"teacher": model_name, "training_budget": budget, "seed": SEED, "test_observations": num,
+    output = {"teacher": model_name, "training_budget": budget, "scope": scope, "seed": SEED,
+              "test_observations": num, "test_chips": len(dataset.id_list),
               "mc_passes": PASSES, "dropout": "regression head Dropout2d(p=0.1) only", "std_ddof": 1, "batch_size": 4,
               "checkpoint": str(checkpoints[0]), "checkpoint_epoch": epoch, "saved_deterministic_rmse": expected_rmse,
+              "test_data": "all available annual chip-months" if scope == "annual_year" else "matched March test images",
+              "normalization": "full-year training statistics" if scope.startswith("annual_") else "training-subset statistics",
               "overall": overall, "bins": [{"bin": label, **item} for label, item in zip(LABELS, by_bin)],
-              "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."}
+              "note": "Dropout spread is a head-only, uncalibrated uncertainty proxy; correlation is descriptive over spatially dependent pixels."
+                      + (" Annual observations from the same chip share a reference map." if scope == "annual_year" else "")}
     dest.mkdir(parents=True, exist_ok=True)
     if not pilot:
         arrays = {}
@@ -136,7 +184,8 @@ def run(model_name, budget, pilot=False):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("model", choices=MODELS); p.add_argument("budget", choices=("full", "random10")); p.add_argument("--pilot", action="store_true")
-    args = p.parse_args(); run(args.model, args.budget, args.pilot)
+    p.add_argument("--scope", choices=("spring", "one_month", "annual_march", "annual_year"), default="spring")
+    args = p.parse_args(); run(args.model, args.budget, args.pilot, args.scope)
 
 
 if __name__ == "__main__": main()
