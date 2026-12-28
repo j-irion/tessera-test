@@ -13,6 +13,7 @@ from biomassters_teacher_residuals_common import LABELS, MODELS, OUTPUT
 
 DISPLAY = {"ssl4eo": "SSL4EO", "dofa": "DOFA", "terramind": "TerraMind", "resnet50": "ResNet-50", "convnext_xl": "ConvNeXt-XL"}
 COLORS = ("#3b6fb6", "#208a87", "#d08b37", "#ad5061")
+BOX_COLORS = ("#0072b2", "#009e73", "#d55e00", "#a96a9b")
 INK = "#19334d"
 
 
@@ -73,10 +74,11 @@ def main():
     for i, group in enumerate(groups):
         for j, (budget, model, _, samples) in enumerate(group):
             ax = axes[i, j]
-            ax.boxplot([residual for _, residual in samples], whis=(5, 95), showfliers=False, patch_artist=True,
-                       boxprops={"facecolor": "#abc2d1", "edgecolor": INK, "alpha": .6},
-                       medianprops={"color": INK, "linewidth": 1.8},
-                       whiskerprops={"color": INK}, capprops={"color": INK})
+            boxes = ax.boxplot([residual for _, residual in samples], whis=(5, 95), showfliers=False, patch_artist=True,
+                               boxprops={"edgecolor": INK, "alpha": .55},
+                               medianprops={"color": INK, "linewidth": 1.8},
+                               whiskerprops={"color": INK}, capprops={"color": INK})
+            for box, color in zip(boxes["boxes"], BOX_COLORS): box.set_facecolor(color)
             ax.set_xticks(range(1, 5), ("0–<100", "100–<200", "200–<300", "300+"), rotation=30, ha="right", fontsize=8)
             ax.axhline(0, color=INK, linewidth=.9); ax.set_ylim(-bound, bound); ax.grid(axis="y", alpha=.2)
             ax.set_title(f"{DISPLAY[model]} · {'full' if budget == 'full' else '10%'}", fontsize=10, color=INK)
