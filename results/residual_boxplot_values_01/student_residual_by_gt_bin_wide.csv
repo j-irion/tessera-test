@@ -1,73 +1,73 @@
-model,training_budget,metric,Overall,0-<100,100-<200,200-<300,300+
-supervised,full,Exact mean (all pixels),-1.79,11.38,-21.58,-87.14,-197.20
-supervised,full,Sample median,–,3.48,-20.63,-82.86,-181.55
-supervised,full,Sample 25th percentile,–,-2.90,-48.95,-122.99,-237.37
-supervised,full,Sample 75th percentile,–,23.73,6.77,-47.13,-136.40
-supervised,full,Sample 5th percentile,–,-26.77,-96.76,-185.45,-337.21
-supervised,full,Sample 95th percentile,–,65.26,51.21,1.61,-85.64
-ssl4eo,full,Exact mean (all pixels),-0.91,13.52,-24.03,-91.46,-201.72
-ssl4eo,full,Sample median,–,6.43,-22.89,-88.24,-186.24
-ssl4eo,full,Sample 25th percentile,–,0.14,-49.97,-126.89,-241.86
-ssl4eo,full,Sample 75th percentile,–,25.90,2.72,-53.19,-143.15
-ssl4eo,full,Sample 5th percentile,–,-23.20,-96.22,-187.20,-338.12
-ssl4eo,full,Sample 95th percentile,–,63.60,46.03,-5.69,-92.01
-dofa,full,Exact mean (all pixels),-2.55,11.97,-25.98,-93.05,-203.75
-dofa,full,Sample median,–,4.83,-24.92,-89.60,-188.27
-dofa,full,Sample 25th percentile,–,-0.13,-51.58,-127.98,-242.39
-dofa,full,Sample 75th percentile,–,23.41,1.08,-54.79,-144.63
-dofa,full,Sample 5th percentile,–,-25.69,-96.50,-186.78,-342.27
-dofa,full,Sample 95th percentile,–,63.35,43.36,-6.78,-95.33
-terramind,full,Exact mean (all pixels),-0.60,13.54,-22.85,-90.21,-200.95
-terramind,full,Sample median,–,6.37,-21.91,-86.48,-185.10
-terramind,full,Sample 25th percentile,–,0.12,-49.34,-124.91,-240.28
-terramind,full,Sample 75th percentile,–,25.66,4.52,-51.06,-141.63
-terramind,full,Sample 5th percentile,–,-23.38,-96.55,-187.01,-339.22
-terramind,full,Sample 95th percentile,–,63.06,47.66,-3.22,-90.73
-resnet50,full,Exact mean (all pixels),-0.68,15.02,-25.32,-101.91,-218.23
-resnet50,full,Sample median,–,8.14,-22.76,-97.74,-201.62
-resnet50,full,Sample 25th percentile,–,0.43,-52.61,-135.78,-256.18
-resnet50,full,Sample 75th percentile,–,29.02,4.05,-64.25,-160.64
-resnet50,full,Sample 5th percentile,–,-23.51,-101.17,-194.72,-351.38
-resnet50,full,Sample 95th percentile,–,66.00,44.41,-22.62,-116.42
-convnext_xl,full,Exact mean (all pixels),-0.95,13.53,-23.74,-93.07,-205.11
-convnext_xl,full,Sample median,–,6.00,-22.54,-89.32,-189.73
-convnext_xl,full,Sample 25th percentile,–,0.13,-49.18,-127.66,-243.64
-convnext_xl,full,Sample 75th percentile,–,26.06,3.73,-55.39,-146.43
-convnext_xl,full,Sample 5th percentile,–,-23.59,-97.68,-187.27,-341.39
-convnext_xl,full,Sample 95th percentile,–,64.69,47.02,-8.56,-96.58
-supervised,random10,Exact mean (all pixels),-0.03,15.33,-24.38,-97.97,-212.87
-supervised,random10,Sample median,–,7.63,-23.45,-93.81,-197.05
-supervised,random10,Sample 25th percentile,–,-0.59,-54.03,-136.47,-254.43
-supervised,random10,Sample 75th percentile,–,30.60,6.87,-56.76,-152.02
-supervised,random10,Sample 5th percentile,–,-28.00,-105.08,-198.15,-350.76
-supervised,random10,Sample 95th percentile,–,71.17,53.61,-8.73,-98.93
-ssl4eo,random10,Exact mean (all pixels),-1.21,14.43,-26.48,-99.68,-214.20
-ssl4eo,random10,Sample median,–,7.42,-25.18,-95.72,-198.88
-ssl4eo,random10,Sample 25th percentile,–,-0.53,-56.77,-137.60,-256.49
-ssl4eo,random10,Sample 75th percentile,–,28.60,4.69,-57.76,-153.43
-ssl4eo,random10,Sample 5th percentile,–,-28.65,-105.95,-199.40,-352.25
-ssl4eo,random10,Sample 95th percentile,–,68.18,50.98,-10.14,-100.56
-dofa,random10,Exact mean (all pixels),-0.75,15.07,-26.52,-99.97,-214.29
-dofa,random10,Sample median,–,7.96,-25.38,-96.02,-199.06
-dofa,random10,Sample 25th percentile,–,-0.00,-55.78,-138.03,-256.23
-dofa,random10,Sample 75th percentile,–,29.40,3.62,-58.84,-153.95
-dofa,random10,Sample 5th percentile,–,-27.86,-104.94,-198.10,-353.98
-dofa,random10,Sample 95th percentile,–,68.63,50.33,-9.82,-101.64
-terramind,random10,Exact mean (all pixels),-1.39,14.75,-27.99,-101.90,-216.67
-terramind,random10,Sample median,–,8.27,-27.52,-98.54,-201.49
-terramind,random10,Sample 25th percentile,–,-0.29,-56.42,-139.48,-257.57
-terramind,random10,Sample 75th percentile,–,29.07,2.09,-61.72,-157.03
-terramind,random10,Sample 5th percentile,–,-28.42,-105.83,-198.65,-352.41
-terramind,random10,Sample 95th percentile,–,67.82,46.87,-11.96,-103.89
-resnet50,random10,Exact mean (all pixels),-2.11,15.29,-30.90,-111.23,-228.87
-resnet50,random10,Sample median,–,9.26,-28.90,-106.99,-212.87
-resnet50,random10,Sample 25th percentile,–,-0.03,-59.08,-146.14,-265.88
-resnet50,random10,Sample 75th percentile,–,30.28,-1.11,-73.19,-172.01
-resnet50,random10,Sample 5th percentile,–,-28.02,-107.73,-201.36,-358.56
-resnet50,random10,Sample 95th percentile,–,66.61,39.08,-32.57,-126.96
-convnext_xl,random10,Exact mean (all pixels),-0.84,15.05,-26.57,-100.96,-215.84
-convnext_xl,random10,Sample median,–,8.11,-25.05,-96.97,-200.12
-convnext_xl,random10,Sample 25th percentile,–,-0.05,-56.21,-138.73,-257.68
-convnext_xl,random10,Sample 75th percentile,–,29.80,3.95,-59.70,-155.72
-convnext_xl,random10,Sample 5th percentile,–,-27.66,-106.31,-200.14,-354.26
-convnext_xl,random10,Sample 95th percentile,–,68.67,49.62,-11.29,-103.50
+kind,model,training_budget,metric,Overall,0-<100,100-<200,200-<300,300+
+student,supervised,full,Exact mean (all pixels),-1.79,11.38,-21.58,-87.14,-197.20
+student,supervised,full,Sample median,–,3.48,-20.63,-82.86,-181.55
+student,supervised,full,Sample 25th percentile,–,-2.90,-48.95,-122.99,-237.37
+student,supervised,full,Sample 75th percentile,–,23.73,6.77,-47.13,-136.40
+student,supervised,full,Sample 5th percentile,–,-26.77,-96.76,-185.45,-337.21
+student,supervised,full,Sample 95th percentile,–,65.26,51.21,1.61,-85.64
+student,ssl4eo,full,Exact mean (all pixels),-0.91,13.52,-24.03,-91.46,-201.72
+student,ssl4eo,full,Sample median,–,6.43,-22.89,-88.24,-186.24
+student,ssl4eo,full,Sample 25th percentile,–,0.14,-49.97,-126.89,-241.86
+student,ssl4eo,full,Sample 75th percentile,–,25.90,2.72,-53.19,-143.15
+student,ssl4eo,full,Sample 5th percentile,–,-23.20,-96.22,-187.20,-338.12
+student,ssl4eo,full,Sample 95th percentile,–,63.60,46.03,-5.69,-92.01
+student,dofa,full,Exact mean (all pixels),-2.55,11.97,-25.98,-93.05,-203.75
+student,dofa,full,Sample median,–,4.83,-24.92,-89.60,-188.27
+student,dofa,full,Sample 25th percentile,–,-0.13,-51.58,-127.98,-242.39
+student,dofa,full,Sample 75th percentile,–,23.41,1.08,-54.79,-144.63
+student,dofa,full,Sample 5th percentile,–,-25.69,-96.50,-186.78,-342.27
+student,dofa,full,Sample 95th percentile,–,63.35,43.36,-6.78,-95.33
+student,terramind,full,Exact mean (all pixels),-0.60,13.54,-22.85,-90.21,-200.95
+student,terramind,full,Sample median,–,6.37,-21.91,-86.48,-185.10
+student,terramind,full,Sample 25th percentile,–,0.12,-49.34,-124.91,-240.28
+student,terramind,full,Sample 75th percentile,–,25.66,4.52,-51.06,-141.63
+student,terramind,full,Sample 5th percentile,–,-23.38,-96.55,-187.01,-339.22
+student,terramind,full,Sample 95th percentile,–,63.06,47.66,-3.22,-90.73
+student,resnet50,full,Exact mean (all pixels),-0.68,15.02,-25.32,-101.91,-218.23
+student,resnet50,full,Sample median,–,8.14,-22.76,-97.74,-201.62
+student,resnet50,full,Sample 25th percentile,–,0.43,-52.61,-135.78,-256.18
+student,resnet50,full,Sample 75th percentile,–,29.02,4.05,-64.25,-160.64
+student,resnet50,full,Sample 5th percentile,–,-23.51,-101.17,-194.72,-351.38
+student,resnet50,full,Sample 95th percentile,–,66.00,44.41,-22.62,-116.42
+student,convnext_xl,full,Exact mean (all pixels),-0.95,13.53,-23.74,-93.07,-205.11
+student,convnext_xl,full,Sample median,–,6.00,-22.54,-89.32,-189.73
+student,convnext_xl,full,Sample 25th percentile,–,0.13,-49.18,-127.66,-243.64
+student,convnext_xl,full,Sample 75th percentile,–,26.06,3.73,-55.39,-146.43
+student,convnext_xl,full,Sample 5th percentile,–,-23.59,-97.68,-187.27,-341.39
+student,convnext_xl,full,Sample 95th percentile,–,64.69,47.02,-8.56,-96.58
+student,supervised,random10,Exact mean (all pixels),-0.03,15.33,-24.38,-97.97,-212.87
+student,supervised,random10,Sample median,–,7.63,-23.45,-93.81,-197.05
+student,supervised,random10,Sample 25th percentile,–,-0.59,-54.03,-136.47,-254.43
+student,supervised,random10,Sample 75th percentile,–,30.60,6.87,-56.76,-152.02
+student,supervised,random10,Sample 5th percentile,–,-28.00,-105.08,-198.15,-350.76
+student,supervised,random10,Sample 95th percentile,–,71.17,53.61,-8.73,-98.93
+student,ssl4eo,random10,Exact mean (all pixels),-1.21,14.43,-26.48,-99.68,-214.20
+student,ssl4eo,random10,Sample median,–,7.42,-25.18,-95.72,-198.88
+student,ssl4eo,random10,Sample 25th percentile,–,-0.53,-56.77,-137.60,-256.49
+student,ssl4eo,random10,Sample 75th percentile,–,28.60,4.69,-57.76,-153.43
+student,ssl4eo,random10,Sample 5th percentile,–,-28.65,-105.95,-199.40,-352.25
+student,ssl4eo,random10,Sample 95th percentile,–,68.18,50.98,-10.14,-100.56
+student,dofa,random10,Exact mean (all pixels),-0.75,15.07,-26.52,-99.97,-214.29
+student,dofa,random10,Sample median,–,7.96,-25.38,-96.02,-199.06
+student,dofa,random10,Sample 25th percentile,–,-0.00,-55.78,-138.03,-256.23
+student,dofa,random10,Sample 75th percentile,–,29.40,3.62,-58.84,-153.95
+student,dofa,random10,Sample 5th percentile,–,-27.86,-104.94,-198.10,-353.98
+student,dofa,random10,Sample 95th percentile,–,68.63,50.33,-9.82,-101.64
+student,terramind,random10,Exact mean (all pixels),-1.39,14.75,-27.99,-101.90,-216.67
+student,terramind,random10,Sample median,–,8.27,-27.52,-98.54,-201.49
+student,terramind,random10,Sample 25th percentile,–,-0.29,-56.42,-139.48,-257.57
+student,terramind,random10,Sample 75th percentile,–,29.07,2.09,-61.72,-157.03
+student,terramind,random10,Sample 5th percentile,–,-28.42,-105.83,-198.65,-352.41
+student,terramind,random10,Sample 95th percentile,–,67.82,46.87,-11.96,-103.89
+student,resnet50,random10,Exact mean (all pixels),-2.11,15.29,-30.90,-111.23,-228.87
+student,resnet50,random10,Sample median,–,9.26,-28.90,-106.99,-212.87
+student,resnet50,random10,Sample 25th percentile,–,-0.03,-59.08,-146.14,-265.88
+student,resnet50,random10,Sample 75th percentile,–,30.28,-1.11,-73.19,-172.01
+student,resnet50,random10,Sample 5th percentile,–,-28.02,-107.73,-201.36,-358.56
+student,resnet50,random10,Sample 95th percentile,–,66.61,39.08,-32.57,-126.96
+student,convnext_xl,random10,Exact mean (all pixels),-0.84,15.05,-26.57,-100.96,-215.84
+student,convnext_xl,random10,Sample median,–,8.11,-25.05,-96.97,-200.12
+student,convnext_xl,random10,Sample 25th percentile,–,-0.05,-56.21,-138.73,-257.68
+student,convnext_xl,random10,Sample 75th percentile,–,29.80,3.95,-59.70,-155.72
+student,convnext_xl,random10,Sample 5th percentile,–,-27.66,-106.31,-200.14,-354.26
+student,convnext_xl,random10,Sample 95th percentile,–,68.67,49.62,-11.29,-103.50
