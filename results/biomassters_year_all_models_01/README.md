@@ -1,0 +1,7 @@
+# Full-year test comparison of completed models
+
+`results.json` pools the saved seasonal **pixel counts and squared errors**, then takes the square root; it does not average seasonal RMSEs. Every reported model uses the same 30,072 available test images from 2,773 chips. Images from the same chip share their reference map. The model's training period and number of training images are recorded separately.
+
+The comparison includes the four completed full-year teachers (TerraMind, SSL4EO, DOFA and ResNet-50), the full-year supervised and TerraMind KD students, the year-round spring-matched-budget student controls, and the seasonal supervised and KD students that were also evaluated on every test season. The matched students use 20,433 training images and spring validation, rather than all 67,680 training images; seasonal student rows describe training data, not separate test seasons. Students were randomly initialized; KD students learn from the annual TerraMind teacher.
+
+Full-year ConvNeXt-XL was still training when this snapshot was made and is not included in the numeric results. ResNet-50 uses RGB rather than the multispectral inputs of the completed transformer teachers. Other models without complete full-year test evaluations are not included. The completed ResNet-50 seasonal evaluation was copied from `siena09` and checksum-verified; the other sources are the archived annual teacher, student, and matched-budget evaluation JSON files.

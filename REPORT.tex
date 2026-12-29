@@ -1278,18 +1278,37 @@ Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
 
 \begin{table}[H]
 	\centering
-	\caption{Full-year supervised student: pooled test pixel RMSE (Mg/ha), overall and by reference biomass. The student was randomly initialized and trained directly on reference maps, without a teacher.}
+	\caption{Teachers and students: pooled full-year test pixel RMSE (Mg/ha), overall and by reference biomass. The training period is shown separately; every numerical result pools the same full-year test images. Dashes indicate an unfinished evaluation.}
 	\label{tab:annual-supervised-student-bins}
 	\small
-	\begin{tabular}{@{}lrrrrr@{}}
+	\setlength{\tabcolsep}{3.5pt}
+	\begin{tabular}{@{}llrrrrrr@{}}
 		\toprule
-		Training & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
+		Model & Training & Images & Overall & $0$--$<100$ & $100$--$<200$ & $200$--$<300$ & $300+$ \\
 		\midrule
-		Full year & 52.33 & 33.00 & 51.70 & 117.89 & 249.94 \\
+		TerraMind teacher & Full year & 67,680 & 47.43 & 30.86 & 48.25 & 101.02 & 223.67 \\
+		SSL4EO teacher    & Full year & 67,680 & 48.40 & 31.33 & 49.44 & 103.85 & 227.70 \\
+		DOFA teacher      & Full year & 67,680 & 48.52 & 31.01 & 49.85 & 104.95 & 229.03 \\
+		ResNet-50 teacher & Full year & 67,680 & 51.85 & 32.97 & 52.32 & 115.48 & 244.05 \\
+		ConvNeXt-XL teacher & Full year & 67,680 & -- & -- & -- & -- & -- \\
+		\midrule
+		Supervised student   & Full year & 67,680 & 52.33 & 33.00 & 51.70 & 117.89 & 249.94 \\
+		TerraMind KD student & Full year & 67,680 & 52.26 & 32.80 & 51.73 & 118.02 & 250.09 \\
+		Supervised student   & Year, matched & 20,433 & 54.39 & 35.82 & 54.01 & 119.51 & 251.57 \\
+		TerraMind KD student & Year, matched & 20,433 & 54.45 & 36.27 & 52.39 & 120.12 & 253.24 \\
+		\midrule
+		Supervised student   & Winter & 10,618 & 62.04 & 41.08 & 62.34 & 140.60 & 274.93 \\
+		TerraMind KD student & Winter & 10,618 & 61.31 & 45.00 & 56.17 & 130.19 & 264.67 \\
+		Supervised student   & Spring & 20,433 & 57.04 & 38.60 & 57.11 & 123.93 & 255.52 \\
+		TerraMind KD student & Spring & 20,433 & 57.02 & 40.51 & 54.41 & 120.58 & 252.61 \\
+		Supervised student   & Summer & 20,853 & 62.72 & 44.44 & 61.05 & 136.10 & 268.74 \\
+		TerraMind KD student & Summer & 20,853 & 62.32 & 42.60 & 61.91 & 138.67 & 271.23 \\
+		Supervised student   & Autumn & 15,776 & 57.29 & 34.24 & 60.05 & 134.03 & 267.64 \\
+		TerraMind KD student & Autumn & 15,776 & 56.79 & 34.87 & 58.41 & 131.23 & 265.11 \\
 		\bottomrule
 	\end{tabular}
 	\par\smallskip
-	\parbox{\textwidth}{\footnotesize Results pool all available 30,072 test images from 2,773 chips. The four bin denominators are 1,462,586,397, 396,583,800, 87,078,147 and 24,550,248 pixels, respectively. Images from the same chip share a reference map and are not independent locations.}
+	\parbox{\textwidth}{\footnotesize All results use the same 30,072 test images from 2,773 chips. The four bin denominators are 1,462,586,397, 396,583,800, 87,078,147 and 24,550,248 pixels. Images from the same chip share a reference map and are not independent locations. ``Year, matched'' students use 20,433 approximately season-balanced training images and spring validation; seasonal rows describe training, not separate test seasons. KD students use the full-year TerraMind teacher. ResNet-50 uses RGB rather than the multispectral inputs of the completed transformer teachers. ConvNeXt-XL is also RGB; it is still training and has no test result yet.}
 \end{table}
 
 \begin{table}[H]
