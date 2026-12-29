@@ -1,0 +1,61 @@
+model,training_budget,metric,Overall,0-<100,100-<200,200-<300,300+
+ssl4eo,full,Exact mean (all pixels),-0.16,11.31,-17.60,-72.94,-172.78
+ssl4eo,full,Sample median,–,3.21,-17.44,-69.61,-157.96
+ssl4eo,full,Sample 25th percentile,–,0.22,-43.61,-110.61,-214.55
+ssl4eo,full,Sample 75th percentile,–,21.45,9.37,-32.00,-110.03
+ssl4eo,full,Sample 5th percentile,–,-23.68,-88.73,-175.52,-321.90
+ssl4eo,full,Sample 95th percentile,–,63.71,55.59,21.82,-53.54
+dofa,full,Exact mean (all pixels),-0.30,11.01,-17.63,-71.49,-169.52
+dofa,full,Sample median,–,3.12,-16.96,-69.11,-154.24
+dofa,full,Sample 25th percentile,–,0.20,-43.24,-108.86,-211.29
+dofa,full,Sample 75th percentile,–,20.79,8.97,-30.96,-106.12
+dofa,full,Sample 5th percentile,–,-23.31,-88.84,-174.31,-321.80
+dofa,full,Sample 95th percentile,–,61.77,54.45,23.71,-48.00
+terramind,full,Exact mean (all pixels),0.23,11.05,-16.10,-68.16,-164.76
+terramind,full,Sample median,–,3.24,-15.76,-65.20,-148.37
+terramind,full,Sample 25th percentile,–,0.00,-41.68,-105.80,-207.50
+terramind,full,Sample 75th percentile,–,20.57,10.04,-27.20,-100.34
+terramind,full,Sample 5th percentile,–,-22.84,-85.60,-171.91,-316.26
+terramind,full,Sample 95th percentile,–,61.36,56.91,25.82,-43.59
+resnet50,full,Exact mean (all pixels),0.84,15.10,-20.84,-92.21,-204.22
+resnet50,full,Sample median,–,7.64,-19.81,-88.48,-187.41
+resnet50,full,Sample 25th percentile,–,0.32,-49.25,-127.26,-244.04
+resnet50,full,Sample 75th percentile,–,28.26,7.94,-53.34,-145.18
+resnet50,full,Sample 5th percentile,–,-22.71,-95.73,-188.86,-341.77
+resnet50,full,Sample 95th percentile,–,66.38,52.23,-8.24,-96.97
+convnext_xl,full,Exact mean (all pixels),0.08,10.96,-15.70,-70.64,-170.48
+convnext_xl,full,Sample median,–,2.73,-15.65,-68.35,-154.99
+convnext_xl,full,Sample 25th percentile,–,0.18,-41.92,-107.39,-211.59
+convnext_xl,full,Sample 75th percentile,–,20.43,10.24,-30.53,-108.99
+convnext_xl,full,Sample 5th percentile,–,-23.14,-86.64,-172.28,-317.21
+convnext_xl,full,Sample 95th percentile,–,63.69,56.94,22.08,-51.37
+ssl4eo,random10,Exact mean (all pixels),-28.67,-9.19,-65.15,-139.89,-251.56
+ssl4eo,random10,Sample median,–,0.14,-62.38,-137.66,-236.41
+ssl4eo,random10,Sample 25th percentile,–,-23.58,-87.72,-169.38,-285.28
+ssl4eo,random10,Sample 75th percentile,–,0.14,-40.88,-107.85,-198.68
+ssl4eo,random10,Sample 5th percentile,–,-55.50,-129.14,-219.34,-374.19
+ssl4eo,random10,Sample 95th percentile,–,30.27,-6.02,-67.78,-154.96
+dofa,random10,Exact mean (all pixels),-31.53,-11.09,-70.45,-147.10,-258.84
+dofa,random10,Sample median,–,-2.56,-67.39,-144.92,-243.58
+dofa,random10,Sample 25th percentile,–,-26.18,-91.83,-174.06,-289.18
+dofa,random10,Sample 75th percentile,–,0.15,-47.49,-117.28,-208.92
+dofa,random10,Sample 5th percentile,–,-56.71,-129.30,-220.46,-378.19
+dofa,random10,Sample 95th percentile,–,28.28,-16.97,-81.11,-167.17
+terramind,random10,Exact mean (all pixels),-0.21,11.50,-17.90,-74.84,-176.74
+terramind,random10,Sample median,–,3.53,-17.36,-71.25,-160.55
+terramind,random10,Sample 25th percentile,–,0.20,-45.08,-112.72,-219.48
+terramind,random10,Sample 75th percentile,–,21.85,9.71,-33.42,-113.04
+terramind,random10,Sample 5th percentile,–,-23.63,-92.80,-177.69,-327.70
+terramind,random10,Sample 95th percentile,–,61.65,56.94,21.67,-56.15
+resnet50,random10,Exact mean (all pixels),-29.55,-9.39,-65.91,-149.29,-267.19
+resnet50,random10,Sample median,–,0.00,-62.08,-142.98,-248.27
+resnet50,random10,Sample 25th percentile,–,-23.40,-92.61,-177.14,-300.77
+resnet50,random10,Sample 75th percentile,–,0.18,-36.59,-114.81,-213.14
+resnet50,random10,Sample 5th percentile,–,-60.88,-140.53,-235.85,-392.28
+resnet50,random10,Sample 95th percentile,–,31.30,-4.80,-83.31,-179.11
+convnext_xl,random10,Exact mean (all pixels),-28.57,-10.00,-62.37,-136.98,-248.71
+convnext_xl,random10,Sample median,–,-0.71,-59.34,-134.36,-232.30
+convnext_xl,random10,Sample 25th percentile,–,-24.15,-85.29,-165.13,-280.10
+convnext_xl,random10,Sample 75th percentile,–,0.17,-37.46,-105.29,-196.47
+convnext_xl,random10,Sample 5th percentile,–,-55.91,-127.49,-215.83,-371.04
+convnext_xl,random10,Sample 95th percentile,–,28.20,-4.44,-66.94,-155.81
