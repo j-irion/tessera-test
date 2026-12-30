@@ -31,7 +31,7 @@ class SpatialClusterTests(unittest.TestCase):
         self.assertLess(ana.morans_i(checker), -0.5)
         sd = ana.local_sd_map(clustered, 3)
         self.assertEqual(sd[4, 4], 0.0)
-        self.assertAlmostEqual(sd[7, 4], 50.0, places=5)
+        self.assertAlmostEqual(sd[7, 4], 100 * (2 ** 0.5) / 3, places=5)
 
     def test_exact_zero_and_positive_split_and_reject_bad(self):
         arr = np.array([[0.0, 10.0], [60.0, 150.0]], dtype=np.float32)
