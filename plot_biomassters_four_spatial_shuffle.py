@@ -39,7 +39,7 @@ def extract_rows(rows, index, permutations):
 
 
 def plot_rows(rows, permutations):
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5), layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.8), layout="constrained")
     observed = [r for r in rows if r["layout"] == "observed"]
     shuffled = [r for r in rows if r["layout"] == "shuffle_mean"]
     x = np.arange(len(observed))
@@ -49,12 +49,14 @@ def plot_rows(rows, permutations):
         ax.bar(x + 0.19, [r[key] for r in shuffled], 0.38, label=f"Mean of {permutations} shuffles")
         ax.set_xticks(x, [f'{r["chip_id"]}\n{r["bin_pixels"]:,} bin px' for r in observed], rotation=0)
         ax.set_ylabel(ylabel)
-        ax.legend()
-    fig.suptitle("Training chips: observed vs within-chip spatial shuffle")
+        ax.set_ylim(0, max(1, max(r[key] for r in rows)) * 1.12)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.93), ncol=2)
+    fig.suptitle("Training chips: observed vs within-chip spatial shuffle", y=0.99)
     fig.text(0.5, 0.01, "0 ≤ biomass < 100 Mg/ha; SD conditional on center pixel in bin; edge windows use available pixels.\n"
              "Shuffles preserve equal bin pixels per chip; descriptive null, not a significance test; patches are 8-connected.",
              ha="center", va="bottom", fontsize=9)
-    fig.set_layout_engine("constrained", rect=(0, 0.08, 1, 1))
+    fig.set_layout_engine("constrained", rect=(0, 0.12, 1, 0.84))
     return fig
 
 
