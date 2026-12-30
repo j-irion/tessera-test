@@ -60,7 +60,7 @@ def connected_summary(mask):
         selected = (sizes >= lo) & (sizes < hi)
         result[f"components_c{i}"] = int(selected.sum())
         result[f"pixels_c{i}"] = int(sizes[selected].sum())
-    result["pixels_ge100"] = int(result["pixels_c2"] + result["pixels_c3"] + result["pixels_c4"])
+    result["pixels_ge100"] = int(result["pixels_c3"] + result["pixels_c4"])
     result["pixels_ge1000"] = int(sizes[sizes >= 1000].sum())
     return result
 
@@ -147,6 +147,8 @@ def process_chip(task):
     chip_id, split, folder = task
     with rasterio.open(Path(folder) / f"{chip_id}_agbm.tif") as src:
         values = src.read(1)
+    if values.shape != (256, 256):
+        raise ValueError(f"Unexpected reference map shape for {chip_id}: {values.shape}")
     chip, rows = analyze_array(values)
     chip.update({"chip_id": chip_id, "split": split})
     for row in rows:
@@ -158,16 +160,16 @@ def process_null_chip(task):
     chip_id, folder, index, permutations = task
     with rasterio.open(Path(folder) / f"{chip_id}_agbm.tif") as src:
         values = src.read(1)
-    layouts = [("observed", values)]
+    layouts = [("observed", 0, values)]
     flat = values.ravel()
     for rep in range(permutations):
         rng = np.random.default_rng(np.random.SeedSequence([234, index, rep]))
-        layouts.append(("shuffled", flat[rng.permutation(flat.size)].reshape(values.shape)))
+        layouts.append(("shuffled", rep, flat[rng.permutation(flat.size)].reshape(values.shape)))
     out = []
-    for layout, arr in layouts:
+    for layout, rep, arr in layouts:
         chip, rows = analyze_array(arr)
         for row in rows:
-            out.append({"chip_id": chip_id, "layout": layout, "rep": 0, **row,
+            out.append({"chip_id": chip_id, "layout": layout, "rep": rep, **row,
                         "moran_raw": chip["moran_raw"], "moran_log1p": chip["moran_log1p"],
                         "local_sd3_overall": chip["local_sd3_mean"]})
     return out
@@ -294,7 +296,7 @@ def plot_examples(selected, label_dir, feature_dir, out_dir, stem, suptitle, ext
         cb.ax.set_yticklabels(labels, fontsize=7)
         share_large = 100.0 * b0_100["pixels_ge100"] / max(1, b0_100["pixels"])
         row[3].set_title(f"0–<100 patches (8-connected) by size\n{b0_100['components']} patches · {share_large:.1f}% in ≥1 ha patches")
-        row[3].text(0.02, 0.02, f"Moran I(log) {chip_stats['moran_log1p']:.2f} · local SD3 {chip_stats['local_sd3_mean']:.1f}",
+        row[3].text(0.02, 0.02, f"Moran I(log) {chip_stats['moran_log1p']:.2f} · whole-chip mean local SD9 {chip_stats['local_sd9_mean']:.1f} Mg/ha",
                     transform=row[3].transAxes, fontsize=7.5, color="black",
                     bbox=dict(facecolor="white", alpha=0.82, edgecolor="none", pad=2))
         for ax in row:
@@ -307,7 +309,7 @@ def plot_examples(selected, label_dir, feature_dir, out_dir, stem, suptitle, ext
     plt.close(fig)
 
 
-def plot_summary(summary, null_rows, out_dir):
+def plot_summary(summary, null_rows, out_dir, test_chip_count, null_chip_count, permutations):
     import numpy as np
     plt.rcParams.update({"font.size": 9})
     test = [r for r in summary if r["split"] == "test"]
@@ -346,7 +348,7 @@ def plot_summary(summary, null_rows, out_dir):
     ax.bar(x + w / 2, sd9, width=w, color="#76b7b2", label="Local SD 9×9 (90 m window)")
     ax.axvline(len(order) - 1.5, color="black", linestyle="--", linewidth=0.8)
     ax.set_xticks(x, labels, rotation=35, ha="right"); ax.set_ylabel("Mean local standard deviation (Mg/ha)")
-    ax.set_title("C. Local biomass variability (no bin boundaries inside windows)")
+    ax.set_title("C. Local biomass variability (windows include all biomass values)\nPixel-weighted within each bin")
     ax.legend(fontsize=8)
 
     ax = axes[1, 1]
@@ -358,7 +360,7 @@ def plot_summary(summary, null_rows, out_dir):
     ax.set_xticks(x, labels, rotation=35, ha="right"); ax.set_ylabel("% of pixels in the bin")
     ax.set_title("D. Local Moran (LISA) quadrant shares (relative to chip mean)\n4 rook neighbors; descriptive quadrants, no permutation filter")
 
-    fig.suptitle("Spatial grouping of reference biomass · all 2,773 test chips (one reference map per chip)", fontsize=14, fontweight="bold")
+    fig.suptitle(f"Spatial grouping of reference biomass · {test_chip_count:,} test chips (one reference map per chip)", fontsize=14, fontweight="bold")
     for ext in ("png", "pdf"):
         fig.savefig(out_dir / f"03_cluster_moran_variance_summary.{ext}", dpi=180, bbox_inches="tight")
     plt.close(fig)
@@ -371,7 +373,7 @@ def plot_summary(summary, null_rows, out_dir):
     x = np.arange(len(norder)); w = 0.36
     for ax, key, title, ylabel in (
         (axes[0], "mean_local_sd9_mg_ha", "Local SD in 9×9 neighborhoods (90 m)", "Mean local SD (Mg/ha)"),
-        (axes[1], "mean_pixel_share_ge100_percent", "Pixels in connected patches ≥1 ha (≥100 pixels)", "% of bin pixels"),
+        (axes[1], "mean_pixel_share_ge100_percent", "Pixels in connected patches ≥1 ha (≥100 pixels)", "Mean % of bin pixels per chip-layout"),
     ):
         obs = [nr[("observed", b[0])][key] for b in norder]
         shf = [nr[("shuffled", b[0])][key] for b in norder]
@@ -379,7 +381,7 @@ def plot_summary(summary, null_rows, out_dir):
         ax.bar(x + w / 2, shf, width=w, color="#b2182b", alpha=0.85, label="Same pixel values, randomly shuffled positions")
         ax.set_xticks(x, nlabels, rotation=35, ha="right"); ax.set_ylabel(ylabel); ax.set_title(title)
         ax.legend(fontsize=8)
-    fig.suptitle("Why histogram imbalance matters: observed maps vs pixel-shuffled null (400 test chips × 2 shuffles)", fontsize=13, fontweight="bold")
+    fig.suptitle(f"Observed vs pixel-shuffled maps ({null_chip_count} test chips × {permutations} shuffles)\nMeans over chip-layout pairs containing the bin", fontsize=13, fontweight="bold")
     for ext in ("png", "pdf"):
         fig.savefig(out_dir / f"04_spatial_shuffle_benchmark.{ext}", dpi=180, bbox_inches="tight")
     plt.close(fig)
@@ -436,14 +438,14 @@ def plot_distribution_scales(dist, dist_raw, summary, chips_df, out_dir):
     ax.legend(fontsize=8)
 
     ax = axes[0, 1]
-    grid = np.arange(0, 301)
+    grid = np.arange(1, 301)
     for split, color in (("train", "#4c78a8"), ("test", "#f58518")):
-        hist = dist_raw[split][0]; cum = np.cumsum(hist[:301]) / dist[split]["pixel_count"] * 100
+        hist = dist_raw[split][0]; cum = np.cumsum(hist[:300]) / dist[split]["pixel_count"] * 100
         ax.plot(grid, cum, color=color, linewidth=2, label=f"{split.capitalize()} chips")
-        ax.scatter([0], [100 * float(hist[:1].sum()) / dist[split]["pixel_count"]], color=color, zorder=4)
+        ax.scatter([0], [dist[split]["exact0_percent"]], color=color, zorder=4)
     ax.axvline(100, color="grey", linestyle=":", linewidth=1); ax.grid(alpha=0.2)
-    ax.set_xlabel("Biomass threshold (Mg/ha; dots at 0 mark exact-zero share)")
-    ax.set_ylabel("Cumulative % of pixels ≤ x (up to 300 shown)")
+    ax.set_xlabel("Biomass threshold (Mg/ha; dots mark exact-zero share)")
+    ax.set_ylabel("Cumulative % of pixels < threshold (1 Mg/ha bins)")
     ax.set_title("B. Cumulative biomass distribution (one reference map per chip)"); ax.legend()
 
     ax = axes[1, 0]
@@ -456,14 +458,14 @@ def plot_distribution_scales(dist, dist_raw, summary, chips_df, out_dir):
         ax.plot([m for _, m in sizes], ys, marker="o", color=color, label=label)
     ax.set_xlabel("Neighborhood window side length (m)")
     ax.set_ylabel("Mean local SD (Mg/ha)"); ax.grid(alpha=0.2)
-    ax.set_title("C. Local SD vs window size (9×9 = 90 m side; smaller also shown)")
+    ax.set_title("C. Local SD vs window size (pixel-weighted within each bin)")
     ax.legend(fontsize=8)
 
     ax = axes[1, 1]
     data = [chips_df[chips_df["split"] == "test"][col].values for col in ("moran_raw", "moran_log1p")]
     ax.boxplot(data, tick_labels=["Raw biomass", "log(1 + biomass)"], showfliers=False)
     ax.set_ylabel("Per-chip global Moran’s I (4 neighbors)")
-    ax.set_title(f"D. Moran’s I across 2,773 test chips\nMedian raw {float(np.median(data[0])):.2f}; log1p median {chips_df[chips_df['split']=='test']['moran_log1p'].median():.2f}")
+    ax.set_title(f"D. Moran’s I across {len(data[0]):,} test chips\nMedian raw {float(np.median(data[0])):.2f}; log1p median {chips_df[chips_df['split']=='test']['moran_log1p'].median():.2f}")
     for ext in ("png", "pdf"):
         fig.savefig(out_dir / f"05_value_distribution_and_local_sd_scales.{ext}", dpi=180, bbox_inches="tight")
     plt.close(fig)
@@ -523,6 +525,7 @@ def main():
             null_rows.extend(chunk)
             if done % 50 == 0 or done == len(null_tasks):
                 print(f"Null sample maps: {done}/{len(null_tasks)}", flush=True)
+    pd.DataFrame(null_rows).to_csv(out / "spatial_shuffle_per_chip_per_bin_metrics.csv.gz", index=False)
     nsummary = null_summary(null_rows)
     write_csv(out / "spatial_shuffle_summary.csv", nsummary)
     (out / "spatial_shuffle_summary.json").write_text(json.dumps(nsummary, indent=2) + "\n")
@@ -556,7 +559,7 @@ def main():
     plot_examples(spectrum_items, label_test, feature_test, out, "02_test_examples_low_biomass_spectrum",
                   "Test examples spanning the 5th, 35th, 75th and 98th percentiles of chip 0–<100 pixel share",
                   "Selected from held-out test chips to show maps with very little through very much low biomass.")
-    plot_summary(summary, nsummary, out)
+    plot_summary(summary, nsummary, out, len(test_ids), len(null_tasks), args.permutations)
 
     # Compact exact summary metrics for the four referenced maps.
     four_summary = []
@@ -567,7 +570,9 @@ def main():
             "chip_id": cid, "mean_biomass": chip["mean_biomass"], "exact0_percent": 100 * chip["zero_fraction"],
             "fraction_0_100_percent": 100 * chip["fraction_0_100"],
             "b0_100_components": b["b0_100"]["components"],
-            "b0_100_median_patch_share_in_ge100px_percent": 100.0 * b["b0_100"]["pixels_ge100"] / max(1, b["b0_100"]["pixels"]),
+            "b0_100_pixel_share_in_ge100px_patches_percent": 100.0 * b["b0_100"]["pixels_ge100"] / max(1, b["b0_100"]["pixels"]),
+            "b0_100_largest_patch_share_percent": 100.0 * b["b0_100"]["largest_pixels"] / max(1, b["b0_100"]["pixels"]),
+            "b0_100_mean_local_sd9_mg_ha": b["b0_100"]["local_sd9_sum"] / max(1, b["b0_100"]["pixels"]),
             "b0_100_pixels_in_1_to_9px_components_percent": 100.0 * b["b0_100"]["pixels_c0"] / max(1, b["b0_100"]["pixels"]),
             "b0_50_pixel_share_percent": 100 * b["b0_50"]["pixels"] / PIXELS_PER_CHIP,
             "moran_raw": chip["moran_raw"], "moran_log1p": chip["moran_log1p"], "local_sd3_mean": chip["local_sd3_mean"],
@@ -584,7 +589,8 @@ def main():
         "local_sd": "population SD over valid pixels in 3x3 (30m), 5x5 (50m), 9x9 (90m) and 15x15 (150m) windows, border windows use available neighbors",
         "value_distribution": dist_summary,
         "spatial_shuffle_null": {"sampled_test_chips": len(null_tasks), "permutations_per_chip": args.permutations,
-                                 "method": "random permutation of pixel positions within each chip, preserving its exact biomass histogram"},
+                                 "method": "random permutation of pixel positions within each chip, preserving its exact biomass histogram",
+                                 "summary_weighting": "unweighted mean over chip-layout pairs containing the bin; population bin pixel shares and mean local SD are pixel-weighted"},
         "referenced_four_chip_ids": four_ids, "low_fraction_spectrum_test_ids": spectrum_ids,
         "global_test_moran_raw_median": float(chips_df[chips_df["split"] == "test"]["moran_raw"].median()),
         "global_test_moran_log1p_median": float(chips_df[chips_df["split"] == "test"]["moran_log1p"].median()),
