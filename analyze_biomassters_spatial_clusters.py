@@ -315,7 +315,7 @@ def plot_summary(summary, null_rows, out_dir):
     test = [r for r in summary if r["split"] == "test"]
     order = BINS[:7] + [BINS[9]]
     by_id = {r["bin_id"]: r for r in test}
-    labels = [r["bin_label"].replace(" (original)", "*") for r in order]
+    labels = [b[1].replace(" (original)", "*") for b in order]
     colors = ["#d73027", "#fc8d59", "#fee08b", "#91cf60", "#1a9850"]
 
     fig, axes = plt.subplots(2, 2, figsize=(14.5, 10.5), layout="constrained")
