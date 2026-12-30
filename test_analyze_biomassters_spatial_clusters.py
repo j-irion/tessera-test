@@ -49,7 +49,7 @@ class EndToEndSyntheticTest(unittest.TestCase):
         import json, sys, tempfile
         from pathlib import Path
         from unittest.mock import patch
-        import rasterio
+        import rasterio, tifffile
         from rasterio.transform import from_origin
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -72,8 +72,8 @@ class EndToEndSyntheticTest(unittest.TestCase):
                     yy, xx = np.indices((256, 256))
                     arr = np.where(xx < 60 + i * 25, (i * 7) % 90, 40 + (yy % 7) * 35).astype(np.float32)
                     write_tif(data / f"biomassters_paper_01/{split}_agbm/{cid}_agbm.tif", arr)
-                    feat = np.stack([np.full((256, 256), b * 100, dtype=np.float32) for b in range(1, 12)])
-                    write_tif(data / f"biomassters_paper_01/{split}_features/{cid}_S2_06.tif", feat)
+                    feat = np.stack([np.full((256, 256), b * 100, dtype=np.float32) for b in range(1, 12)], axis=-1)
+                    tifffile.imwrite(data / f"biomassters_paper_01/{split}_features/{cid}_S2_06.tif", feat)
             (data / "biomassters_dataset_structure_02").mkdir()
             (data / "biomassters_dataset_structure_02/metadata.json").write_text(json.dumps({"example_chips": ["train0", "train1", "train2", "train3"]}))
             out = root / "results/out"
