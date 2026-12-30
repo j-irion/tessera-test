@@ -44,5 +44,47 @@ class SpatialClusterTests(unittest.TestCase):
             ana.analyze_array(np.array([[np.nan]], dtype=np.float32))
 
 
+class EndToEndSyntheticTest(unittest.TestCase):
+    def test_full_pipeline_on_synthetic_project(self):
+        import json, sys, tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import rasterio
+        from rasterio.transform import from_origin
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / "data"
+            for sub in ("biomassters_paper_01/train_agbm", "biomassters_paper_01/test_agbm",
+                        "biomassters_paper_01/train_features", "biomassters_paper_01/test_features",
+                        "biomassters_year_seasons_01/teacher"):
+                (data / sub).mkdir(parents=True, exist_ok=True)
+            def write_tif(path, arr):
+                with rasterio.open(path, "w", driver="GTiff", height=arr.shape[0], width=arr.shape[1],
+                                   count=1 if arr.ndim == 2 else arr.shape[0], dtype="float32", transform=from_origin(0, 0, 10, 10)) as dst:
+                    if arr.ndim == 2: dst.write(arr, 1)
+                    else: dst.write(arr)
+            for split, n in (("train", 4), ("test", 4)):
+                ids = [f"{split}{i}" for i in range(n)]
+                (data / "biomassters_paper_01" / f"{split}_Data_list.csv").write_text("chip_id\n" + "\n".join(ids) + "\n")
+                if split == "train":
+                    (data / "biomassters_year_seasons_01/teacher/train_Data_list.csv").write_text("chip_id\n" + "\n".join(ids) + "\n")
+                for i, cid in enumerate(ids):
+                    yy, xx = np.indices((64, 64))
+                    arr = np.where(xx < 20 + i * 8, (i * 7) % 90, 40 + (yy % 7) * 35).astype(np.float32)
+                    write_tif(data / f"biomassters_paper_01/{split}_agbm/{cid}_agbm.tif", arr)
+                    feat = np.stack([np.full((64, 64), b * 100, dtype=np.float32) for b in range(1, 9)])
+                    write_tif(data / f"biomassters_paper_01/{split}_features/{cid}_S2_06.tif", feat)
+            (data / "biomassters_dataset_structure_02").mkdir()
+            (data / "biomassters_dataset_structure_02/metadata.json").write_text(json.dumps({"example_chips": ["train0", "train1", "train2", "train3"]}))
+            out = root / "results/out"
+            argv = ["analyze_biomassters_spatial_clusters.py", "--project", str(root), "--output", str(out), "--workers", "1", "--null-chips", "2", "--permutations", "1"]
+            with patch.object(sys, "argv", argv):
+                ana.main()
+            self.assertTrue((out / "01_referenced_four_chips_spatial_structure.png").is_file())
+            self.assertTrue((out / "03_cluster_moran_variance_summary.pdf").is_file())
+            self.assertTrue((out / "05_value_distribution_and_local_sd_scales.png").is_file())
+            self.assertTrue((out / "metadata.json").is_file())
+
+
 if __name__ == "__main__":
     unittest.main()

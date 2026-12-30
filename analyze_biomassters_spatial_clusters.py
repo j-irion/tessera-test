@@ -209,7 +209,7 @@ def population_summary(chip_rows, bin_rows, splits):
                 "local_sd3_lt20_share_percent": 100.0 * int(g["local_sd3_lt20_pixels"].sum()) / pixels if pixels else 0.0,
                 "lisa_low_low_share_percent": 100.0 * int(g["lisa_low_low_pixels"].sum()) / pixels if pixels else 0.0,
                 "lisa_same_sign_share_percent": 100.0 * int(g["lisa_same_sign_pixels"].sum()) / pixels if pixels else 0.0,
-                "lisa_opposite_sign_share_percent": 100.0 * int(g["lisa_opposite_sign_share_percent"].sum()) / pixels if pixels else 0.0,
+                "lisa_opposite_sign_share_percent": 100.0 * int(g["lisa_opposite_sign_pixels"].sum()) / pixels if pixels else 0.0,
             }
             for i in range(len(SIZE_BOUNDS)):
                 row[f"component_share_class{i}_percent"] = 100.0 * int(g[f"components_c{i}"].sum()) / int(g["components"].sum()) if g["components"].sum() else 0.0
