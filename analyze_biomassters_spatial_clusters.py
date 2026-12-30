@@ -65,17 +65,19 @@ def connected_summary(mask):
     return result
 
 
-def neighbor_sum_count(values):
+def neighbor_sum_count(values, connectivity=4):
+    if connectivity not in (4, 8):
+        raise ValueError("Neighborhood connectivity must be 4 or 8")
     arr = np.asarray(values, dtype=np.float64)
     padded = np.pad(arr, 1, mode="constant")
     weights = np.pad(np.ones_like(arr), 1, mode="constant")
     total = np.zeros_like(arr); count = np.zeros_like(arr)
-    for dy in (-1, 0, 1):
-        for dx in (-1, 0, 1):
-            if dy == 0 and dx == 0:
-                continue
-            total += padded[1 + dy:1 + dy + arr.shape[0], 1 + dx:1 + dx + arr.shape[1]]
-            count += weights[1 + dy:1 + dy + arr.shape[0], 1 + dx:1 + dx + arr.shape[1]]
+    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    if connectivity == 8:
+        directions += [(-1, -1), (-1, 1), (1, -1), (1, 1)]
+    for dy, dx in directions:
+        total += padded[1 + dy:1 + dy + arr.shape[0], 1 + dx:1 + dx + arr.shape[1]]
+        count += weights[1 + dy:1 + dy + arr.shape[0], 1 + dx:1 + dx + arr.shape[1]]
     return total, count
 
 
@@ -109,7 +111,7 @@ def analyze_array(values):
     arr64 = values.astype(np.float64)
     mean = float(arr64.mean()); std = float(arr64.std())
     z = (arr64 - mean) / std if std > 1e-12 else np.zeros_like(arr64)
-    neighbor_z_sum, neighbor_n = neighbor_sum_count(z)
+    neighbor_z_sum, neighbor_n = neighbor_sum_count(z, connectivity=4)
     lag_z = neighbor_z_sum / neighbor_n
     ll = (z < 0) & (lag_z < 0)
     same_sign = ((z < 0) & (lag_z < 0)) | ((z > 0) & (lag_z > 0))
@@ -462,7 +464,7 @@ def plot_distribution_scales(dist, dist_raw, summary, chips_df, out_dir):
     ax = axes[1, 1]
     data = [chips_df[chips_df["split"] == "test"][col].values for col in ("moran_raw", "moran_log1p")]
     ax.boxplot(data, tick_labels=["Raw biomass", "log(1 + biomass)"], showfliers=False)
-    ax.set_ylabel("Per-chip global Moran’s I (8 neighbors)")
+    ax.set_ylabel("Per-chip global Moran’s I (4 neighbors)")
     ax.set_title(f"D. Moran’s I across 2,773 test chips\nMedian raw {float(np.median(data[0])):.2f}; log1p median {chips_df[chips_df['split']=='test']['moran_log1p'].median():.2f}")
     for ext in ("png", "pdf"):
         fig.savefig(out_dir / f"05_value_distribution_and_local_sd_scales.{ext}", dpi=180, bbox_inches="tight")
@@ -579,8 +581,8 @@ def main():
         "train_chips": len(train_ids), "test_chips": len(test_ids), "one_map_per_chip": True,
         "primary_bins": [b[1] for b in BINS[:7]], "special_diagnostic_bins": [b[1] for b in BINS[7:]],
         "size_class_bounds_pixels": SIZE_BOUNDS, "size_class_labels": SIZE_LABELS,
-        "moran_weights": "8-neighbor binary symmetric weights, global I on raw and log1p biomass",
-        "lisa": "descriptive quadrants of standardized value z and row-averaged neighbor lag z; no permutation significance filter",
+        "moran_weights": "4-neighbor rook binary weights (equal 10m spacing), global I on raw and log1p biomass",
+        "lisa": "4-neighbor rook weights; descriptive quadrants of standardized value z and averaged neighbor lag z; no permutation significance filter",
         "local_sd": "population SD over valid pixels in 3x3 (30m), 5x5 (50m), 9x9 (90m) and 15x15 (150m) windows, border windows use available neighbors",
         "value_distribution": dist_summary,
         "spatial_shuffle_null": {"sampled_test_chips": len(null_tasks), "permutations_per_chip": args.permutations,
