@@ -69,10 +69,10 @@ class EndToEndSyntheticTest(unittest.TestCase):
                 if split == "train":
                     (data / "biomassters_year_seasons_01/teacher/train_Data_list.csv").write_text("chip_id\n" + "\n".join(ids) + "\n")
                 for i, cid in enumerate(ids):
-                    yy, xx = np.indices((64, 64))
-                    arr = np.where(xx < 20 + i * 8, (i * 7) % 90, 40 + (yy % 7) * 35).astype(np.float32)
+                    yy, xx = np.indices((256, 256))
+                    arr = np.where(xx < 60 + i * 25, (i * 7) % 90, 40 + (yy % 7) * 35).astype(np.float32)
                     write_tif(data / f"biomassters_paper_01/{split}_agbm/{cid}_agbm.tif", arr)
-                    feat = np.stack([np.full((64, 64), b * 100, dtype=np.float32) for b in range(1, 9)])
+                    feat = np.stack([np.full((256, 256), b * 100, dtype=np.float32) for b in range(1, 12)])
                     write_tif(data / f"biomassters_paper_01/{split}_features/{cid}_S2_06.tif", feat)
             (data / "biomassters_dataset_structure_02").mkdir()
             (data / "biomassters_dataset_structure_02/metadata.json").write_text(json.dumps({"example_chips": ["train0", "train1", "train2", "train3"]}))

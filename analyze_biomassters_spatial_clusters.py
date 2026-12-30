@@ -223,7 +223,7 @@ def null_summary(null_rows):
     df = pd.DataFrame(null_rows)
     out = []
     for layout in ("observed", "shuffled"):
-        for spec in BINS[:7] + BINS[9:]:
+        for spec in BINS:
             bid, label = spec[0], spec[1]
             g = df[(df["layout"] == layout) & (df["bin_id"] == bid) & (df["pixels"] > 0)]
             out.append({
@@ -267,38 +267,36 @@ def cluster_size_image(values):
 
 
 def plot_examples(selected, label_dir, feature_dir, out_dir, stem, suptitle, extra):
-    import matplotlib.cm as cm
-    from matplotlib.colors import Normalize
-    fig, axes = plt.subplots(len(selected), 4, figsize=(17, 3.9 * len(selected)), layout="constrained")
+    from plot_biomassters_stories import contrast, rgb_raw
+    rgb_list = contrast([rgb_raw(Path(feature_dir) / f"{item['chip_id']}_S2_06.tif") for item in selected])
+    fig, axes = plt.subplots(len(selected), 4, figsize=(17.5, 3.7 * len(selected)), layout="constrained")
     if len(selected) == 1:
         axes = axes[None, :]
-    for row, item in zip(axes, selected):
+    for row, item, rgb in zip(axes, selected, rgb_list):
         chip_id = item["chip_id"]
         with rasterio.open(Path(label_dir) / f"{chip_id}_agbm.tif") as src:
             values = src.read(1)
-        with rasterio.open(Path(feature_dir) / f"{chip_id}_S2_06.tif") as src:
-            rgb = np.moveaxis(src.read([4, 3, 2]).astype(np.float32), 0, -1) / 4000.0
-        rgb = np.clip(rgb, 0, 1) ** 0.8
         chip_stats, bin_stats = analyze_array(values)
         b0_100 = next(r for r in bin_stats if r["bin_id"] == "b0_100")
-        row[0].imshow(rgb); row[0].set_title(f"{chip_id} · Sentinel-2 RGB (Mar)")
+        row[0].imshow(rgb)
+        row[0].set_title(f"{chip_id}\nMarch Sentinel-2 RGB")
         im = row[1].imshow(values, cmap="viridis", vmin=0, vmax=300)
         fig.colorbar(im, ax=row[1], fraction=0.035, pad=0.02, extend="max", label="Mg/ha")
-        row[1].set_title(f"Reference map · mean {chip_stats['mean_biomass']:.1f} Mg/ha\nexact 0: {100*chip_stats['zero_fraction']:.1f}% · 0–<100: {100*chip_stats['fraction_0_100']:.1f}%")
+        row[1].set_title(f"Reference biomass · mean {chip_stats['mean_biomass']:.1f} Mg/ha\nexact 0: {100*chip_stats['zero_fraction']:.1f}%")
         codes, cmap, labels = discrete_bin_image(values)
         im = row[2].imshow(codes, cmap=cmap, vmin=-0.5, vmax=len(labels) - 0.5)
-        cb = fig.colorbar(im, ax=row[2], ticks=range(len(labels)), fraction=0.045, pad=0.02)
+        cb = fig.colorbar(im, ax=row[2], ticks=range(len(labels)), fraction=0.04, pad=0.015)
         cb.ax.set_yticklabels(labels, fontsize=7)
-        row[2].set_title("Discrete bins: 50 Mg/ha width + exact 0 shown separately")
+        row[2].set_title(f"50-Mg/ha bins + exact 0 separate\n0–<100 pixels: {100*chip_stats['fraction_0_100']:.1f}%")
         codes, cmap, labels = cluster_size_image(values)
         im = row[3].imshow(codes, cmap=cmap, vmin=-0.5, vmax=len(labels) - 0.5)
-        cb = fig.colorbar(im, ax=row[3], ticks=range(len(labels)), fraction=0.045, pad=0.02)
+        cb = fig.colorbar(im, ax=row[3], ticks=range(len(labels)), fraction=0.04, pad=0.015)
         cb.ax.set_yticklabels(labels, fontsize=7)
         share_large = 100.0 * b0_100["pixels_ge100"] / max(1, b0_100["pixels"])
-        row[3].set_title(
-            f"0–<100 patches (8-connected) by size class\n{b0_100['components']} patches · {share_large:.1f}% of 0–<100 pixels in ≥1 ha patches\n"
-            f"Moran I (log1p) {chip_stats['moran_log1p']:.2f} · local SD3×3 {chip_stats['local_sd3_mean']:.1f} Mg/ha"
-        )
+        row[3].set_title(f"0–<100 patches (8-connected) by size\n{b0_100['components']} patches · {share_large:.1f}% in ≥1 ha patches")
+        row[3].text(0.02, 0.02, f"Moran I(log) {chip_stats['moran_log1p']:.2f} · local SD3 {chip_stats['local_sd3_mean']:.1f}",
+                    transform=row[3].transAxes, fontsize=7.5, color="black",
+                    bbox=dict(facecolor="white", alpha=0.82, edgecolor="none", pad=2))
         for ax in row:
             ax.set_xticks([]); ax.set_yticks([])
     fig.suptitle(suptitle, fontsize=15, fontweight="bold")
@@ -358,7 +356,7 @@ def plot_summary(summary, null_rows, out_dir):
     ax.bar(x + w / 2, ll, width=w, color="#d95f02", alpha=0.85, label="Low–Low specifically (z<0, neighbor mean<mean)")
     ax.axvline(len(order) - 1.5, color="black", linestyle="--", linewidth=0.8)
     ax.set_xticks(x, labels, rotation=35, ha="right"); ax.set_ylabel("% of pixels in the bin")
-    ax.set_title("D. Local Moran (LISA) quadrant shares (relative to chip mean)\n8 neighbors; descriptive quadrants, no permutation filter")
+    ax.set_title("D. Local Moran (LISA) quadrant shares (relative to chip mean)\n4 rook neighbors; descriptive quadrants, no permutation filter")
 
     fig.suptitle("Spatial grouping of reference biomass · all 2,773 test chips (one reference map per chip)", fontsize=14, fontweight="bold")
     for ext in ("png", "pdf"):
