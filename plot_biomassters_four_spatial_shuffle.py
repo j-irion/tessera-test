@@ -56,7 +56,7 @@ def plot_rows(rows, permutations):
     fig.text(0.5, 0.01, "0 ≤ biomass < 100 Mg/ha; SD conditional on center pixel in bin; edge windows use available pixels.\n"
              "Shuffles preserve equal bin pixels per chip; descriptive null, not a significance test; patches are 8-connected.",
              ha="center", va="bottom", fontsize=9)
-    fig.set_layout_engine("constrained", rect=(0, 0.12, 1, 0.84))
+    fig.set_layout_engine("constrained", rect=(0, 0.12, 1, 0.68))
     return fig
 
 
