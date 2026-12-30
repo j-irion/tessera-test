@@ -1,4 +1,5 @@
 """Joint TerraMind UMAP of matched training and test chips across seasons."""
+import argparse
 import csv
 import glob
 import json
@@ -47,7 +48,12 @@ def choose_observations(ids, observed, count, seed):
 
 
 def main():
-    if OUTPUT.exists(): raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    output = args.output
+    if output.exists(): raise FileExistsError(f"Refusing to overwrite {output}")
     torch.set_num_threads(6)
     ids = load_ids()
     with TRACKER.open(newline="") as f:
@@ -59,8 +65,9 @@ def main():
     encoder_name, _, _, bands = SPECS["terramind"]
     enc_cfg = OmegaConf.load(PANGAEA / "configs/encoder" / (encoder_name + ".yaml")); enc_cfg.input_bands = {"optical": bands}
     preprocess = kd.preprocessor(cfg, bands)
-    checkpoint = glob.glob(str(ROOT / "data/runs/biomassters_year_seasons_01/teacher/terramind/**/checkpoint__best.pth"), recursive=True)
-    if len(checkpoint) != 1: raise ValueError("Expected exactly one annual TerraMind checkpoint")
+    checkpoint = ([str(args.checkpoint.resolve())] if args.checkpoint is not None else
+                  glob.glob(str(ROOT / "data/runs/biomassters_year_seasons_01/teacher/terramind/**/checkpoint__best.pth"), recursive=True))
+    if len(checkpoint) != 1 or not Path(checkpoint[0]).is_file(): raise ValueError("Expected exactly one annual TerraMind checkpoint")
     model = instantiate(enc_cfg)
     state = torch.load(checkpoint[0], map_location="cpu", weights_only=False, mmap=True)
     epoch = int(state["epoch"]); model.load_state_dict(encoder_state(state), strict=True); del state
@@ -84,17 +91,17 @@ def main():
                     print(f"{split}: {min(2*i, len(rows))}/{len(rows)} observations in {time.monotonic()-start:.0f}s", flush=True)
     features = np.concatenate(features)
     if len(features) != len(selected): raise ValueError("Feature count mismatch")
-    OUTPUT.mkdir(parents=True, exist_ok=False)
-    np.savez_compressed(OUTPUT / "features.npz", features=features)
-    (OUTPUT / "observations.json").write_text(json.dumps(selected, indent=2) + "\n")
+    output.mkdir(parents=True, exist_ok=False)
+    np.savez_compressed(output / "features.npz", features=features)
+    (output / "observations.json").write_text(json.dumps(selected, indent=2) + "\n")
     print("Fitting one joint UMAP", flush=True)
     projection = umap.UMAP(n_neighbors=15, min_dist=.1, metric="cosine", random_state=SEED, n_jobs=1).fit_transform(features)
-    np.save(OUTPUT / "umap.npy", projection)
+    np.save(output / "umap.npy", projection)
     summary = {"seed": SEED, "chips_per_split": PER_SPLIT, "observations": len(selected), "months_per_chip": "one random available image in each season",
         "split": ["train", "test"], "teacher_checkpoint": checkpoint[0], "teacher_epoch": epoch,
         "encoder_features": "spatial mean of final TerraMind encoder layer, L2 normalized", "fit": "one joint UMAP; cosine metric, n_neighbors=15, min_dist=0.1",
         "device": "CPU", "cloud_filter": "none", "month_counts": {s: {str(m): sum(r["season"] == s and r["month"] == m for r in selected) for m in SEASONS[s]} for s in ORDER}}
-    (OUTPUT / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     split = np.asarray([r["split"] for r in selected]); season = np.asarray([r["season"] for r in selected]); rng = np.random.default_rng(SEED)
     fig, axes = plt.subplots(2, 3, figsize=(10, 6.4), sharex=True, sharey=True, layout="constrained")
     overall = axes.flat[0]
@@ -111,7 +118,7 @@ def main():
     for ax in axes.flat[:5]:
         ax.set_xticks([]); ax.set_yticks([])
         for spine in ax.spines.values(): spine.set_visible(False)
-    fig.savefig(OUTPUT / "biomassters_season_terramind_umap.pdf"); plt.close(fig)
+    fig.savefig(output / "biomassters_season_terramind_umap.pdf"); plt.close(fig)
     print(json.dumps(summary, indent=2), flush=True)
 
 

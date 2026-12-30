@@ -1,4 +1,5 @@
 """Visualize seasonal teacher errors and paired annual-encoder feature changes."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -42,6 +43,14 @@ def paired_distances(features, rows):
 
 
 def main():
+    global RESULTS, FEATURES, OBSERVATIONS, OUTPUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results", type=Path, default=RESULTS)
+    parser.add_argument("--features", type=Path, default=FEATURES)
+    parser.add_argument("--observations", type=Path, default=OBSERVATIONS)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    RESULTS, FEATURES, OBSERVATIONS, OUTPUT = args.results, args.features, args.observations, args.output
     if OUTPUT.exists(): raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
     saved = json.loads(RESULTS.read_text())["results"]
     overall = np.asarray([saved[f"teacher_{s}"]["pooled_pixel_rmse"] for s in SEASONS])

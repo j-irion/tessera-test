@@ -13,8 +13,8 @@ class Batch4EvaluationsTest(unittest.TestCase):
         teachers = [j for j in regular if j["kind"] == "teacher"]
         self.assertEqual(len(teachers), 45)
         self.assertEqual(len([j for j in regular if j["kind"] == "student"]), 44)
-        self.assertEqual(len(ev.special_jobs(root)), 15)
-        self.assertEqual(len({j["id"] for j in ev.special_jobs(root)}), 15)
+        self.assertEqual(len(ev.special_jobs(root)), 18)
+        self.assertEqual(len({j["id"] for j in ev.special_jobs(root)}), 18)
 
     def test_pooled_four_sums_exact_squared_errors(self):
         items = []

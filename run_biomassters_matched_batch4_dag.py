@@ -145,13 +145,43 @@ def terminate_running(running):
         item["log"].close()
 
 
-def execute(root, gpus, preflight=True):
-    if root.exists() or root.is_symlink():
+def warm_gpu(env):
+    code = "import torch; torch.cuda.init(); assert torch.ones(1, device='cuda').sum().item() == 1"
+    last = None
+    for _ in range(3):
+        result = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=120)
+        if result.returncode == 0:
+            return
+        last = result.stderr.strip()[-1000:]
+        time.sleep(15)
+    raise RuntimeError(f"GPU initialization check failed three times: {last}")
+
+
+def preserve_partial_outputs(root, tasks, completed):
+    done = set(completed)
+    known = {task["id"] for task in tasks}
+    if not done <= known or any(not set(task["depends_on"]) <= done for task in tasks if task["id"] in done):
+        raise ValueError("Completed task set violates DAG dependencies")
+    moved = []
+    archive = root / "preserved_failed_attempts"
+    for task in tasks:
+        output = Path(task["output"])
+        if task["id"] not in done and (output.exists() or output.is_symlink()):
+            archive.mkdir(exist_ok=True)
+            destination = archive / f"{task['id']}.{int(time.time())}.{len(moved)}"
+            os.replace(output, destination)
+            moved.append(str(destination))
+    return moved
+
+
+def execute(root, gpus, preflight=True, resume=False):
+    if not resume and (root.exists() or root.is_symlink()):
         raise FileExistsError(f"Refusing existing run root: {root}")
+    if resume and (not root.is_dir() or root.is_symlink()):
+        raise FileNotFoundError(f"Cannot resume missing run root: {root}")
     if not gpus or len(set(gpus)) != len(gpus) or any(g < 0 for g in gpus):
         raise ValueError("GPUs must be distinct non-negative indices")
     tasks = build_plan(root)
-    by_id = {task["id"]: task for task in tasks}
     env_base = os.environ.copy()
     env_base["PATH"] = str(PANGAEA / ".venv/bin") + ":" + env_base.get("PATH", "")
     env_base["PYTHONPATH"] = str(PANGAEA) + ":" + str(PROJECT) + (":" + env_base["PYTHONPATH"] if env_base.get("PYTHONPATH") else "")
@@ -162,14 +192,25 @@ def execute(root, gpus, preflight=True):
         subprocess.run([sys.executable, "-u", str(SCRIPT_DIR / "verify_biomassters_batch4_setup.py")], env=env_base, check=True)
         check_gpus_idle(gpus)
 
-    root.parent.mkdir(parents=True, exist_ok=True)
-    root.mkdir()
+    if not resume:
+        root.parent.mkdir(parents=True, exist_ok=True)
+        root.mkdir()
     with (root / ".queue.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        (root / "logs").mkdir()
-        state = {"version": 1, "root": str(root), "plan_sha256": plan_digest(tasks), "gpus": gpus,
-                 "completed": [], "failed": None, "started_at_unix": time.time()}
-        save_json(root / "summary.json", state)
+        if resume:
+            state = json.loads((root / "summary.json").read_text())
+            if state["root"] != str(root) or state["plan_sha256"] != plan_digest(tasks):
+                raise ValueError("Existing queue plan or root differs; refusing resume")
+            for task_id in state["completed"]:
+                verify_task_output(next(task for task in tasks if task["id"] == task_id), root)
+            preserve_partial_outputs(root, tasks, state["completed"])
+            state.update({"gpus": gpus, "failed": None})
+            save_json(root / "summary.json", state)
+        else:
+            (root / "logs").mkdir()
+            state = {"version": 1, "root": str(root), "plan_sha256": plan_digest(tasks), "gpus": gpus,
+                     "completed": [], "failed": None, "started_at_unix": time.time()}
+            save_json(root / "summary.json", state)
         running = {}
         stopping = False
 
@@ -216,8 +257,11 @@ def execute(root, gpus, preflight=True):
                             raise FileExistsError(f"Task output already exists: {out}")
                         if task["action"] == "teacher":
                             out.parent.mkdir(parents=True, exist_ok=True)
-                        log = (root / "logs" / f"{task['id']}.log").open("xb")
                         env = dict(env_base, CUDA_VISIBLE_DEVICES=str(gpu))
+                        # Never initialize two fresh CUDA contexts simultaneously on this driver.
+                        warm_gpu(env)
+                        attempt = len(list((root / "logs").glob(task["id"] + ".*.log"))) + 1
+                        log = (root / "logs" / f"{task['id']}.{attempt}.log").open("xb")
                         try:
                             proc = subprocess.Popen(task_command(task, root), stdout=log, stderr=subprocess.STDOUT,
                                                     cwd=str(PANGAEA), env=env, start_new_session=True)
@@ -226,6 +270,7 @@ def execute(root, gpus, preflight=True):
                             raise
                         running[gpu] = {"task": task, "process": proc, "log": log, "start": time.monotonic()}
                         queue_log.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} START {task['id']} gpu={gpu} pid={proc.pid}\n")
+                        time.sleep(60)
                     time.sleep(2)
             state["finished_at_unix"] = time.time()
             save_json(root / "summary.json", state)
@@ -245,6 +290,7 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--plan", action="store_true")
     group.add_argument("--run", action="store_true")
+    group.add_argument("--resume", action="store_true", help="Explicitly continue a failed/interrupted queue after preserving partial task outputs")
     parser.add_argument("--gpus", default="0,1", help="Comma-separated physical GPU indices (default: 0,1)")
     parser.add_argument("--output-root", type=Path, default=DEFAULT_ROOT)
     args = parser.parse_args()
@@ -253,7 +299,7 @@ def main():
     if args.plan:
         print(json.dumps(build_plan(args.output_root), indent=2))
     else:
-        execute(args.output_root, [int(value) for value in args.gpus.split(",") if value != ""])
+        execute(args.output_root, [int(value) for value in args.gpus.split(",") if value != ""], resume=args.resume)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,5 @@
 """Continuous validation-area embedding, neighbor and vegetation-index plots."""
+import argparse
 import json
 from pathlib import Path
 
@@ -51,6 +52,12 @@ def save(fig, name):
 
 
 def main():
+    global SOURCE, OUTPUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, default=SOURCE)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    SOURCE, OUTPUT = args.source, args.output
     if OUTPUT.exists():
         raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
     if not (SOURCE / "metadata.json").is_file():

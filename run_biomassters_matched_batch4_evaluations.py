@@ -81,6 +81,9 @@ def special_jobs(run_root):
         jobs.append(dict(id=f"residual-teacher-annual-{model}", kind="teacher_residual", mode="annual", budget="full", model=model))
     for budget in ("full", "random10"):
         jobs.append(dict(id=f"residual-student-spring-{budget}", kind="student_residual", mode="spring", budget=budget, model="terramind"))
+    jobs.append(dict(id="teacher-example-original", kind="teacher_example", model="terramind", mode="march", budget="original"))
+    jobs.append(dict(id="feature-area", kind="features", task="area"))
+    jobs.append(dict(id="feature-umap", kind="features", task="umap"))
     return jobs
 
 
@@ -312,6 +315,22 @@ def execute_special(run_root, task_id):
     if job["kind"] == "student_residual":
         run_student_residual(run_root, job)
         return
+    if job["kind"] == "teacher_example":
+        checkpoint = find_teacher_checkpoint(run_root, "march", "terramind", "original")
+        output = run_root / "evaluations" / "special" / job["id"]
+        subprocess.run([sys.executable, "-u", str(SCRIPT_DIR / "plot_biomassters_teacher_example.py"),
+                        "--checkpoint", str(checkpoint), "--output", str(output)], check=True, cwd=str(PANGAEA))
+        if not (output / "metadata.json").is_file():
+            raise RuntimeError("Teacher example metadata missing")
+        return
+    if job["kind"] == "features":
+        from run_biomassters_matched_batch4_features import run_area, run_umap
+        (run_area if job["task"] == "area" else run_umap)(run_root)
+        expected = (run_root / "evaluations/special/area_plots/metrics.json" if job["task"] == "area"
+                    else run_root / "evaluations/special/finetuned_umap/metadata.json")
+        if not expected.is_file():
+            raise RuntimeError(f"Feature analysis output missing: {expected}")
+        return
     spec = teacher_spec(run_root, job)
     if job["kind"] == "mc":
         from evaluate_biomassters_spring_mc_dropout import run
@@ -328,6 +347,84 @@ def execute_special(run_root, task_id):
         raise RuntimeError(f"Expected evaluation output was not written: {expected}")
 
 
+def start_cpu_jobs(run_root):
+    import time
+    checkpoint = find_teacher_checkpoint(run_root, "annual", "terramind", "full")
+    cpu_root = run_root / "evaluations" / "cpu"
+    logs = run_root / "evaluations" / "logs_cpu"
+    logs.mkdir()
+    cpu_root.mkdir()
+    env = dict(os.environ, PYTHONPATH=f"{PANGAEA}:{PROJECT}", CUDA_VISIBLE_DEVICES="",
+               OMP_NUM_THREADS="6", MKL_NUM_THREADS="6")
+    specs = [("monthly_pilot", "evaluate_biomassters_monthly_pilot.py"), ("season_umap", "plot_biomassters_season_umap.py")]
+    running = []
+    for name, script in specs:
+        handle = (logs / f"{name}.log").open("xb")
+        proc = subprocess.Popen([sys.executable, "-u", str(SCRIPT_DIR / script), "--checkpoint", str(checkpoint),
+                                 "--output", str(cpu_root / name)], stdout=handle, stderr=subprocess.STDOUT,
+                                cwd=str(PANGAEA), env=env, start_new_session=True)
+        running.append((name, proc, handle))
+    return running
+
+
+def finish_cpu_jobs(running, timeout=6 * 3600):
+    import time
+    deadline = time.monotonic() + timeout
+    for name, proc, handle in running:
+        try:
+            remaining = deadline - time.monotonic()
+            code = proc.wait(timeout=max(1, remaining))
+        except subprocess.TimeoutExpired as exc:
+            raise RuntimeError(f"CPU analysis timed out: {name}") from exc
+        finally:
+            handle.close()
+        if code != 0:
+            raise RuntimeError(f"CPU analysis failed: {name}, exit {code}")
+
+
+def terminate_cpu_jobs(running):
+    import signal
+    for _, proc, handle in running:
+        if proc.poll() is None:
+            try:
+                os.killpg(proc.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        handle.close()
+
+
+def run_cpu_postplots(run_root):
+    import shutil
+    cpu_root = run_root / "evaluations" / "cpu"
+    pilot = cpu_root / "monthly_pilot"
+    season_umap = cpu_root / "season_umap"
+    if not (pilot / "completed.json").is_file() or not (season_umap / "umap.npy").is_file():
+        raise RuntimeError("CPU TerraMind analysis outputs are incomplete")
+    results_path = cpu_root / "season_results.json"
+    results = {"results": {}}
+    for season in SEASONS:
+        job = next(j for j in regular_jobs(run_root) if (j["kind"], j["model"], j["mode"], j["season"]) == ("teacher", "terramind", "annual", season))
+        results["results"][f"teacher_{season}"] = json.loads(regular_result_path(run_root, job).read_text())
+    results_path.write_text(json.dumps(results, indent=2) + "\n")
+    manifest_dir = cpu_root / "season_umap_manifest"
+    manifest_dir.mkdir()
+    manifest_copy = manifest_dir / "observations.json"
+    shutil.copy2(season_umap / "observations.json", manifest_copy)
+    env = dict(os.environ, PYTHONPATH=f"{PANGAEA}:{PROJECT}", CUDA_VISIBLE_DEVICES="", OMP_NUM_THREADS="6")
+    commands = [
+        [sys.executable, "-u", str(SCRIPT_DIR / "plot_biomassters_monthly_alternatives.py"), "--source", str(pilot),
+         "--output", str(run_root / "evaluations/derived/monthly_alternatives")],
+        [sys.executable, "-u", str(SCRIPT_DIR / "plot_biomassters_season_differences.py"), "--results", str(results_path),
+         "--features", str(season_umap / "features.npz"), "--observations", str(manifest_copy),
+         "--output", str(run_root / "evaluations/derived/season_differences")],
+    ]
+    logs = run_root / "evaluations" / "logs_cpu_post"
+    logs.mkdir()
+    for index, command in enumerate(commands):
+        with (logs / f"post_{index}.log").open("xb") as handle:
+            subprocess.run(command, stdout=handle, stderr=subprocess.STDOUT, cwd=str(PANGAEA), env=env, check=True)
+
+
 def run_all(run_root, gpus):
     evaluations = run_root / "evaluations"
     if evaluations.exists() or evaluations.is_symlink():
@@ -337,12 +434,20 @@ def run_all(run_root, gpus):
         raise RuntimeError("All 59 training/cache tasks must complete successfully before evaluation")
     check_gpus_idle(gpus)
     evaluations.mkdir()
-    run_pool(regular_jobs(run_root), gpus, run_root, evaluations / "logs_regular", lambda job: regular_command(run_root, job))
-    build_pooled_annual(run_root)
-    special = special_jobs(run_root)
-    run_pool(special, gpus, run_root, evaluations / "logs_special",
-             lambda job: [sys.executable, "-u", str(Path(__file__).resolve()), "--run-root", str(run_root), "--special-task", job["id"]])
-    (run_root / "EVALUATIONS_COMPLETE").write_text("ok\n")
+    running_cpu = []
+    try:
+        running_cpu = start_cpu_jobs(run_root)
+        run_pool(regular_jobs(run_root), gpus, run_root, evaluations / "logs_regular", lambda job: regular_command(run_root, job))
+        build_pooled_annual(run_root)
+        finish_cpu_jobs(running_cpu)
+        run_cpu_postplots(run_root)
+        special = special_jobs(run_root)
+        run_pool(special, gpus, run_root, evaluations / "logs_special",
+                 lambda job: [sys.executable, "-u", str(Path(__file__).resolve()), "--run-root", str(run_root), "--special-task", job["id"]])
+        (run_root / "EVALUATIONS_COMPLETE").write_text("ok\n")
+    except BaseException:
+        terminate_cpu_jobs(running_cpu)
+        raise
 
 
 def main():

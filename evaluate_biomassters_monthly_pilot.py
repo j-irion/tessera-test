@@ -1,4 +1,5 @@
 """CPU-only annual-teacher monthly pilot on paired complete-year test chips."""
+import argparse
 import collections
 import glob
 import json
@@ -33,7 +34,12 @@ def select_complete_chips(chip_ids, observations, count, seed):
 
 
 def main():
-    if OUTPUT.exists(): raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    output = args.output
+    if output.exists(): raise FileExistsError(f"Refusing to overwrite {output}")
     torch.set_num_threads(6)
     cfg = config("spring"); cfg.months = list(range(12))
     dataset = instantiate(cfg, split="test")
@@ -46,21 +52,22 @@ def main():
     enc_name, _, _, bands = SPECS["terramind"]
     enc = OmegaConf.load(PANGAEA / "configs/encoder" / (enc_name + ".yaml")); enc.input_bands = {"optical": bands}
     model = instantiate(OmegaConf.load(PANGAEA / "configs/decoder/reg_upernet.yaml"), encoder=instantiate(enc), finetune=True)
-    checkpoints = glob.glob(str(ROOT / "data/runs/biomassters_year_seasons_01/teacher/terramind/**/checkpoint__best.pth"), recursive=True)
-    if len(checkpoints) != 1: raise ValueError("Expected one annual TerraMind checkpoint")
+    checkpoints = ([str(args.checkpoint.resolve())] if args.checkpoint is not None else
+                   glob.glob(str(ROOT / "data/runs/biomassters_year_seasons_01/teacher/terramind/**/checkpoint__best.pth"), recursive=True))
+    if len(checkpoints) != 1 or not Path(checkpoints[0]).is_file(): raise ValueError("Expected one annual TerraMind checkpoint")
     checkpoint = torch.load(checkpoints[0], map_location="cpu", weights_only=False, mmap=True)
     epoch = int(checkpoint["epoch"]); model.load_state_dict(checkpoint["model"], strict=True); del checkpoint
     model = model.cpu().eval()
     view = View(dataset, preprocessor(cfg, bands), indices)
     loader = DataLoader(view, batch_size=2, num_workers=0)
-    OUTPUT.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=False)
     manifest = {"seed": SEED, "test_chips": len(chip_ids), "eligible_with_12_files": eligible_count,
                 "sample_chips": N_CHIPS, "selected_chip_ids": chosen, "observations": len(indices),
                 "selection": "uniform random among test chips with all 12 files, no cloud or validity filtering",
                 "checkpoint": checkpoints[0], "checkpoint_epoch": epoch, "device": "CPU"}
-    (OUTPUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     records = []; start = time.monotonic()
-    with (OUTPUT / "observations.jsonl").open("x") as out, torch.inference_mode():
+    with (output / "observations.jsonl").open("x") as out, torch.inference_mode():
         for step, (image, target, original_indices) in enumerate(loader, 1):
             pred = model({"optical": image.unsqueeze(2)}, output_shape=(256, 256))[:, 0]
             for k, index in enumerate(original_indices.tolist()):
@@ -75,8 +82,8 @@ def main():
                 out.flush(); print(f"Monthly teacher: {len(records)}/{len(indices)} images in {time.monotonic()-start:.0f}s", flush=True)
     if len(records) != 12*N_CHIPS or any(sum(r["month"] == m for r in records) != N_CHIPS for m in range(12)):
         raise ValueError("Incomplete pilot")
-    (OUTPUT / "completed.json").write_text(json.dumps({"observations": len(records), "elapsed_seconds": time.monotonic()-start}, indent=2) + "\n")
-    print("Monthly teacher pilot completed", flush=True)
+    (output / "completed.json").write_text(json.dumps({"observations": len(records), "elapsed_seconds": time.monotonic()-start}, indent=2) + "\n")
+    print(f"Monthly teacher pilot completed: {output}", flush=True)
 
 
 if __name__ == "__main__": main()

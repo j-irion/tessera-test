@@ -88,6 +88,9 @@ def main():
     parser.add_argument("--pangaea", type=Path, default=Path.home() / "pangaea-bench")
     args = parser.parse_args()
     root, pangaea = args.root.resolve(), args.pangaea.resolve()
+    dirty = subprocess.check_output(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no"], text=True).strip()
+    if dirty:
+        raise ValueError(f"Project checkout has uncommitted tracked changes: {dirty}")
     expected = json.loads((root / "manifests/biomassters_batch4_siena04_inputs.json").read_text())
     verify_hashes(root, expected)
     for name in expected:

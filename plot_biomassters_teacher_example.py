@@ -1,4 +1,5 @@
 """Visualize a reproducibly selected validation prediction from the completed TerraMind teacher."""
+import argparse
 import json
 from pathlib import Path
 
@@ -34,10 +35,15 @@ class ValidationDataset(Dataset):
 
 
 def main():
-    if OUTPUT.exists():
-        raise FileExistsError(f"Refusing to overwrite {OUTPUT}")
-    paths = list(RUN.rglob("checkpoint__best.pth"))
-    if len(paths) != 1:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    output = args.output
+    if output.exists():
+        raise FileExistsError(f"Refusing to overwrite {output}")
+    paths = [args.checkpoint.resolve()] if args.checkpoint else list(RUN.rglob("checkpoint__best.pth"))
+    if len(paths) != 1 or not paths[0].is_file():
         raise ValueError("Expected one completed TerraMind checkpoint")
     encoder_name, _, _, bands = SPECS["terramind"]
     cfg = OmegaConf.load(PANGAEA / "configs/encoder" / (encoder_name + ".yaml"))
@@ -58,7 +64,7 @@ def main():
     epoch = int(checkpoint["epoch"])
     del checkpoint
     model = model.cuda().eval()
-    OUTPUT.mkdir(parents=True, exist_ok=False)
+    output.mkdir(parents=True, exist_ok=False)
     mse = []
     loader = DataLoader(dataset, batch_size=4, shuffle=False, num_workers=0)
     with torch.inference_mode():
@@ -93,14 +99,14 @@ def main():
     fig.suptitle(f"Validation example: TerraMind prediction · chip {chip} · pixel RMSE {rmse:.1f} Mg/ha", fontsize=13, fontweight="bold")
     fig.text(.5, -.03, "Median per-chip RMSE among March validation chips · original best-validation checkpoint · red: overprediction; blue: underprediction\nDisplay scales capped at reference training-pixel 99th percentile and this chip's 99th-percentile absolute error; metrics use unclipped values.", ha="center", fontsize=8)
     for ext in ("png", "pdf"):
-        fig.savefig(OUTPUT / f"biomassters_teacher_validation_example.{ext}", dpi=250, bbox_inches="tight")
+        fig.savefig(output / f"biomassters_teacher_validation_example.{ext}", dpi=250, bbox_inches="tight")
     plt.close(fig)
-    np.savez_compressed(OUTPUT / "validation_example.npz", chip_id=chip, target=labels, prediction=pred,
+    np.savez_compressed(output / "validation_example.npz", chip_id=chip, target=labels, prediction=pred,
                         validation_chip_rmse=np.sqrt(mse))
-    (OUTPUT / "metadata.json").write_text(json.dumps({"chip_id": chip, "chip_rmse": rmse,
+    (output / "metadata.json").write_text(json.dumps({"chip_id": chip, "chip_rmse": rmse,
         "validation_pixel_rmse": float(np.sqrt(np.mean(mse))), "n_validation_chips": len(mse),
         "checkpoint": str(paths[0]), "checkpoint_epoch": epoch}, indent=2) + "\n")
-    print(f"Saved figures in {OUTPUT}; validation RMSE={np.sqrt(np.mean(mse)):.3f}; median chip={chip}, RMSE={rmse:.3f}", flush=True)
+    print(f"Saved figures in {output}; validation RMSE={np.sqrt(np.mean(mse)):.3f}; median chip={chip}, RMSE={rmse:.3f}", flush=True)
 
 
 if __name__ == "__main__":
