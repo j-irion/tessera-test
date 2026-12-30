@@ -90,16 +90,20 @@ def temporal_spec(scope, model, budget):
     return cfg, dataset, run_dir, expected_counts, expected_rmse
 
 
-def run(model_name, budget, pilot=False, scope="spring"):
-    if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < 35 * 1024**3:
-        raise RuntimeError("CUDA unavailable or less than 35 GiB free")
-    output_root = OUTPUT if scope == "spring" else TEMPORAL_OUTPUT / scope
+def run(model_name, budget, pilot=False, scope="spring", spec=None, output_root=None, min_free_gib=35):
+    if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < min_free_gib * 1024**3:
+        raise RuntimeError(f"CUDA unavailable or less than {min_free_gib} GiB free")
+    if output_root is None:
+        output_root = OUTPUT if scope == "spring" else TEMPORAL_OUTPUT / scope
     dest = output_root / ("pilot" if pilot else budget)
     stem = f"{budget}_{model_name}" if pilot else model_name
     npz, js = dest / f"{stem}.npz", dest / f"{stem}.json"
     if npz.exists() or js.exists(): raise FileExistsError(f"Refusing to overwrite {dest / stem}")
-    cfg, dataset, run_dir, expected_counts, expected_rmse = (load_spec("spring", model_name, budget) if scope == "spring"
-                                                              else temporal_spec(scope, model_name, budget))
+    if spec is None:
+        cfg, dataset, run_dir, expected_counts, expected_rmse = (load_spec("spring", model_name, budget) if scope == "spring"
+                                                                  else temporal_spec(scope, model_name, budget))
+    else:
+        cfg, dataset, run_dir, expected_counts, expected_rmse = spec
     checkpoints = list(run_dir.rglob("checkpoint__best.pth"))
     if len(checkpoints) != 1: raise ValueError(f"Expected one best checkpoint: {run_dir}")
     enc_name, _, _, bands = SPECS[model_name]

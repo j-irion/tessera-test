@@ -14,7 +14,39 @@ YEAR_BATCH8=0
 TERRAMIND_ONLY=0
 OTHER_FOLDS=0
 CNN_MODEL=""
-if [[ $# -eq 1 && "$1" == "--regularized" ]]; then
+BATCH4_MODEL=""
+# One isolated rerun: --batch4 MODEL one_month|three_month|year SUBSET NEW_RUN_ROOT
+# TerraMind subsets: one_month original|full|random10|median90|random10_02..10;
+# three_month full|random10|median90|random10_02..10; year full.
+# ssl4eo, dofa, resnet50, convnext_xl: year full only. The root must not exist.
+if [[ $# -eq 5 && "$1" == "--batch4" ]]; then
+  BATCH4_MODEL=$2
+  mode=$3
+  subset=$4
+  RUNS=$5
+  if [[ "$RUNS" != /* || "$RUNS" == */ || -e "$RUNS" || -L "$RUNS" ]]; then
+    echo "Batch4 run root must be a new absolute path without a trailing slash: $RUNS" >&2; exit 2
+  fi
+  case "$BATCH4_MODEL:$mode:$subset" in
+    terramind:one_month:original) ;;
+    terramind:one_month:full) REGULARIZED=1 ;;
+    terramind:one_month:random10) REGULARIZED=1; DATA="$HOME/tessera-test/data/biomassters_random10_teacher_train_01" ;;
+    terramind:one_month:median90) REGULARIZED=1; DATA="$HOME/tessera-test/data/biomassters_median90_train_01" ;;
+    terramind:three_month:full|terramind:three_month:random10|terramind:three_month:median90)
+      REGULARIZED=1; THREE_MONTH=1; DATA="$HOME/tessera-test/data/biomassters_3month_01/$subset" ;;
+    terramind:year:full|ssl4eo:year:full|dofa:year:full|resnet50:year:full|convnext_xl:year:full)
+      REGULARIZED=1; YEAR=1; DATA="$HOME/tessera-test/data/biomassters_year_seasons_01/teacher"
+      case "$BATCH4_MODEL" in ssl4eo|dofa) YEAR_MODEL=$BATCH4_MODEL ;; resnet50|convnext_xl) CNN_MODEL=$BATCH4_MODEL ;; esac ;;
+    *)
+      if [[ "$BATCH4_MODEL" == terramind && ( "$mode" == one_month || "$mode" == three_month ) && "$subset" =~ ^random10_(0[2-9]|10)$ ]]; then
+        REGULARIZED=1; [[ "$mode" == three_month ]] && THREE_MONTH=1
+        DATA="$HOME/tessera-test/data/biomassters_terramind_folds_01/$mode/$subset"
+      else
+        echo "Invalid batch4 model, mode or subset" >&2; exit 2
+      fi ;;
+  esac
+  [[ "$BATCH4_MODEL" == terramind ]] && TERRAMIND_ONLY=1
+elif [[ $# -eq 1 && "$1" == "--regularized" ]]; then
   REGULARIZED=1
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_regularized_01"
 elif [[ $# -eq 1 && "$1" == "--median90" ]]; then
@@ -75,14 +107,14 @@ elif [[ $# -eq 2 && "$1" == "--resume-ssl" && -f "$2" ]]; then
   SSL_SOURCE=$2
   RUNS="$HOME/tessera-test/data/runs/biomassters_singlemonth_continue_01"
 elif [[ $# -ne 0 ]]; then
-  echo "Usage: $0 [--regularized | --median90 | --random10 | --three-month full|random10|median90 | --spring-cnn convnext_xl|resnet50 full|random10 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-cnn resnet50|convnext_xl | --year-model|--year-batch8 ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
+  echo "Usage: $0 [--batch4 MODEL MODE SUBSET NEW_RUN_ROOT | --regularized | --median90 | --random10 | --three-month full|random10|median90 | --spring-cnn convnext_xl|resnet50 full|random10 | --terramind-fold|--other-fold one_month|three_month random10_02..random10_10 | --year | --year-cnn resnet50|convnext_xl | --year-model|--year-batch8 ssl4eo|dofa | --resume-ssl /path/to/checkpoint__best.pth]" >&2
   exit 2
 fi
 if [[ ! -f "$DATA/ready.json" ]]; then
   echo "BioMassters is not prepared; see BIOMASSTERS_TEACHERS.md. No training started." >&2
   exit 1
 fi
-if [[ -e "$RUNS" ]]; then
+if [[ -e "$RUNS" || ( -n "$BATCH4_MODEL" && -L "$RUNS" ) ]]; then
   echo "Refusing to overwrite existing teacher runs: $RUNS" >&2
   exit 1
 fi
@@ -125,6 +157,7 @@ models=(ssl4eo dofa terramind)
 if [[ "$THREE_MONTH" == 1 ]]; then smoke_extra+=(--three-month); fi
 if [[ "$YEAR" == 1 ]]; then smoke_extra+=(--year); fi
 if [[ "$YEAR_BATCH8" == 1 ]]; then smoke_extra+=(--batch-size 8); fi
+if [[ -n "$BATCH4_MODEL" ]]; then smoke_extra+=(--batch-size 4 --learning-rate 1e-5); fi
 if [[ "$YEAR" == 1 || "$TERRAMIND_ONLY" == 1 ]]; then models=(terramind); fi
 if [[ -n "$YEAR_MODEL" ]]; then models=("$YEAR_MODEL"); fi
 if [[ "$OTHER_FOLDS" == 1 ]]; then models=(ssl4eo dofa); fi
@@ -183,7 +216,8 @@ if [[ ( "$YEAR" != 1 && "$TERRAMIND_ONLY" != 1 && -z "$CNN_MODEL" ) || "$YEAR_MO
   run_teacher dofa dofa_large "$batch" 1e-5 1 '{optical:[B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12]}'
 fi
 if [[ -z "$YEAR_MODEL" && "$OTHER_FOLDS" != 1 && -z "$CNN_MODEL" ]]; then
-  run_teacher terramind terramind_large 8 1e-4 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
+  if [[ -n "$BATCH4_MODEL" ]]; then tm_batch=4; tm_lr=1e-5; else tm_batch=8; tm_lr=1e-4; fi
+  run_teacher terramind terramind_large "$tm_batch" "$tm_lr" 5 '{optical:[B1,B2,B3,B4,B5,B6,B7,B8,B8A,B10,B11,B12]}'
 fi
 case "$CNN_MODEL" in
   convnext_xl) run_teacher convnext_xl convnext_xlarge_in22k_ft_in1k "$batch" 1e-5 1 '{optical:[B4,B3,B2]}' ;;

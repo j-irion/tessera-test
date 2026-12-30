@@ -33,6 +33,7 @@ def main():
     parser.add_argument("--year", action="store_true", help="Check available annual single-month observations")
     parser.add_argument("--data", type=Path, default=Path.home() / "tessera-test/data/biomassters_paper_01")
     parser.add_argument("--batch-size", type=int, help="Override the paper batch size for a smoke test")
+    parser.add_argument("--learning-rate", type=float, help="Override the smoke-test optimizer learning rate")
     parser.add_argument("--max-gpu-gib", type=float, help="Fail if peak allocated GPU memory exceeds this limit")
     args = parser.parse_args()
     encoder_name, batch, lr, bands = SPECS[args.model]
@@ -47,6 +48,8 @@ def main():
     encoder.load_encoder_weights(logging.getLogger("smoke"))
     decoder_cfg = OmegaConf.load(root / "configs/decoder/reg_upernet.yaml")
     model = instantiate(decoder_cfg, encoder=encoder, finetune=True).cuda().train()
+    if args.learning_rate is not None and args.learning_rate <= 0: parser.error("--learning-rate must be positive")
+    if args.learning_rate is not None: lr = args.learning_rate
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.05)
     if args.real:
         data = args.data

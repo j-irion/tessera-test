@@ -89,15 +89,16 @@ def make_loader(view, concurrent):
     return loader(view, 4)
 
 
-def evaluate_teacher(scope, model_name, budget, concurrent=False):
-    min_free = 28 if concurrent else 40
+def evaluate_teacher(scope, model_name, budget, concurrent=False, spec=None, output_root=None, min_free_gib=None):
+    min_free = min_free_gib if min_free_gib is not None else (28 if concurrent else 40)
     if not torch.cuda.is_available() or torch.cuda.mem_get_info()[0] < min_free * 1024**3:
         raise RuntimeError(f"CUDA unavailable or less than {min_free} GiB free")
     if concurrent:
         torch.cuda.set_per_process_memory_fraction(.20)
-    dest = OUTPUT / scope / budget; sample_path = dest / f"{model_name}.npz"; stats_path = dest / f"{model_name}.json"
+    dest = (OUTPUT if output_root is None else output_root) / scope / budget
+    sample_path = dest / f"{model_name}.npz"; stats_path = dest / f"{model_name}.json"
     if sample_path.exists() or stats_path.exists(): raise FileExistsError(f"Refusing to overwrite {dest / model_name}")
-    cfg, dataset, run, expected_counts, expected_rmse = load_spec(scope, model_name, budget)
+    cfg, dataset, run, expected_counts, expected_rmse = (load_spec(scope, model_name, budget) if spec is None else spec)
     expected_counts = [int(x) for x in expected_counts]; ranks = sample_ranks(expected_counts)
     checkpoints = list(run.rglob("checkpoint__best.pth"))
     if len(checkpoints) != 1: raise ValueError(f"Expected one best checkpoint: {run}")
@@ -129,7 +130,7 @@ def evaluate_teacher(scope, model_name, budget, concurrent=False):
     if [int(v) for v in counts] != expected_counts or seen.tolist() != expected_counts:
         raise ValueError("Evaluated reference pixels differ from the saved test bins")
     overall = math.sqrt(float(squared.sum() / counts.sum()))
-    if abs(overall - expected_rmse) > .0011: raise ValueError(f"Overall RMSE differs: {overall} versus {expected_rmse}")
+    if expected_rmse is not None and abs(overall - expected_rmse) > .0011: raise ValueError(f"Overall RMSE differs: {overall} versus {expected_rmse}")
     samples = {}; bins_out = []
     for i, label in enumerate(LABELS):
         truth = np.concatenate(truths[i]); residual = np.concatenate(residuals[i])
