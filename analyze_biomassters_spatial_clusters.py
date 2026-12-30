@@ -359,6 +359,7 @@ def plot_summary(summary, null_rows, out_dir, test_chip_count, null_chip_count, 
     ax.axvline(len(order) - 1.5, color="black", linestyle="--", linewidth=0.8)
     ax.set_xticks(x, labels, rotation=35, ha="right"); ax.set_ylabel("% of pixels in the bin")
     ax.set_title("D. Local Moran (LISA) quadrant shares (relative to chip mean)\n4 rook neighbors; descriptive quadrants, no permutation filter")
+    ax.legend(fontsize=7, loc="lower left")
 
     fig.suptitle(f"Spatial grouping of reference biomass · {test_chip_count:,} test chips (one reference map per chip)", fontsize=14, fontweight="bold")
     for ext in ("png", "pdf"):
