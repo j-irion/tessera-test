@@ -7,7 +7,7 @@ from summarize_biomassters_bins import LABELS, four_bins
 from summarize_biomassters_annual_student_bins import OBSERVATIONS
 
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "results/biomassters_year_all_models_01/results.json"
+OUTPUT = ROOT / "results/biomassters_year_all_models_02/results.json"
 
 
 def pool(items, reference):
@@ -44,11 +44,11 @@ def main():
             raise ValueError(f"Annual aggregate differs from saved RMSE: {model}/{training}")
         rows.append({"model":model,"kind":kind,"training_scope":training,"training_images":images,**result})
     add("TerraMind", "teacher", "full year", coverage["observations"], reference)
-    for model in ("ssl4eo", "dofa", "resnet50"):
-        folder = "biomassters_year_cnn_siena_01" if model == "resnet50" else "biomassters_year_teachers_siena_batch8_01"
+    for model in ("ssl4eo", "dofa", "resnet50", "convnext_xl"):
+        folder = "biomassters_year_cnn_siena_01" if model in ("resnet50", "convnext_xl") else "biomassters_year_teachers_siena_batch8_01"
         entry=json.loads((ROOT / f"results/{folder}/{model}.json").read_text())
         if entry["model"] != model or entry["seed"] != 234: raise ValueError(f"Unexpected annual teacher: {model}")
-        add({"ssl4eo":"SSL4EO","dofa":"DOFA","resnet50":"ResNet-50"}[model], "teacher", "full year", coverage["observations"], entry["seasons"], entry["overall_pixel_rmse"])
+        add({"ssl4eo":"SSL4EO","dofa":"DOFA","resnet50":"ResNet-50","convnext_xl":"ConvNeXt-XL"}[model], "teacher", "full year", coverage["observations"], entry["seasons"], entry["overall_pixel_rmse"])
     for model,name in (("supervised","Supervised"),("terramind","TerraMind KD")):
         metric=json.loads((ROOT / f"results/biomassters_year_generalist_eval_01/{model}_full_metrics.json").read_text())
         if (metric["season"] != "year" or metric["seed"] != 234 or metric["train_observations"] != coverage["observations"]
@@ -72,7 +72,7 @@ def main():
     if any(row["counts"] != expected_counts for row in rows): raise ValueError("Pooled test bin counts differ")
     result={"test_scope":"all available annual observations", "test_chips":2773, "test_observations":30072,
             "bins":list(LABELS), "counts":expected_counts, "models":rows,
-            "note":"Pooled pixel RMSE; repeated chip-months share reference maps. ConvNeXt-XL annual training was not complete."}
+            "note":"Pooled pixel RMSE; repeated chip-months share reference maps."}
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     with OUTPUT.open("x") as f: json.dump(result,f,indent=2); f.write("\n")
     print(json.dumps(result,indent=2),flush=True)

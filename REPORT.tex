@@ -1350,7 +1350,7 @@ Autumn (Sep--Nov) & 5,457 & 15,776 & 8,006 \\
 \end{table}
 
 \subsection*{Full-year teacher comparison}
-All three teachers were fine-tuned with seed 234 on the same 67,680 available monthly images from 6,951 training chips, using batch size 8 and the same annual validation and test splits. Each image is processed separately. SSL4EO and DOFA used learning rate $10^{-5}$; TerraMind used $10^{-4}$. All used early stopping, with at most 50 epochs and patience 10. The differing model-specific settings mean this is not an architecture-only comparison.
+All five teachers were fine-tuned with seed 234 on the same 67,680 available monthly images from 6,951 training chips, using batch size 8 and the same annual validation and test splits. Each image is processed separately. SSL4EO, DOFA, ResNet-50 and ConvNeXt-XL used learning rate $10^{-5}$; TerraMind used $10^{-4}$. Both CNNs use RGB inputs, while the other teachers use multispectral bands. All used early stopping, with at most 50 epochs and patience 10; ResNet-50 reached the epoch limit. These differences mean this is not an architecture-only comparison.
 
 \begin{table}[H]
 	\centering
@@ -1364,6 +1364,8 @@ All three teachers were fine-tuned with seed 234 on the same 67,680 available mo
 		SSL4EO    & 31 & 41 & 48.40 & 54.11 & 44.72 & 45.85 & 50.51 \\
 		DOFA      & 18 & 28 & 48.52 & 54.16 & 44.87 & 45.91 & 50.70 \\
 		TerraMind & 33 & 43 & 47.43 & 53.28 & 43.85 & 44.78 & 49.42 \\
+		ResNet-50 & 49 & 50 & 51.85 & 57.35 & 47.47 & 48.58 & 55.46 \\
+		ConvNeXt-XL & 20 & 30 & 48.12 & 54.39 & 43.96 & 44.49 & 51.27 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -1403,25 +1405,29 @@ Autumn & 48.71 & 55.85 & 55.55 \\
 
 \begin{table}[H]
 \centering
-\caption{Annual teacher and seasonal student test RMSE by reference biomass (Mg/ha), pooled across available images}
+\caption{Annual teachers and seasonal students: test RMSE by reference biomass (Mg/ha), pooled across available images}
 \small
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
 Season & Model & 0 to $<100$ & 100 to $<200$ & 200 to $<300$ & 300+ \\
 \midrule
 Winter & TerraMind teacher & 34.52 & 51.35 & 110.10 & 238.82 \\
+ & ConvNeXt-XL teacher & 37.07 & 50.70 & 109.34 & 240.03 \\
  & Supervised student & 38.10 & 54.77 & 124.32 & 261.44 \\
  & TerraMind KD student & 38.59 & 54.19 & 122.42 & 259.35 \\
 \midrule
 Spring & TerraMind teacher & 28.13 & 46.17 & 93.08 & 213.59 \\
+ & ConvNeXt-XL teacher & 28.62 & 45.91 & 92.31 & 213.58 \\
  & Supervised student & 30.67 & 50.62 & 107.49 & 237.03 \\
  & TerraMind KD student & 31.62 & 49.49 & 105.27 & 234.73 \\
 \midrule
 Summer & TerraMind teacher & 28.93 & 47.05 & 95.97 & 215.43 \\
+ & ConvNeXt-XL teacher & 29.56 & 46.65 & 92.91 & 211.05 \\
  & Supervised student & 32.20 & 50.24 & 107.75 & 234.16 \\
  & TerraMind KD student & 32.75 & 49.04 & 107.56 & 235.11 \\
 \midrule
 Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
+ & ConvNeXt-XL teacher & 35.56 & 49.12 & 109.14 & 233.97 \\
  & Supervised student & 36.30 & 55.25 & 130.34 & 263.84 \\
  & TerraMind KD student & 37.47 & 53.09 & 127.32 & 261.01 \\
 \bottomrule
@@ -1458,7 +1464,7 @@ Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
 
 \begin{table}[H]
 	\centering
-	\caption{Teachers and students: pooled full-year test pixel RMSE (Mg/ha), overall and by reference biomass. The training period is shown separately; every numerical result pools the same full-year test images. Dashes indicate an unfinished evaluation.}
+	\caption{Teachers and students: pooled full-year test pixel RMSE (Mg/ha), overall and by reference biomass. The training period is shown separately; every result pools the same full-year test images.}
 	\label{tab:annual-supervised-student-bins}
 	\small
 	\setlength{\tabcolsep}{3.5pt}
@@ -1470,7 +1476,7 @@ Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
 		SSL4EO teacher    & Full year & 67,680 & 48.40 & 31.33 & 49.44 & 103.85 & 227.70 \\
 		DOFA teacher      & Full year & 67,680 & 48.52 & 31.01 & 49.85 & 104.95 & 229.03 \\
 		ResNet-50 teacher & Full year & 67,680 & 51.85 & 32.97 & 52.32 & 115.48 & 244.05 \\
-		ConvNeXt-XL teacher & Full year & 67,680 & -- & -- & -- & -- & -- \\
+		ConvNeXt-XL teacher & Full year & 67,680 & 48.12 & 32.41 & 47.92 & 100.70 & 224.18 \\
 		\midrule
 		Supervised student   & Full year & 67,680 & 52.33 & 33.00 & 51.70 & 117.89 & 249.94 \\
 		TerraMind KD student & Full year & 67,680 & 52.26 & 32.80 & 51.73 & 118.02 & 250.09 \\
@@ -1488,7 +1494,7 @@ Autumn & TerraMind teacher & 32.92 & 49.25 & 106.35 & 229.06 \\
 		\bottomrule
 	\end{tabular}
 	\par\smallskip
-	\parbox{\textwidth}{\footnotesize All results use the same 30,072 test images from 2,773 chips. The four bin denominators are 1,462,586,397, 396,583,800, 87,078,147 and 24,550,248 pixels. Images from the same chip share a reference map and are not independent locations. ``Year, matched'' students use 20,433 approximately season-balanced training images and spring validation; seasonal rows describe training, not separate test seasons. KD students use the full-year TerraMind teacher. ResNet-50 uses RGB rather than the multispectral inputs of the completed transformer teachers. ConvNeXt-XL is also RGB; it is still training and has no test result yet.}
+	\parbox{\textwidth}{\footnotesize All results use the same 30,072 test images from 2,773 chips. The four bin denominators are 1,462,586,397, 396,583,800, 87,078,147 and 24,550,248 pixels. Images from the same chip share a reference map and are not independent locations. ``Year, matched'' students use 20,433 approximately season-balanced training images and spring validation; seasonal rows describe training, not separate test seasons. KD students use the full-year TerraMind teacher. ResNet-50 and ConvNeXt-XL use RGB rather than the multispectral inputs of the transformer teachers.}
 \end{table}
 
 \begin{table}[H]

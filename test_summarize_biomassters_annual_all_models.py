@@ -1,6 +1,13 @@
+import contextlib
 import copy
+import io
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+import summarize_biomassters_annual_all_models as summary
 from summarize_biomassters_annual_all_models import OBSERVATIONS, pool
 
 
@@ -24,6 +31,15 @@ class AnnualModelPoolingTest(unittest.TestCase):
         for season in OBSERVATIONS: wrong[season].update({"checkpoint":"best.pth", "checkpoint_epoch":1})
         wrong["spring"]["checkpoint_epoch"] = 2
         with self.assertRaises(ValueError): pool(wrong, reference)
+
+    def test_summary_includes_completed_convnext(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(summary, "OUTPUT", Path(tmp) / "results.json"), contextlib.redirect_stdout(io.StringIO()):
+            summary.main()
+            result = json.loads(summary.OUTPUT.read_text())
+        self.assertEqual(len(result["models"]), 17)
+        convnext = next(row for row in result["models"] if row["model"] == "ConvNeXt-XL")
+        self.assertAlmostEqual(convnext["overall_pixel_rmse"], 48.122595181767096)
+        self.assertEqual(convnext["counts"], result["counts"])
 
 
 if __name__ == "__main__": unittest.main()
